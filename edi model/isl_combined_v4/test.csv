@@ -1,0 +1,114 @@
+filename,source,video,sentence_id,english,marathi,gloss,frames,features,left_hand_detection,right_hand_detection
+cslrt_0002.npy,cslrt,He is going into the room/he is going into the room.mp4,cslrt_000,he is going into the room,,he go into room,75,1633,0.7733,0.32
+cslrt_0010.npy,cslrt,This place is beautiful/beautiful (3).MP4,cslrt_002,this place is beautiful,,this place beautiful,95,1633,0.5579,0.6947
+cslrt_0016.npy,cslrt,are you free today/are you free today.mp4,cslrt_003,are you free today,,you free today,50,1633,0.84,0.86
+cslrt_0027.npy,cslrt,are you hiding something/are you hiding something (2).mp4,cslrt_004,are you hiding something,,you hide something,50,1633,0.8,0.56
+cslrt_0029.npy,cslrt,bring water for me/bring water for me (1).MP4,cslrt_005,bring water for me,,bring water me,116,1633,0.0,0.4741
+cslrt_0037.npy,cslrt,can i help you/can i help you.mp4,cslrt_006,can i help you,,i help you,75,1633,0.9467,0.5733
+cslrt_0046.npy,cslrt,can you repeat that please/can you repeat that please (4).MP4,cslrt_007,can you repeat that please,,you repeat please,92,1633,0.0,0.4565
+cslrt_0054.npy,cslrt,comb your hair/comb (5).MP4,cslrt_008,comb your hair,,comb you hair,98,1633,0.8673,0.6939
+cslrt_0063.npy,cslrt,congratulations/congratulations (7).MP4,cslrt_009,congratulations,,congratulations,54,1633,0.0,0.537
+cslrt_0066.npy,cslrt,could you please talk slower/could you please talk slower (2).mp4,cslrt_010,could you please talk slower,,you please talk slower,75,1633,0.8533,0.7733
+cslrt_0072.npy,cslrt,do me a favour/do me a favour (2).mp4,cslrt_011,do me a favour,,do me favour,75,1633,0.8533,0.5067
+cslrt_0084.npy,cslrt,do not abuse him/do not abuse him.mp4,cslrt_012,do not abuse him,,do not abuse him,150,1633,0.9,0.7067
+cslrt_0086.npy,cslrt,do not be stubborn/do not be stubborn.mp4,cslrt_013,do not be stubborn,,do not be stubborn,100,1633,0.92,0.46
+cslrt_0096.npy,cslrt,do not hurt me/hurt me.MP4,cslrt_014,do not hurt me,,do not hurt me,109,1633,0.0,0.578
+cslrt_0100.npy,cslrt,do not make me angry/me angry (2).MP4,cslrt_015,do not make me angry,,do not make me angry,97,1633,0.1856,0.6495
+cslrt_0108.npy,cslrt,do not take it to the heart/heart (3).MP4,cslrt_016,do not take it to the heart,,do not take it heart,122,1633,0.2049,0.6967
+cslrt_0113.npy,cslrt,do not worry/do not worry (2).mp4,cslrt_017,do not worry,,do not worry,75,1633,0.9333,0.9467
+cslrt_0119.npy,cslrt,do you need something/do you need something (2).mp4,cslrt_018,do you need something,,do you need something,50,1633,0.84,0.8
+cslrt_0128.npy,cslrt,go and sleep/sleep (2).MP4,cslrt_019,go and sleep,,go sleep,143,1633,0.3636,0.7692
+cslrt_0139.npy,cslrt,had your food/had your food (2).mp4,cslrt_020,had your food,,your food,50,1633,1.0,0.88
+cslrt_0143.npy,cslrt,he came by train/train (2).MP4,cslrt_021,he came by train,,he came train,99,1633,0.2929,0.5556
+cslrt_0148.npy,cslrt,he is on the way/he is on the way (2).mp4,cslrt_022,he is on the way,,he on way,25,1633,0.92,0.08
+cslrt_0154.npy,cslrt,he she is my friend/MVI_6500.MP4,cslrt_023,he she is my friend,,he she my friend,90,1633,0.2556,0.5333
+cslrt_0164.npy,cslrt,he would be coming today/today (3).MP4,cslrt_024,he would be coming today,,he coming today,138,1633,0.3623,0.5507
+cslrt_0168.npy,cslrt,help me/help me (1).MP4,cslrt_025,help me,,help me,104,1633,0.2885,0.4904
+cslrt_0179.npy,cslrt,hi how are you/hi how are you (5).MP4,cslrt_026,hi how are you,,hi how you,104,1633,0.2981,0.5481
+cslrt_0184.npy,cslrt,how are things/things (2).MP4,cslrt_027,how are things,,how things,150,1633,0.2533,0.7733
+cslrt_0193.npy,cslrt,how can i help you/how can i help you (6).MP4,cslrt_028,how can i help you,,how i help you,97,1633,0.1959,0.6804
+cslrt_0199.npy,cslrt,how can i trust you/trust (4).MP4,cslrt_029,how can i trust you,,how i trust you,124,1633,0.5,0.6935
+cslrt_0203.npy,cslrt,how dare you/dare (3).MP4,cslrt_030,how dare you,,how dare you,95,1633,0.2316,0.6526
+cslrt_0214.npy,cslrt,how old are you/how old are you (6).MP4,cslrt_031,how old are you,,how old you,81,1633,0.0,0.7531
+cslrt_0218.npy,cslrt,i am (age)/i am (age) (3).MP4,cslrt_032,i am (age),,i age,63,1633,0.0,0.5873
+cslrt_0222.npy,cslrt,i am afraid of that/afraid (2).MP4,cslrt_033,i am afraid of that,,i afraid that,122,1633,0.1393,0.8525
+cslrt_0233.npy,cslrt,i am crying/i am crying (6).MP4,cslrt_034,i am crying,,i cry,111,1633,0.0,0.5225
+cslrt_0239.npy,cslrt,i am feeling bored/bored (5).MP4,cslrt_035,i am feeling bored,,i feeling bored,101,1633,0.5743,0.5248
+cslrt_0249.npy,cslrt,i am feeling cold/i am feeling cold.mp4,cslrt_036,i am feeling cold,,i feeling cold,50,1633,1.0,0.68
+cslrt_0253.npy,cslrt,i am fine. thank you sir/fine thank (5).MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,129,1633,0.3953,0.4651
+cslrt_0263.npy,cslrt,i am hungry/i am hungry   (7).MP4,cslrt_038,i am hungry,,i hungry,104,1633,0.0,0.7308
+cslrt_0266.npy,cslrt,i am in dilemma what to do/dilemma (4).MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,192,1633,0.4844,0.7812
+cslrt_0274.npy,cslrt,i am not really sure/really sure (2).MP4,cslrt_040,i am not really sure,,i not really sure,103,1633,0.1845,0.6602
+cslrt_0282.npy,cslrt,i am really grateful/MVI_6849.MP4,cslrt_041,i am really grateful,,i really grateful,110,1633,0.4364,0.7727
+cslrt_0290.npy,cslrt,i am sitting in the class/sitting (5).MP4,cslrt_042,i am sitting in the class,,i sitting in the class,176,1633,0.5341,0.5227
+cslrt_0294.npy,cslrt,i am so sorry to hear that/sorry hear (2).MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,88,1633,0.0,0.8295
+cslrt_0305.npy,cslrt,i am suffering from fever/i am suffering from fever.mp4,cslrt_044,i am suffering from fever,,i suffering from fever,50,1633,0.86,0.8
+cslrt_0307.npy,cslrt,i am tired/i am tired.mp4,cslrt_045,i am tired,,i tired,75,1633,0.76,0.5867
+cslrt_0314.npy,cslrt,i am very happy/i am very happy.mp4,cslrt_046,i am very happy,,i very happy,75,1633,0.9733,0.7733
+cslrt_0324.npy,cslrt,i can not help you there/i can not help you there (2).mp4,cslrt_047,i can not help you there,,i not help you there,50,1633,0.92,0.64
+cslrt_0329.npy,cslrt,i do not agree/agree (5).MP4,cslrt_048,i do not agree,,i do not agree,130,1633,0.8692,0.5615
+cslrt_0338.npy,cslrt,i do not like it/i do not like it (2).mp4,cslrt_049,i do not like it,,i do not like it,4500,1633,0.9002,0.8496
+cslrt_0340.npy,cslrt,i do not mean it/i do not mean it (3).mp4,cslrt_050,i do not mean it,,i do not mean it,75,1633,0.96,0.7333
+cslrt_0351.npy,cslrt,i enjoyed a lot/enjoyed (3).MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,112,1633,0.1607,0.5536
+cslrt_0360.npy,cslrt,i got hurt/got hurt.MP4,cslrt_053,i got hurt,,i got hurt,97,1633,0.0,0.6186
+cslrt_0364.npy,cslrt,i like you i love you/MVI_6505.MP4,cslrt_054,i like you i love you,,i like you i love you,76,1633,0.4605,0.6053
+cslrt_0374.npy,cslrt,i need water/i need water 4.MP4,cslrt_055,i need water,,i need water,98,1633,0.0,0.6837
+cslrt_0378.npy,cslrt,i promise/i promise (2).mp4,cslrt_056,i promise,,i promise,50,1633,1.0,0.82
+cslrt_0389.npy,cslrt,i really appreciate it/i really appreciate it (5).MP4,cslrt_057,i really appreciate it,,i really appreciate it,99,1633,0.5051,0.7879
+cslrt_0396.npy,cslrt,i somehow got to know about it/somehow (4).MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,146,1633,0.0,0.6781
+cslrt_0401.npy,cslrt,i was stopped by some one/i was stopped by someone (2).mp4,cslrt_059,i was stopped by some one,,i stopped by someone,125,1633,1.0,0.76
+cslrt_0411.npy,cslrt,it does not make any difference to me/it does not make any difference to me (2).mp4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,75,1633,0.9333,0.84
+cslrt_0416.npy,cslrt,it was nice chatting with you/MVI_6724.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,127,1633,0.6063,0.7953
+cslrt_0421.npy,cslrt,let him take time/let him take time.mp4,cslrt_062,let him take time,,let him take time,75,1633,0.88,0.6133
+cslrt_0431.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (5).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,67,1633,0.1791,0.791
+cslrt_0434.npy,cslrt,nice to meet you/nice to meet you (1).MP4,cslrt_064,nice to meet you,,nice meet you,118,1633,0.2034,0.1949
+cslrt_0446.npy,cslrt,now onwards he will never hurt you/now onwards he will never hurt you.mp4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,100,1633,0.78,0.73
+cslrt_0452.npy,cslrt,pour some more water into the glass/pour some more water into the glass.mp4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,100,1633,0.91,0.62
+cslrt_0460.npy,cslrt,prepare the bed/prepare the bed.mp4,cslrt_067,prepare the bed,,prepare bed,100,1633,0.57,0.61
+cslrt_0465.npy,cslrt,serve the food/serve 1.MP4,cslrt_068,serve the food,,serve food,142,1633,0.3732,0.7254
+cslrt_0476.npy,cslrt,shall we go outside/shall we go outside.mp4,cslrt_069,shall we go outside,,we go outside,75,1633,0.76,0.6533
+cslrt_0480.npy,cslrt,speak softly/softly (5).MP4,cslrt_070,speak softly,,speak softly,75,1633,0.96,0.7733
+cslrt_0490.npy,cslrt,take care of yourself/take care of yourself.mp4,cslrt_071,take care of yourself,,take care of yourself,75,1633,1.0,0.5867
+cslrt_0492.npy,cslrt,tell me truth/tell me truth (2).mp4,cslrt_072,tell me truth,,tell me truth,75,1633,1.0,0.84
+cslrt_0498.npy,cslrt,thank you so much/thank you so much (1).MP4,cslrt_073,thank you so much,,thank you so much,108,1633,0.1296,0.1852
+cslrt_0508.npy,cslrt,that is so kind of you/MVI_6722.MP4,cslrt_074,that is so kind of you,,that kind you,94,1633,0.0,0.6596
+cslrt_0516.npy,cslrt,try to understand/understand (4).MP4,cslrt_075,try to understand,,try to understand,130,1633,0.3154,0.8
+cslrt_0521.npy,cslrt,turn on light turn off light/turn on (4).MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,66,1633,0.0,0.5455
+cslrt_0531.npy,cslrt,we are all with you/we are all with you (2).mp4,cslrt_077,we are all with you,,we all with you,50,1633,0.78,0.56
+cslrt_0534.npy,cslrt,wear the shirt/shirt (3).MP4,cslrt_078,wear the shirt,,wear shirt,94,1633,0.234,0.383
+cslrt_0542.npy,cslrt,what are you doing/what are you doing (4).MP4,cslrt_079,what are you doing,,what you do,93,1633,0.0753,0.6774
+cslrt_0548.npy,cslrt,what did you tell him/tell him (2).MP4,cslrt_080,what did you tell him,,what you tell him,81,1633,0.0,0.5679
+cslrt_0556.npy,cslrt,what do you do/what do you do (4).MP4,cslrt_081,what do you do,,what you do,99,1633,0.0,0.697
+cslrt_0561.npy,cslrt,what do you think/what do you think (3).MP4,cslrt_082,what do you think,,what do you think,79,1633,0.0,0.5823
+cslrt_0568.npy,cslrt,what do you want to become/become (3).MP4,cslrt_083,what do you want to become,,what do you want become,113,1633,0.1062,0.4956
+cslrt_0577.npy,cslrt,what happened/happened (3).MP4,cslrt_084,what happened,,what happened,89,1633,0.6629,0.7191
+cslrt_0586.npy,cslrt,what is your phone number/what is your phone number (5).MP4,cslrt_086,what is your phone number,,what your phone number,134,1633,0.0,0.709
+cslrt_0594.npy,cslrt,what you want/what you want (6).MP4,cslrt_087,what you want,,what you want,93,1633,0.3871,0.5484
+cslrt_0602.npy,cslrt,when will the train leave/when will the train leave (2).mp4,cslrt_088,when will the train leave,,when train leave,50,1633,1.0,0.34
+cslrt_0607.npy,cslrt,where are you from/where are you from (5).MP4,cslrt_089,where are you from,,where you from,96,1633,0.2396,0.6146
+cslrt_0614.npy,cslrt,which collegeschool are you from/school college.MP4,cslrt_090,which college school are you from,,which college school you from,129,1633,0.4341,0.6822
+cslrt_0622.npy,cslrt,who are you/who are you (7).mp4,cslrt_091,who are you,,who you,50,1633,0.82,0.6
+cslrt_0627.npy,cslrt,why are you angry/angry (5).MP4,cslrt_092,why are you angry,,why you angry,93,1633,0.9355,0.4409
+cslrt_0631.npy,cslrt,why are you crying/crying (2).MP4,cslrt_093,why are you crying,,why you cry,100,1633,0.0,0.49
+cslrt_0640.npy,cslrt,why are you disappointed/disappointed (4).MP4,cslrt_094,why are you disappointed,,why you disappointed,99,1633,0.0,0.5859
+cslrt_0647.npy,cslrt,you are bad/bad (4).MP4,cslrt_095,you are bad,,you bad,73,1633,0.0,0.5068
+cslrt_0658.npy,cslrt,you are good/you are good (2).mp4,cslrt_096,you are good,,you good,25,1633,1.0,0.92
+cslrt_0666.npy,cslrt,you are welcome/you are welcome.mp4,cslrt_097,you are welcome,,you welcome,25,1633,0.76,0.52
+cslrt_0670.npy,cslrt,you can do it/can do (5).MP4,cslrt_098,you can do it,,you do it,85,1633,0.8588,0.4
+cslrt_0678.npy,cslrt,"you do anything, i do not care/you do anything, i do not care (2).mp4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,75,1633,0.88,0.52
+cslrt_0682.npy,cslrt,"you need a medicine, take this one/medicine (4).MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,111,1633,0.7207,0.6036
+islvt_0019.npy,islvt,18 i home reach very late.mp4,islvt_18,i came home very late,मी खूप उशीरा घरी आलो,i home reach very late,186,1633,0.9731,0.9409
+islvt_0022.npy,islvt,2 Home welcome- Copy.mp4,islvt_2,welcome home,घरात स्वागत आहे,home welcome,114,1633,0.9825,0.9298
+islvt_0037.npy,islvt,28 you work finish(2).mp4,islvt_28,finish your work,तुमचे काम पूर्ण करा,you work finish,138,1633,0.8768,0.9565
+islvt_0042.npy,islvt,3 family big.mp4,islvt_3,familly is big,कुटुंब मोठे आहे,family big,99,1633,0.9798,0.8586
+islvt_0043.npy,islvt,30 hot very here(2).mp4,islvt_30,it is veryhot here,येथे खूप गरम आहे,hot very here,168,1633,0.9405,0.9702
+islvt_0045.npy,islvt,31 food taste good(2).mp4,islvt_31,food is tastty,अन्न चवदार आहे,food taste good,144,1633,0.4861,0.9722
+islvt_0070.npy,islvt,44 i black coffe like(2).mp4,islvt_44,i love black  coffee,मला ब्लॅक कॉफी आवडते,i black coffee like,168,1633,0.994,0.9643
+islvt_0079.npy,islvt,48 he drink more.mp4,islvt_48,he drinks too much,तो खूप मद्यपान करतो,he drink more,135,1633,0.9778,0.9556
+islvt_0094.npy,islvt,55 cookies fresh(2).mp4,islvt_55,cookies are fresh,कुकीज ताज्या आहेत,cookies fresh,210,1633,0.6095,0.9571
+islvt_0104.npy,islvt,6 girl hungry(2).mp4,islvt_6,girl is hungry,मुलगी भुकेली आहे,girl hungry,216,1633,0.7361,0.875
+islvt_0112.npy,islvt,63 i her give ten rupees have(2).mp4,islvt_63,i have to give her ten rupees,मला तिला दहा रुपये द्यावे लागतील.,i her give ten rupees have,252,1633,0.8214,0.9484
+islvt_0119.npy,islvt,66 tickets cost what.mp4,islvt_66,what is thecost of tickets,तिकिटांची किंमत किती आहे?,tickets cost what,138,1633,1.0,0.971
+islvt_0139.npy,islvt,76 his hair comb will(2).mp4,islvt_76,he will comb his hair,तो त्याचे केस चोळणार आहे.,his hair comb will,234,1633,0.9615,0.8675
+islvt_0144.npy,islvt,8 aunty plants water(2)- Copy.mp4,islvt_8,aunty is watring plants,आंटी झाडांना पाणी देत ​​आहे,aunty plants water,222,1633,0.8108,0.964
+islvt_0148.npy,islvt,81 this comb wooden(2).mp4,islvt_81,this is a wooden comb,ही एक लाकडी कंगवा आहे,this comb wooden,159,1633,0.7358,0.8365

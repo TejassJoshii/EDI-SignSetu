@@ -1,0 +1,123 @@
+filename,video,sentence_id,english,marathi,gloss,frames,features,left_hand_detection,right_hand_detection
+0001.npy,1 hello you how.mp4,1,hello how are you,नमस्कार कसा आहेस,hello you how,93,1633,0.957,0.8495
+0002.npy,10 granfather sick(2).mp4,10,grandfather is sick,आजोबा आजारी आहेत,grandfather sick,162,1633,0.5494,0.9877
+0003.npy,10 granfather sick.mp4,10,grandfather is sick,आजोबा आजारी आहेत,grandfather sick,123,1633,1.0,0.9187
+0004.npy,11 grand mother market go(2).mp4,11,Grand mother is going to market,आजी बाजारात जाणार आहेत,grand mother market go,207,1633,0.8068,0.8841
+0005.npy,11 grand mother market go.mp4,11,Grand mother is going to market,आजी बाजारात जाणार आहेत,grand mother market go,219,1633,0.9909,0.9452
+0006.npy,12 grandmother market go will(2).mp4,12,Grandmother will go the market,आजी बाजारात जाईल,grand mother market go will,291,1633,0.89,0.9107
+0007.npy,12 grandmother market go will.mp4,12,Grandmother will go the market,आजी बाजारात जाईल,grand mother market go will,189,1633,0.9947,0.963
+0008.npy,13 before grand mother market go finish(2).mp4,13,grandmother had gone to market,आजी बाजारात गेली होती,before grand mother market go finish,243,1633,0.7407,0.7366
+0009.npy,13 before grand mother market go finish.mp4,13,grandmother had gone to market,आजी बाजारात गेली होती,before grand mother market go finish,210,1633,0.9952,0.9381
+0010.npy,14 baby cute(2).mp4,14,baby is cute,बाळ गोंडस आहे,baby cute,120,1633,0.6667,0.9167
+0011.npy,14 baby cute.mp4,14,baby is cute,बाळ गोंडस आहे,baby cute,135,1633,0.9111,0.8593
+0012.npy,15 both just seperate(2).mp4,15,the couple just seperated,हे जोडपे नुकतेच विभक्त झाले,both just separate,165,1633,0.903,0.8182
+0013.npy,15 both just seperate.mp4,15,the couple just seperated,हे जोडपे नुकतेच विभक्त झाले,both just separate,165,1633,1.0,0.9758
+0014.npy,16 they apply divorce(2).mp4,16,they were granted divorced,त्यांना घटस्फोट मंजूर करण्यात आला,they apply divorce,195,1633,0.8821,0.9231
+0015.npy,16 they apply divorce.mp4,16,they were granted divorced,त्यांना घटस्फोट मंजूर करण्यात आला,they apply divorce,204,1633,0.9951,0.9559
+0016.npy,17 we place see go which(2).mp4,17,which places can we go to see,आपण कोणत्या ठिकाणी जाऊन पाहू शकतो,we place see go which,225,1633,0.8089,0.92
+0017.npy,17 we place see go which.mp4,17,which places can we go to see,आपण कोणत्या ठिकाणी जाऊन पाहू शकतो,we place see go which,201,1633,0.995,0.9851
+0018.npy,18 i home reach very late(2).mp4,18,i came home very late,मी खूप उशीरा घरी आलो,i home reach very late,192,1633,0.8594,0.9323
+0020.npy,19 this work my not(2).mp4,19,this is not mywork,हे माझे काम नाही,this work my not,177,1633,0.9209,0.9548
+0023.npy,2 Home welcome.mp4,2,welcome home,घरात स्वागत आहे,home welcome,114,1633,0.9825,0.9649
+0024.npy,20 this day i inform you(2).mp4,20,i will let you know in a day,मी तुम्हाला एका दिवसात कळवेल,this day i inform you,141,1633,0.6241,0.8794
+0025.npy,20 this day i inform you.mp4,20,i will let you know in a day,मी तुम्हाला एका दिवसात कळवेल,this day i inform you,144,1633,0.9931,0.9028
+0026.npy,21 we night go out(2).mp4,21,we are going out in night,आम्ही रात्री बाहेर जात आहोत,we night go out,165,1633,0.8727,0.9636
+0027.npy,21 we night go out.mp4,21,we are going out in night,आम्ही रात्री बाहेर जात आहोत,we night go out,153,1633,1.0,0.9412
+0029.npy,22 we this week holiday.mp4,22,This week we are having holiday,या आठवड्यात आम्हाला सुट्टी आहे,we this week holiday,174,1633,0.9943,0.9483
+0030.npy,23 christmas month celebration(2).mp4,23,christmas is a month of celebration,ख्रिसमस हा उत्सवाचा महिना आहे,christmas month celebration,243,1633,0.9465,0.9342
+0031.npy,23 christmas month celebration.mp4,23,christmas is a month of celebration,ख्रिसमस हा उत्सवाचा महिना आहे,christmas month celebration,204,1633,0.9951,0.9853
+0032.npy,24 this year feb 29 date leap not(2).mp4,24,this is not a leap year,हे लीप वर्ष नाही,this year feb 29 date leap not,291,1633,0.921,0.8557
+0033.npy,24 this year feb 29 date leap not.mp4,24,this is not a leap year,हे लीप वर्ष नाही,this year feb 29 date leap not,261,1633,1.0,0.9808
+0034.npy,25 raju first come tanu after.mp4,25,raju came before tanu,राजू तनुच्या आधी आला,raju first come tanu after,270,1633,0.9926,0.9704
+0035.npy,26 first him eat after i eat(2).mp4,26,i will eat after him,मी त्याच्या मागे खाईन,first him eat after i eat,234,1633,0.8932,0.8333
+0038.npy,28 you work finish.mp4,28,finish your work,तुमचे काम पूर्ण करा,you work finish,159,1633,0.9874,0.9623
+0039.npy,29 furnac machine near teamrature hot(2).mp4,29,the temparature near furnac is hot,भट्टीजवळचे तापमान गरम असते,furnace machine near temperature hot,318,1633,0.9371,0.8962
+0041.npy,3 family big(2).mp4,3,familly is big,कुटुंब मोठे आहे,family big,129,1633,0.9767,0.9845
+0044.npy,30 hot very here.mp4,30,it is veryhot here,येथे खूप गरम आहे,hot very here,153,1633,0.9869,0.9608
+0046.npy,31 food taste good.mp4,31,food is tastty,अन्न चवदार आहे,food taste good,138,1633,1.0,0.9783
+0048.npy,32 it cold coffee.mp4,32,it is cold coffee,ती थंड कॉफी आहे,it cold coffee,153,1633,1.0,0.9935
+0049.npy,33 pune cold(2).mp4,33,it is cold in pune,पुनरमध्ये थंडी आहे,pune cold,144,1633,0.9583,0.9375
+0050.npy,33 pune cold.mp4,33,it is cold in pune,पुनरमध्ये थंडी आहे,pune cold,138,1633,0.9928,0.971
+0051.npy,34 pizza food healthy not(2).mp4,34,pizza is not healhty food,पिझ्झा हे आरोग्यदायी अन्न नाही,pizza food healthy not,231,1633,0.8831,0.9264
+0052.npy,34 pizza food healthy not.mp4,34,pizza is not healhty food,पिझ्झा हे आरोग्यदायी अन्न नाही,pizza food healthy not,222,1633,0.9865,0.9685
+0053.npy,35 milk health good(2).mp4,35,milk is good for health,दूध आरोग्यासाठी चांगले आहे,milk health good,162,1633,0.7963,0.8951
+0054.npy,35 milk health good.mp4,35,milk is good for health,दूध आरोग्यासाठी चांगले आहे,milk health good,165,1633,0.9333,0.8848
+0055.npy,36 children milk drink like(2).mp4,36,children like to drink milk,मुलांना दूध प्यायला आवडते,children milk drink like,192,1633,0.901,0.8177
+0057.npy,37 coffee hot(2).mp4,37,coffee is hot,कॉफी गरम आहे,coffee hot,144,1633,0.9722,0.9583
+0058.npy,37 coffee hot.mp4,37,coffee is hot,कॉफी गरम आहे,coffee hot,126,1633,0.9841,0.9841
+0059.npy,38 curd sweet(2).mp4,38,curd is sweet,दही गोड आहे,curd sweet,159,1633,0.9182,0.9811
+0060.npy,38 curd sweet.mp4,38,curd is sweet,दही गोड आहे,curd sweet,138,1633,1.0,0.8696
+0061.npy,39 egg white(2).mp4,39,eggs are white,अंडी पांढरी आहेत,egg white,147,1633,0.7415,0.966
+0062.npy,39 egg white.mp4,39,eggs are white,अंडी पांढरी आहेत,egg white,153,1633,0.9935,0.9673
+0063.npy,4 mother food cook- Copy-CokUY0.mp4,4,mother cooks food,आई अन्न शिजवते,mother food cook,147,1633,0.9524,0.9184
+0064.npy,4 mother food cook- Copy.mp4,4,mother cooks food,आई अन्न शिजवते,mother food cook,147,1633,0.966,0.898
+0065.npy,40 my bag color blue(2).mp4,40,my bag is of blue colour,माझी बॅग निळ्या रंगाची आहे,my bag color blue,186,1633,0.9355,0.8548
+0066.npy,40 my bag color blue.mp4,40,my bag is of blue colour,माझी बॅग निळ्या रंगाची आहे,my bag color blue,171,1633,0.9942,0.9708
+0067.npy,41 dress color green(2).mp4,41,the dress is in green,ड्रेस हिरव्या रंगात आहे,dress color green,141,1633,0.8085,0.9574
+0068.npy,41 dress color green.mp4,41,the dress is in green,ड्रेस हिरव्या रंगात आहे,dress color green,153,1633,0.9935,0.8627
+0069.npy,43 eyescolor black.mp4,43,Black eyes,काळे डोळे,eyes color black,165,1633,0.703,0.9758
+0071.npy,44 i black coffe like.mp4,44,i love black  coffee,मला ब्लॅक कॉफी आवडते,i black coffee like,159,1633,0.8616,0.9371
+0073.npy,45 she money not.mp4,45,she has no money,तिच्याकडे पैसे नाहीत,she money not,123,1633,0.9919,0.9919
+0074.npy,46 apple in vitamin-mineral have(2).mp4,46,apple are nutricious,सफरचंद पौष्टिक आहेत,apple in vitamin-mineral have,240,1633,0.9708,0.9458
+0075.npy,46 apple in vitamin-mineral have.mp4,46,apple are nutricious,सफरचंद पौष्टिक आहेत,apple in vitamin-mineral have,243,1633,0.7778,0.9424
+0076.npy,47 cheese topings good(2).mp4,47,cheese toppings are good,चीज टॉपी जीएस चांगले आहेत,cheese toppings good,132,1633,0.6667,0.8106
+0078.npy,48 he drink more(2).mp4,48,he drinks too much,तो खूप मद्यपान करतो,he drink more,141,1633,0.773,0.9291
+0080.npy,49 she live life like queen(2).mp4,49,she is born with silver spoon,ती चांदीच्या चमच्याने जन्मली आहे,she live life like queen,225,1633,0.9156,0.8
+0081.npy,49 she live life like queen.mp4,49,she is born with silver spoon,ती चांदीच्या चमच्याने जन्मली आहे,she live life like queen,213,1633,0.9906,0.9577
+0082.npy,5 boy short(2).mp4,5,Boy is short,मुलगा लहान आहे,boy short,177,1633,0.904,0.9774
+0084.npy,50 i fruit fork eat(2).mp4,50,i eat fruits with fork,मी काट्याने फ्युट्स खातो,i fruit fork eat,177,1633,0.8588,0.9266
+0085.npy,50 i fruit fork eat.mp4,50,i eat fruits with fork,मी काट्याने फ्युट्स खातो,i fruit fork eat,246,1633,0.9837,0.9919
+0086.npy,51 Cup color white light(2).mp4,51,cup is of white colour,कप पांढऱ्या रंगाचा आहे,cup color white light,225,1633,0.9378,0.9778
+0087.npy,51 Cup color white light.mp4,51,cup is of white colour,कप पांढऱ्या रंगाचा आहे,cup color white light,204,1633,0.9951,0.9657
+0088.npy,52 cereals protein have(2).mp4,52,cereals have protein,तृणधान्यांमध्ये प्रथिने असतात,cereals protein have,324,1633,0.9352,0.966
+0089.npy,52 cereals protein have.mp4,52,cereals have protein,तृणधान्यांमध्ये प्रथिने असतात,cereals protein have,309,1633,0.9838,0.9676
+0090.npy,53 water cold- Copy.mp4,53,water is cold,पाणी थंड आहे,water cold,114,1633,0.5175,0.9912
+0091.npy,53 water cold.mp4,53,water is cold,पाणी थंड आहे,water cold,114,1633,0.4825,0.9825
+0092.npy,54 cookies stale(2).mp4,54,cookies are stale,कुकीज शिळ्या आहेत,cookies stale,261,1633,0.8889,0.9425
+0093.npy,54 cookies stale.mp4,54,cookies are stale,कुकीज शिळ्या आहेत,cookies stale,240,1633,0.9917,0.9625
+0095.npy,55 cookies fresh.mp4,55,cookies are fresh,कुकीज ताज्या आहेत,cookies fresh,192,1633,0.9948,0.9583
+0096.npy,56 clothes old.mp4,56,clothes are old,कपडे जुने आहेत,clothes old,135,1633,0.963,0.8889
+0097.npy,56 clothes old_1.mp4,56,clothes are old,कपडे जुने आहेत,clothes old,174,1633,0.9943,0.8793
+0098.npy,57 shirt white(2).mp4,57,shirt is white,शर्ट पांढरा आहे,shirt white,216,1633,0.8009,0.9306
+0100.npy,58 pants old.mp4,58,pants are old,पॅंट जुनी आहे,pants old,141,1633,0.8085,0.8723
+0101.npy,58 pants old_1.mp4,58,pants are old,पॅंट जुनी आहे,pants old,147,1633,0.966,0.8639
+0102.npy,59 socks torn(2).mp4,59,socks are torn,मोजे फाटलेले आहेत,socks torn,165,1633,0.6909,0.9576
+0105.npy,6 girl hungry.mp4,6,girl is hungry,मुलगी भुकेली आहे,girl hungry,189,1633,1.0,0.9418
+0107.npy,60 shoes dirty.mp4,60,shoes are dirty,शूज गलिच्छ आहेत,shoes dirty,132,1633,0.9773,0.9545
+0108.npy,61 Health important(2).mp4,61,Health is important,आरोग्य महत्वाचे आहे,health important,162,1633,0.8025,0.9259
+0109.npy,61 Health important.mp4,61,Health is important,आरोग्य महत्वाचे आहे,health important,156,1633,0.9615,0.9423
+0110.npy,62 your hands wash(2).mp4,62,wash your hands,आपले हात धुआ,your hands wash,186,1633,0.8978,0.9624
+0111.npy,62 your hands wash.mp4,62,wash your hands,आपले हात धुआ,your hands wash,165,1633,1.0,0.9515
+0113.npy,63 i her give ten rupees have.mp4,63,i have to give her ten rupees,मला तिला दहा रुपये द्यावे लागतील.,i her give ten rupees have,228,1633,0.943,0.9518
+0114.npy,64 Money american use dollars-GZoEyI.mp4,64,dollars are american currency,डॉलर हे अमेरिकन चलन आहे.,money american use dollars,219,1633,0.7626,1.0
+0115.npy,64 Money american use dollars.mp4,64,dollars are american currency,डॉलर हे अमेरिकन चलन आहे.,money american use dollars,219,1633,0.7443,0.9909
+0117.npy,65 coins many too.mp4,65,coins are too many,मला तिला दहा रुपये द्यावे लागतील,coins many too,150,1633,0.9867,0.9733
+0118.npy,66 ticket cost what.mp4,66,what is thecost of tickets,तिकिटांची किंमत किती आहे?,tickets cost what,168,1633,0.9286,0.994
+0120.npy,67 i paisa five have(2).mp4,67,i have five paisa,नाणी खूप आहेत,i paisa five have,186,1633,0.9086,0.9194
+0121.npy,67 i paisa five have.mp4,67,i have five paisa,नाणी खूप आहेत,i paisa five have,177,1633,1.0,0.9605
+0122.npy,68 there zoo in animals many(2).mp4,68,there are many animals in zoo,तिकिटांची किंमत काय आहे,there zoo in animals many,237,1633,0.8481,0.9705
+0123.npy,68 there zoo in animals many.mp4,68,there are many animals in zoo,तिकिटांची किंमत काय आहे,there zoo in animals many,171,1633,0.9942,0.9591
+0124.npy,69 Cat apet animal(2).mp4,69,Cat is apet animal,मांजर हा चपखल प्राणी आहे,cat pet animal,189,1633,0.8466,0.9153
+0125.npy,69 Cat apet animal.mp4,69,Cat is apet animal,मांजर हा चपखल प्राणी आहे,cat pet animal,174,1633,0.977,0.9425
+0126.npy,7 marraige today(2).mp4,7,Marriage is today,आज लग्न आहे,marriage today,129,1633,0.7054,0.8062
+0127.npy,7 marraige today.mp4,7,Marriage is today,आज लग्न आहे,marriage today,123,1633,1.0,0.935
+0128.npy,70 dog pet animal(2).mp4,70,dog is a pet animal,कुत्रा हा पाळीव प्राणी आहे,dog pet animal,171,1633,0.8596,0.9532
+0129.npy,70 dog pet animal.mp4,70,dog is a pet animal,कुत्रा हा पाळीव प्राणी आहे,dog pet animal,165,1633,0.9939,0.9515
+0130.npy,71 birds sky fly.mp4,71,birds fly in sky,पक्षी आकाशात उडतात,birds sky fly,270,1633,0.9333,0.9667
+0131.npy,71 birds sky fly_1.mp4,71,birds fly in sky,पक्षी आकाशात उडतात,birds sky fly,267,1633,0.7566,0.9513
+0133.npy,72 i bathroom go.mp4,72,i go to bathroom,मी बाथरूमला जातो,i bathroom go,198,1633,1.0,0.9747
+0134.npy,73 my teeth brush(2).mp4,73,i brush  my teeth,मी दात घासतो,my teeth brush,153,1633,0.9935,0.9739
+0135.npy,73 my teeth brush.mp4,73,i brush  my teeth,मी दात घासतो,my teeth brush,162,1633,0.858,0.9938
+0136.npy,74 her teeth broke.mp4,74,she broke her teeth,तिने तिचे दात तोडले,her teeth broke,162,1633,0.9877,0.9815
+0137.npy,75 sleep well(2).mp4,75,sleep well,चांगली झोप,sleep well,105,1633,0.981,0.9905
+0138.npy,75 sleep well.mp4,75,sleep well,चांगली झोप,sleep well,105,1633,0.981,0.7429
+0140.npy,76 his hair comb will.mp4,76,he will comb his hair,तो त्याचे केस चोळणार आहे.,his hair comb will,246,1633,1.0,0.874
+0141.npy,77 room in sun light 2.mp4,77,there is sun light in room,खोलीत सूर्यप्रकाश आहे,room in sun light,207,1633,0.8454,0.9855
+0142.npy,77 room in sun light.mp4,77,there is sun light in room,खोलीत सूर्यप्रकाश आहे,room in sun light,195,1633,1.0,0.9846
+0143.npy,79 your Teeth clean 2.mp4,79,clean yourTeeth,आपले दात स्वच्छ करा,your teeth clean,144,1633,1.0,0.9653
+0145.npy,8 aunty plants water(2).mp4,8,aunty is watring plants,आंटी झाडांना पाणी देत ​​आहे,aunty plants water,222,1633,0.8514,0.9685
+0146.npy,80 floor clean(2).mp4,80,clean the floor,फरशी स्वच्छ करा,floor clean,276,1633,0.8913,0.8225
+0147.npy,80 floor clean.mp4,80,clean the floor,फरशी स्वच्छ करा,floor clean,246,1633,0.9675,0.9593
+0149.npy,81 this comb wooden.mp4,81,this is a wooden comb,ही एक लाकडी कंगवा आहे,this comb wooden,168,1633,1.0,0.9762
+0150.npy,9 uncle friuts get(2).mp4,9,uncle gets fruits,काकांना फळे मिळतात,uncle fruits get,156,1633,0.5577,0.9872
+0151.npy,9 uncle friuts get.mp4,9,uncle gets fruits,काकांना फळे मिळतात,uncle fruits get,165,1633,0.9939,0.9697

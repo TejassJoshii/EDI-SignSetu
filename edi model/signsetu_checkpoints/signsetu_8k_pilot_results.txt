@@ -1,0 +1,6 @@
+Baseline validation loss: 4.2763107922127315
+Baseline validation accuracy: 0.2123486511364441
+Pilot training loss: 3.444479454159476
+After-pilot validation loss: 4.299689674498989
+After-pilot validation accuracy: 0.21801317000637258
+Training batches completed: 100

@@ -1,0 +1,16 @@
+filename,video,sentence_id,english,marathi,gloss,frames,features,left_hand_detection,right_hand_detection
+0019.npy,18 i home reach very late.mp4,18,i came home very late,मी खूप उशीरा घरी आलो,i home reach very late,186,1633,0.9731,0.9409
+0022.npy,2 Home welcome- Copy.mp4,2,welcome home,घरात स्वागत आहे,home welcome,114,1633,0.9825,0.9298
+0037.npy,28 you work finish(2).mp4,28,finish your work,तुमचे काम पूर्ण करा,you work finish,138,1633,0.8768,0.9565
+0042.npy,3 family big.mp4,3,familly is big,कुटुंब मोठे आहे,family big,99,1633,0.9798,0.8586
+0043.npy,30 hot very here(2).mp4,30,it is veryhot here,येथे खूप गरम आहे,hot very here,168,1633,0.9405,0.9702
+0045.npy,31 food taste good(2).mp4,31,food is tastty,अन्न चवदार आहे,food taste good,144,1633,0.4861,0.9722
+0070.npy,44 i black coffe like(2).mp4,44,i love black  coffee,मला ब्लॅक कॉफी आवडते,i black coffee like,168,1633,0.994,0.9643
+0079.npy,48 he drink more.mp4,48,he drinks too much,तो खूप मद्यपान करतो,he drink more,135,1633,0.9778,0.9556
+0094.npy,55 cookies fresh(2).mp4,55,cookies are fresh,कुकीज ताज्या आहेत,cookies fresh,210,1633,0.6095,0.9571
+0104.npy,6 girl hungry(2).mp4,6,girl is hungry,मुलगी भुकेली आहे,girl hungry,216,1633,0.7361,0.875
+0112.npy,63 i her give ten rupees have(2).mp4,63,i have to give her ten rupees,मला तिला दहा रुपये द्यावे लागतील.,i her give ten rupees have,252,1633,0.8214,0.9484
+0119.npy,66 tickets cost what.mp4,66,what is thecost of tickets,तिकिटांची किंमत किती आहे?,tickets cost what,138,1633,1.0,0.971
+0139.npy,76 his hair comb will(2).mp4,76,he will comb his hair,तो त्याचे केस चोळणार आहे.,his hair comb will,234,1633,0.9615,0.8675
+0144.npy,8 aunty plants water(2)- Copy.mp4,8,aunty is watring plants,आंटी झाडांना पाणी देत ​​आहे,aunty plants water,222,1633,0.8108,0.964
+0148.npy,81 this comb wooden(2).mp4,81,this is a wooden comb,ही एक लाकडी कंगवा आहे,this comb wooden,159,1633,0.7358,0.8365

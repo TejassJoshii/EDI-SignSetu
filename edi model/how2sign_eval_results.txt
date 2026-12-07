@@ -1,0 +1,18 @@
+=======================================================
+HOW2SIGN FULL TEST EVALUATION (195 CLIPS)
+=======================================================
+Exact Sentence Matches : 0 / 195 (0.00%)
+Unique Predictions     : 25 / 195 (12.82%)
+Word Overlap Precision : 16.01%
+Word Overlap Recall    : 14.27%
+Word Overlap F1        : 15.09%
+Corpus Mean BLEU-1     : 11.17
+Corpus Mean BLEU-2     : 3.73
+Corpus Mean ROUGE-L F1 : 12.15%
+=======================================================
+Top 5 Most Frequent Predictions:
+  [67x] So, I'm going to talk about how to do it in the cup of casts.
+  [34x] So, I'm going to talk about how to do it.
+  [16x] So, I'm going to talk about how to do the piece of the book.
+  [15x] So, I'm going to talk about how to do the piece of the piece of the book.
+  [10x] So, I'm going to talk about how to do it in the cup of cast.

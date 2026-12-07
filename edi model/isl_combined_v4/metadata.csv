@@ -1,0 +1,840 @@
+filename,source,video,sentence_id,english,marathi,gloss,frames,features,left_hand_detection,right_hand_detection
+cslrt_0000.npy,cslrt,He is going into the room/MVI_6503.MP4,cslrt_000,he is going into the room,,he go into room,130,1633,0.4769,0.6077
+cslrt_0001.npy,cslrt,He is going into the room/he is going into the room (2).mp4,cslrt_000,he is going into the room,,he go into room,100,1633,0.97,0.76
+cslrt_0002.npy,cslrt,He is going into the room/he is going into the room.mp4,cslrt_000,he is going into the room,,he go into room,75,1633,0.7733,0.32
+cslrt_0003.npy,cslrt,He is going into the room/room (2).MP4,cslrt_000,he is going into the room,,he go into room,146,1633,0.4932,0.6301
+cslrt_0004.npy,cslrt,He is going into the room/room (3).MP4,cslrt_000,he is going into the room,,he go into room,114,1633,0.8246,0.7807
+cslrt_0005.npy,cslrt,He is going into the room/room (4).MP4,cslrt_000,he is going into the room,,he go into room,128,1633,0.6484,0.6094
+cslrt_0006.npy,cslrt,He is going into the room/room.MP4,cslrt_000,he is going into the room,,he go into room,113,1633,0.4159,0.4956
+cslrt_0007.npy,cslrt,No need to worry dont worry/MVI_6496.MP4,cslrt_001,no need to worry dont worry,,no need worry do not worry,97,1633,0.2577,0.5258
+cslrt_0008.npy,cslrt,This place is beautiful/MVI_6502.MP4,cslrt_002,this place is beautiful,,this place beautiful,105,1633,0.3429,0.419
+cslrt_0009.npy,cslrt,This place is beautiful/beautiful (2).MP4,cslrt_002,this place is beautiful,,this place beautiful,128,1633,0.4922,0.4141
+cslrt_0010.npy,cslrt,This place is beautiful/beautiful (3).MP4,cslrt_002,this place is beautiful,,this place beautiful,95,1633,0.5579,0.6947
+cslrt_0011.npy,cslrt,This place is beautiful/beautiful (4).MP4,cslrt_002,this place is beautiful,,this place beautiful,112,1633,0.7054,0.6339
+cslrt_0012.npy,cslrt,This place is beautiful/beautiful.MP4,cslrt_002,this place is beautiful,,this place beautiful,97,1633,0.433,0.5773
+cslrt_0013.npy,cslrt,This place is beautiful/this place is beautiful (2).mp4,cslrt_002,this place is beautiful,,this place beautiful,50,1633,0.84,0.62
+cslrt_0014.npy,cslrt,This place is beautiful/this place is beautiful.mp4,cslrt_002,this place is beautiful,,this place beautiful,75,1633,0.56,0.2133
+cslrt_0015.npy,cslrt,are you free today/are you free today (2).mp4,cslrt_003,are you free today,,you free today,25,1633,1.0,0.76
+cslrt_0016.npy,cslrt,are you free today/are you free today.mp4,cslrt_003,are you free today,,you free today,50,1633,0.84,0.86
+cslrt_0017.npy,cslrt,are you free today/free (2).MP4,cslrt_003,are you free today,,you free today,78,1633,0.4103,0.5385
+cslrt_0018.npy,cslrt,are you free today/free (3).MP4,cslrt_003,are you free today,,you free today,98,1633,0.5612,0.7347
+cslrt_0019.npy,cslrt,are you free today/free (4).MP4,cslrt_003,are you free today,,you free today,82,1633,0.6341,0.7073
+cslrt_0020.npy,cslrt,are you free today/free (5).MP4,cslrt_003,are you free today,,you free today,117,1633,0.641,0.7778
+cslrt_0021.npy,cslrt,are you free today/free.MP4,cslrt_003,are you free today,,you free today,101,1633,0.5347,0.6832
+cslrt_0022.npy,cslrt,are you hiding something/MVI_6209.MP4,cslrt_004,are you hiding something,,you hide something,95,1633,0.6842,0.7368
+cslrt_0023.npy,cslrt,are you hiding something/MVI_6507.MP4,cslrt_004,are you hiding something,,you hide something,83,1633,0.4096,0.4699
+cslrt_0024.npy,cslrt,are you hiding something/MVI_6685.MP4,cslrt_004,are you hiding something,,you hide something,87,1633,0.4023,0.5402
+cslrt_0025.npy,cslrt,are you hiding something/MVI_6817.MP4,cslrt_004,are you hiding something,,you hide something,101,1633,0.4158,0.5149
+cslrt_0026.npy,cslrt,are you hiding something/MVI_6958.MP4,cslrt_004,are you hiding something,,you hide something,106,1633,0.6038,0.5283
+cslrt_0027.npy,cslrt,are you hiding something/are you hiding something (2).mp4,cslrt_004,are you hiding something,,you hide something,50,1633,0.8,0.56
+cslrt_0028.npy,cslrt,are you hiding something/are you hiding something.mp4,cslrt_004,are you hiding something,,you hide something,50,1633,0.74,0.5
+cslrt_0029.npy,cslrt,bring water for me/bring water for me (1).MP4,cslrt_005,bring water for me,,bring water me,116,1633,0.0,0.4741
+cslrt_0030.npy,cslrt,bring water for me/bring water for me (3).MP4,cslrt_005,bring water for me,,bring water me,91,1633,0.0,0.6154
+cslrt_0031.npy,cslrt,bring water for me/bring water for me (4).MP4,cslrt_005,bring water for me,,bring water me,90,1633,0.0,0.5111
+cslrt_0032.npy,cslrt,bring water for me/bring water for me (5).MP4,cslrt_005,bring water for me,,bring water me,98,1633,0.0,0.7143
+cslrt_0033.npy,cslrt,bring water for me/bring water for me (6).mp4,cslrt_005,bring water for me,,bring water me,50,1633,1.0,0.68
+cslrt_0034.npy,cslrt,bring water for me/bring water for me (7).mp4,cslrt_005,bring water for me,,bring water me,50,1633,0.76,0.42
+cslrt_0035.npy,cslrt,bring water for me/bring water for me (8).MP4,cslrt_005,bring water for me,,bring water me,97,1633,0.0515,0.2784
+cslrt_0036.npy,cslrt,can i help you/can i help you (2).mp4,cslrt_006,can i help you,,i help you,50,1633,0.96,0.54
+cslrt_0037.npy,cslrt,can i help you/can i help you.mp4,cslrt_006,can i help you,,i help you,75,1633,0.9467,0.5733
+cslrt_0038.npy,cslrt,can i help you/cannot help.MP4,cslrt_006,can i help you,,i help you,95,1633,0.7474,0.7263
+cslrt_0039.npy,cslrt,can i help you/help (2).MP4,cslrt_006,can i help you,,i help you,76,1633,0.3947,0.4868
+cslrt_0040.npy,cslrt,can i help you/help (3).MP4,cslrt_006,can i help you,,i help you,105,1633,0.4667,0.8381
+cslrt_0041.npy,cslrt,can i help you/help (4).MP4,cslrt_006,can i help you,,i help you,92,1633,0.4891,0.6196
+cslrt_0042.npy,cslrt,can i help you/help (5).MP4,cslrt_006,can i help you,,i help you,99,1633,0.3232,0.3636
+cslrt_0043.npy,cslrt,can i help you/help.MP4,cslrt_006,can i help you,,i help you,110,1633,0.4636,0.5909
+cslrt_0044.npy,cslrt,can you repeat that please/can you repeat that please (1).MP4,cslrt_007,can you repeat that please,,you repeat please,110,1633,0.4182,0.2636
+cslrt_0045.npy,cslrt,can you repeat that please/can you repeat that please (3).MP4,cslrt_007,can you repeat that please,,you repeat please,109,1633,0.0,0.4679
+cslrt_0046.npy,cslrt,can you repeat that please/can you repeat that please (4).MP4,cslrt_007,can you repeat that please,,you repeat please,92,1633,0.0,0.4565
+cslrt_0047.npy,cslrt,can you repeat that please/can you repeat that please (5).MP4,cslrt_007,can you repeat that please,,you repeat please,100,1633,0.25,0.64
+cslrt_0048.npy,cslrt,can you repeat that please/can you repeat that please (6).MP4,cslrt_007,can you repeat that please,,you repeat please,101,1633,0.0,0.703
+cslrt_0049.npy,cslrt,can you repeat that please/can you repeat that please (7).mp4,cslrt_007,can you repeat that please,,you repeat please,25,1633,1.0,0.72
+cslrt_0050.npy,cslrt,can you repeat that please/can you repeat that please (8).mp4,cslrt_007,can you repeat that please,,you repeat please,99,1633,0.9293,0.7273
+cslrt_0051.npy,cslrt,comb your hair/comb (2).MP4,cslrt_008,comb your hair,,comb you hair,91,1633,0.5934,0.6593
+cslrt_0052.npy,cslrt,comb your hair/comb (3).MP4,cslrt_008,comb your hair,,comb you hair,140,1633,0.4857,0.4786
+cslrt_0053.npy,cslrt,comb your hair/comb (4).MP4,cslrt_008,comb your hair,,comb you hair,98,1633,0.4388,0.6939
+cslrt_0054.npy,cslrt,comb your hair/comb (5).MP4,cslrt_008,comb your hair,,comb you hair,98,1633,0.8673,0.6939
+cslrt_0055.npy,cslrt,comb your hair/comb your hair (2).mp4,cslrt_008,comb your hair,,comb you hair,50,1633,0.68,0.76
+cslrt_0056.npy,cslrt,comb your hair/comb your hair.mp4,cslrt_008,comb your hair,,comb you hair,75,1633,0.88,0.5867
+cslrt_0057.npy,cslrt,comb your hair/comb.MP4,cslrt_008,comb your hair,,comb you hair,128,1633,0.6016,0.7812
+cslrt_0058.npy,cslrt,congratulations/congratulations (2).mp4,cslrt_009,congratulations,,congratulations,50,1633,1.0,0.5
+cslrt_0059.npy,cslrt,congratulations/congratulations (3).MP4,cslrt_009,congratulations,,congratulations,81,1633,0.0,0.1728
+cslrt_0060.npy,cslrt,congratulations/congratulations (4).MP4,cslrt_009,congratulations,,congratulations,62,1633,0.0,0.6452
+cslrt_0061.npy,cslrt,congratulations/congratulations (5).MP4,cslrt_009,congratulations,,congratulations,90,1633,0.2222,0.0667
+cslrt_0062.npy,cslrt,congratulations/congratulations (6).MP4,cslrt_009,congratulations,,congratulations,63,1633,0.0,0.3175
+cslrt_0063.npy,cslrt,congratulations/congratulations (7).MP4,cslrt_009,congratulations,,congratulations,54,1633,0.0,0.537
+cslrt_0064.npy,cslrt,congratulations/congratulations.mp4,cslrt_009,congratulations,,congratulations,50,1633,1.0,0.86
+cslrt_0065.npy,cslrt,could you please talk slower/could you please talk slower (1).mp4,cslrt_010,could you please talk slower,,you please talk slower,50,1633,0.94,0.74
+cslrt_0066.npy,cslrt,could you please talk slower/could you please talk slower (2).mp4,cslrt_010,could you please talk slower,,you please talk slower,75,1633,0.8533,0.7733
+cslrt_0067.npy,cslrt,could you please talk slower/could you please talk slower (3).MP4,cslrt_010,could you please talk slower,,you please talk slower,141,1633,0.227,0.0709
+cslrt_0068.npy,cslrt,could you please talk slower/could you please talk slower (4).MP4,cslrt_010,could you please talk slower,,you please talk slower,119,1633,0.605,0.7563
+cslrt_0069.npy,cslrt,could you please talk slower/could you please talk slower (5).MP4,cslrt_010,could you please talk slower,,you please talk slower,105,1633,0.4667,0.6476
+cslrt_0070.npy,cslrt,could you please talk slower/could you please talk slower (6).MP4,cslrt_010,could you please talk slower,,you please talk slower,120,1633,0.5667,0.7917
+cslrt_0071.npy,cslrt,could you please talk slower/could you please talk slower (7).MP4,cslrt_010,could you please talk slower,,you please talk slower,115,1633,0.5304,0.7826
+cslrt_0072.npy,cslrt,do me a favour/do me a favour (2).mp4,cslrt_011,do me a favour,,do me favour,75,1633,0.8533,0.5067
+cslrt_0073.npy,cslrt,do me a favour/do me a favour.mp4,cslrt_011,do me a favour,,do me favour,50,1633,1.0,0.96
+cslrt_0074.npy,cslrt,do me a favour/favour (2).MP4,cslrt_011,do me a favour,,do me favour,79,1633,0.1013,0.481
+cslrt_0075.npy,cslrt,do me a favour/favour (3).MP4,cslrt_011,do me a favour,,do me favour,110,1633,0.2636,0.5727
+cslrt_0076.npy,cslrt,do me a favour/favour (4).MP4,cslrt_011,do me a favour,,do me favour,87,1633,0.6782,0.6897
+cslrt_0077.npy,cslrt,do me a favour/favour (5).MP4,cslrt_011,do me a favour,,do me favour,98,1633,0.2857,0.5102
+cslrt_0078.npy,cslrt,do me a favour/favour.MP4,cslrt_011,do me a favour,,do me favour,95,1633,0.6,0.4737
+cslrt_0079.npy,cslrt,do not abuse him/abuse (2).MP4,cslrt_012,do not abuse him,,do not abuse him,182,1633,0.1374,0.6538
+cslrt_0080.npy,cslrt,do not abuse him/abuse (3).MP4,cslrt_012,do not abuse him,,do not abuse him,128,1633,0.3906,0.6641
+cslrt_0081.npy,cslrt,do not abuse him/abuse (4).MP4,cslrt_012,do not abuse him,,do not abuse him,146,1633,0.8356,0.5137
+cslrt_0082.npy,cslrt,do not abuse him/abuse.MP4,cslrt_012,do not abuse him,,do not abuse him,140,1633,0.1286,0.6857
+cslrt_0083.npy,cslrt,do not abuse him/do not abuse him (2).mp4,cslrt_012,do not abuse him,,do not abuse him,50,1633,0.98,0.68
+cslrt_0084.npy,cslrt,do not abuse him/do not abuse him.mp4,cslrt_012,do not abuse him,,do not abuse him,150,1633,0.9,0.7067
+cslrt_0085.npy,cslrt,do not be stubborn/do not be stubborn (2).mp4,cslrt_013,do not be stubborn,,do not be stubborn,75,1633,0.9067,0.84
+cslrt_0086.npy,cslrt,do not be stubborn/do not be stubborn.mp4,cslrt_013,do not be stubborn,,do not be stubborn,100,1633,0.92,0.46
+cslrt_0087.npy,cslrt,do not be stubborn/stubborn (2).MP4,cslrt_013,do not be stubborn,,do not be stubborn,130,1633,0.2846,0.7
+cslrt_0088.npy,cslrt,do not be stubborn/stubborn (3).MP4,cslrt_013,do not be stubborn,,do not be stubborn,158,1633,0.4494,0.8101
+cslrt_0089.npy,cslrt,do not be stubborn/stubborn (4).MP4,cslrt_013,do not be stubborn,,do not be stubborn,122,1633,0.3852,0.7049
+cslrt_0090.npy,cslrt,do not be stubborn/stubborn.MP4,cslrt_013,do not be stubborn,,do not be stubborn,115,1633,0.1913,0.5913
+cslrt_0091.npy,cslrt,do not hurt me/do not hurt me (2).mp4,cslrt_014,do not hurt me,,do not hurt me,50,1633,1.0,0.98
+cslrt_0092.npy,cslrt,do not hurt me/do not hurt me.mp4,cslrt_014,do not hurt me,,do not hurt me,75,1633,1.0,0.8533
+cslrt_0093.npy,cslrt,do not hurt me/hurt me (2).MP4,cslrt_014,do not hurt me,,do not hurt me,107,1633,0.0,0.7196
+cslrt_0094.npy,cslrt,do not hurt me/hurt me (3).MP4,cslrt_014,do not hurt me,,do not hurt me,84,1633,0.0,0.7976
+cslrt_0095.npy,cslrt,do not hurt me/hurt me (4).MP4,cslrt_014,do not hurt me,,do not hurt me,127,1633,0.6063,0.6535
+cslrt_0096.npy,cslrt,do not hurt me/hurt me.MP4,cslrt_014,do not hurt me,,do not hurt me,109,1633,0.0,0.578
+cslrt_0097.npy,cslrt,do not hurt me/hurt.MP4,cslrt_014,do not hurt me,,do not hurt me,89,1633,0.0,0.6067
+cslrt_0098.npy,cslrt,do not make me angry/do not make me angry (2).mp4,cslrt_015,do not make me angry,,do not make me angry,50,1633,0.52,0.82
+cslrt_0099.npy,cslrt,do not make me angry/do not make me angry.mp4,cslrt_015,do not make me angry,,do not make me angry,75,1633,0.9333,0.72
+cslrt_0100.npy,cslrt,do not make me angry/me angry (2).MP4,cslrt_015,do not make me angry,,do not make me angry,97,1633,0.1856,0.6495
+cslrt_0101.npy,cslrt,do not make me angry/me angry (3).MP4,cslrt_015,do not make me angry,,do not make me angry,108,1633,0.1852,0.6389
+cslrt_0102.npy,cslrt,do not make me angry/me angry (4).MP4,cslrt_015,do not make me angry,,do not make me angry,95,1633,0.3053,0.7789
+cslrt_0103.npy,cslrt,do not make me angry/me angry (5).MP4,cslrt_015,do not make me angry,,do not make me angry,91,1633,0.7143,0.5165
+cslrt_0104.npy,cslrt,do not make me angry/me angry.MP4,cslrt_015,do not make me angry,,do not make me angry,100,1633,0.24,0.58
+cslrt_0105.npy,cslrt,do not take it to the heart/do not take it to the heart (2).mp4,cslrt_016,do not take it to the heart,,do not take it heart,50,1633,0.86,0.84
+cslrt_0106.npy,cslrt,do not take it to the heart/do not take it to the heart.mp4,cslrt_016,do not take it to the heart,,do not take it heart,75,1633,0.7867,0.32
+cslrt_0107.npy,cslrt,do not take it to the heart/heart (2).MP4,cslrt_016,do not take it to the heart,,do not take it heart,120,1633,0.1167,0.6417
+cslrt_0108.npy,cslrt,do not take it to the heart/heart (3).MP4,cslrt_016,do not take it to the heart,,do not take it heart,122,1633,0.2049,0.6967
+cslrt_0109.npy,cslrt,do not take it to the heart/heart (4).MP4,cslrt_016,do not take it to the heart,,do not take it heart,113,1633,0.2566,0.6549
+cslrt_0110.npy,cslrt,do not take it to the heart/heart (5).MP4,cslrt_016,do not take it to the heart,,do not take it heart,109,1633,0.7248,0.6697
+cslrt_0111.npy,cslrt,do not take it to the heart/heart.MP4,cslrt_016,do not take it to the heart,,do not take it heart,119,1633,0.1429,0.6134
+cslrt_0112.npy,cslrt,do not worry/MVI_6633.MP4,cslrt_017,do not worry,,do not worry,105,1633,0.2476,0.8
+cslrt_0113.npy,cslrt,do not worry/do not worry (2).mp4,cslrt_017,do not worry,,do not worry,75,1633,0.9333,0.9467
+cslrt_0114.npy,cslrt,do not worry/do not worry.mp4,cslrt_017,do not worry,,do not worry,75,1633,1.0,0.8533
+cslrt_0115.npy,cslrt,do not worry/worry (2).MP4,cslrt_017,do not worry,,do not worry,98,1633,0.0,0.6327
+cslrt_0116.npy,cslrt,do not worry/worry (3).MP4,cslrt_017,do not worry,,do not worry,88,1633,0.0,0.8409
+cslrt_0117.npy,cslrt,do not worry/worry (4).MP4,cslrt_017,do not worry,,do not worry,104,1633,0.7692,0.8365
+cslrt_0118.npy,cslrt,do not worry/worry.MP4,cslrt_017,do not worry,,do not worry,97,1633,0.2474,0.5258
+cslrt_0119.npy,cslrt,do you need something/do you need something (2).mp4,cslrt_018,do you need something,,do you need something,50,1633,0.84,0.8
+cslrt_0120.npy,cslrt,do you need something/do you need something.mp4,cslrt_018,do you need something,,do you need something,50,1633,0.32,0.44
+cslrt_0121.npy,cslrt,do you need something/need something (2).MP4,cslrt_018,do you need something,,do you need something,144,1633,0.6528,0.6389
+cslrt_0122.npy,cslrt,do you need something/need something.MP4,cslrt_018,do you need something,,do you need something,157,1633,0.4395,0.6943
+cslrt_0123.npy,cslrt,do you need something/something (2).MP4,cslrt_018,do you need something,,do you need something,101,1633,0.3762,0.5149
+cslrt_0124.npy,cslrt,do you need something/something (3).MP4,cslrt_018,do you need something,,do you need something,140,1633,0.7429,0.5357
+cslrt_0125.npy,cslrt,do you need something/something.MP4,cslrt_018,do you need something,,do you need something,113,1633,0.4956,0.6991
+cslrt_0126.npy,cslrt,go and sleep/go and sleep (2).mp4,cslrt_019,go and sleep,,go sleep,50,1633,0.58,0.72
+cslrt_0127.npy,cslrt,go and sleep/go and sleep.mp4,cslrt_019,go and sleep,,go sleep,50,1633,0.86,0.94
+cslrt_0128.npy,cslrt,go and sleep/sleep (2).MP4,cslrt_019,go and sleep,,go sleep,143,1633,0.3636,0.7692
+cslrt_0129.npy,cslrt,go and sleep/sleep (3).MP4,cslrt_019,go and sleep,,go sleep,67,1633,0.0149,0.6269
+cslrt_0130.npy,cslrt,go and sleep/sleep (4).MP4,cslrt_019,go and sleep,,go sleep,89,1633,0.3258,0.5281
+cslrt_0131.npy,cslrt,go and sleep/sleep (5).MP4,cslrt_019,go and sleep,,go sleep,99,1633,0.4444,0.4444
+cslrt_0132.npy,cslrt,go and sleep/sleep (6).MP4,cslrt_019,go and sleep,,go sleep,89,1633,0.809,0.6517
+cslrt_0133.npy,cslrt,go and sleep/sleep.MP4,cslrt_019,go and sleep,,go sleep,102,1633,0.2255,0.4804
+cslrt_0134.npy,cslrt,had your food/food (2).MP4,cslrt_020,had your food,,your food,89,1633,0.0,0.6854
+cslrt_0135.npy,cslrt,had your food/food (3).MP4,cslrt_020,had your food,,your food,87,1633,0.0,0.7816
+cslrt_0136.npy,cslrt,had your food/food (4).MP4,cslrt_020,had your food,,your food,101,1633,0.0,0.3267
+cslrt_0137.npy,cslrt,had your food/food (5).MP4,cslrt_020,had your food,,your food,93,1633,0.0,0.6989
+cslrt_0138.npy,cslrt,had your food/food.MP4,cslrt_020,had your food,,your food,91,1633,0.0,0.6154
+cslrt_0139.npy,cslrt,had your food/had your food (2).mp4,cslrt_020,had your food,,your food,50,1633,1.0,0.88
+cslrt_0140.npy,cslrt,had your food/had your food.mp4,cslrt_020,had your food,,your food,50,1633,1.0,0.94
+cslrt_0141.npy,cslrt,he came by train/he came by train (2).mp4,cslrt_021,he came by train,,he came train,100,1633,0.72,0.41
+cslrt_0142.npy,cslrt,he came by train/he came by train.mp4,cslrt_021,he came by train,,he came train,50,1633,0.86,0.56
+cslrt_0143.npy,cslrt,he came by train/train (2).MP4,cslrt_021,he came by train,,he came train,99,1633,0.2929,0.5556
+cslrt_0144.npy,cslrt,he came by train/train (3).MP4,cslrt_021,he came by train,,he came train,116,1633,0.3017,0.4828
+cslrt_0145.npy,cslrt,he came by train/train (4).MP4,cslrt_021,he came by train,,he came train,106,1633,0.5,0.6887
+cslrt_0146.npy,cslrt,he came by train/train (5).MP4,cslrt_021,he came by train,,he came train,127,1633,0.1181,0.2362
+cslrt_0147.npy,cslrt,he came by train/train.MP4,cslrt_021,he came by train,,he came train,112,1633,0.3661,0.4911
+cslrt_0148.npy,cslrt,he is on the way/he is on the way (2).mp4,cslrt_022,he is on the way,,he on way,25,1633,0.92,0.08
+cslrt_0149.npy,cslrt,he is on the way/he is on the way.mp4,cslrt_022,he is on the way,,he on way,25,1633,1.0,0.8
+cslrt_0150.npy,cslrt,he is on the way/way (2).MP4,cslrt_022,he is on the way,,he on way,114,1633,0.0,0.5702
+cslrt_0151.npy,cslrt,he is on the way/way (3).MP4,cslrt_022,he is on the way,,he on way,118,1633,0.0,0.6102
+cslrt_0152.npy,cslrt,he is on the way/way (4).MP4,cslrt_022,he is on the way,,he on way,91,1633,0.989,0.8791
+cslrt_0153.npy,cslrt,he is on the way/way.MP4,cslrt_022,he is on the way,,he on way,86,1633,0.0,0.6395
+cslrt_0154.npy,cslrt,he she is my friend/MVI_6500.MP4,cslrt_023,he she is my friend,,he she my friend,90,1633,0.2556,0.5333
+cslrt_0155.npy,cslrt,he she is my friend/friend (2).MP4,cslrt_023,he she is my friend,,he she my friend,83,1633,0.1928,0.5663
+cslrt_0156.npy,cslrt,he she is my friend/friend (3).MP4,cslrt_023,he she is my friend,,he she my friend,76,1633,0.3289,0.6579
+cslrt_0157.npy,cslrt,he she is my friend/friend (4).MP4,cslrt_023,he she is my friend,,he she my friend,94,1633,0.2553,0.8191
+cslrt_0158.npy,cslrt,he she is my friend/friend.MP4,cslrt_023,he she is my friend,,he she my friend,78,1633,0.4359,0.7051
+cslrt_0159.npy,cslrt,he she is my friend/heshe is my friend.mp4,cslrt_023,he she is my friend,,he she my friend,50,1633,0.8,0.66
+cslrt_0160.npy,cslrt,he she is my friend/she is my friend.mp4,cslrt_023,he she is my friend,,he she my friend,75,1633,0.76,0.52
+cslrt_0161.npy,cslrt,he would be coming today/he would be coming today (2).mp4,cslrt_024,he would be coming today,,he coming today,75,1633,0.96,0.7067
+cslrt_0162.npy,cslrt,he would be coming today/he would be coming today.mp4,cslrt_024,he would be coming today,,he coming today,75,1633,0.9067,0.56
+cslrt_0163.npy,cslrt,he would be coming today/today (2).MP4,cslrt_024,he would be coming today,,he coming today,108,1633,0.3519,0.4352
+cslrt_0164.npy,cslrt,he would be coming today/today (3).MP4,cslrt_024,he would be coming today,,he coming today,138,1633,0.3623,0.5507
+cslrt_0165.npy,cslrt,he would be coming today/today (4).MP4,cslrt_024,he would be coming today,,he coming today,157,1633,0.6624,0.7898
+cslrt_0166.npy,cslrt,he would be coming today/today (5).MP4,cslrt_024,he would be coming today,,he coming today,132,1633,0.7879,0.5909
+cslrt_0167.npy,cslrt,he would be coming today/today.MP4,cslrt_024,he would be coming today,,he coming today,110,1633,0.4091,0.5727
+cslrt_0168.npy,cslrt,help me/help me (1).MP4,cslrt_025,help me,,help me,104,1633,0.2885,0.4904
+cslrt_0169.npy,cslrt,help me/help me (3).MP4,cslrt_025,help me,,help me,84,1633,0.131,0.1548
+cslrt_0170.npy,cslrt,help me/help me (4).MP4,cslrt_025,help me,,help me,76,1633,0.5526,0.8816
+cslrt_0171.npy,cslrt,help me/help me (5).MP4,cslrt_025,help me,,help me,71,1633,0.338,0.9437
+cslrt_0172.npy,cslrt,help me/help me (6).mp4,cslrt_025,help me,,help me,25,1633,0.72,0.8
+cslrt_0173.npy,cslrt,help me/help me (7).mp4,cslrt_025,help me,,help me,25,1633,0.4,0.32
+cslrt_0174.npy,cslrt,help me/help me (8).MP4,cslrt_025,help me,,help me,98,1633,0.0612,0.6837
+cslrt_0175.npy,cslrt,hi how are you/hi how are you (1).mp4,cslrt_026,hi how are you,,hi how you,75,1633,0.24,0.5733
+cslrt_0176.npy,cslrt,hi how are you/hi how are you (2).mp4,cslrt_026,hi how are you,,hi how you,100,1633,0.45,0.56
+cslrt_0177.npy,cslrt,hi how are you/hi how are you (3).MP4,cslrt_026,hi how are you,,hi how you,112,1633,0.0893,0.2321
+cslrt_0178.npy,cslrt,hi how are you/hi how are you (4).MP4,cslrt_026,hi how are you,,hi how you,156,1633,0.4038,0.5705
+cslrt_0179.npy,cslrt,hi how are you/hi how are you (5).MP4,cslrt_026,hi how are you,,hi how you,104,1633,0.2981,0.5481
+cslrt_0180.npy,cslrt,hi how are you/hi how are you (6).MP4,cslrt_026,hi how are you,,hi how you,108,1633,0.3519,0.6667
+cslrt_0181.npy,cslrt,hi how are you/hi how are you (7).MP4,cslrt_026,hi how are you,,hi how you,92,1633,0.5543,0.8804
+cslrt_0182.npy,cslrt,how are things/how are things (2).mp4,cslrt_027,how are things,,how things,25,1633,0.84,0.92
+cslrt_0183.npy,cslrt,how are things/how are things.mp4,cslrt_027,how are things,,how things,100,1633,0.95,0.59
+cslrt_0184.npy,cslrt,how are things/things (2).MP4,cslrt_027,how are things,,how things,150,1633,0.2533,0.7733
+cslrt_0185.npy,cslrt,how are things/things (3).MP4,cslrt_027,how are things,,how things,165,1633,0.3576,0.8364
+cslrt_0186.npy,cslrt,how are things/things (4).MP4,cslrt_027,how are things,,how things,186,1633,0.7527,0.5806
+cslrt_0187.npy,cslrt,how are things/things.MP4,cslrt_027,how are things,,how things,190,1633,0.2737,0.7053
+cslrt_0188.npy,cslrt,how can i help you/how can i help you (1).mp4,cslrt_028,how can i help you,,how i help you,25,1633,0.88,0.6
+cslrt_0189.npy,cslrt,how can i help you/how can i help you (2).mp4,cslrt_028,how can i help you,,how i help you,50,1633,0.68,0.54
+cslrt_0190.npy,cslrt,how can i help you/how can i help you (3).MP4,cslrt_028,how can i help you,,how i help you,135,1633,0.3556,0.3407
+cslrt_0191.npy,cslrt,how can i help you/how can i help you (4).MP4,cslrt_028,how can i help you,,how i help you,91,1633,0.3297,0.5275
+cslrt_0192.npy,cslrt,how can i help you/how can i help you (5).MP4,cslrt_028,how can i help you,,how i help you,86,1633,0.6279,0.6279
+cslrt_0193.npy,cslrt,how can i help you/how can i help you (6).MP4,cslrt_028,how can i help you,,how i help you,97,1633,0.1959,0.6804
+cslrt_0194.npy,cslrt,how can i help you/how can i help you (7).MP4,cslrt_028,how can i help you,,how i help you,91,1633,0.2967,0.6703
+cslrt_0195.npy,cslrt,how can i trust you/how can i trust you (2).mp4,cslrt_029,how can i trust you,,how i trust you,50,1633,0.96,0.64
+cslrt_0196.npy,cslrt,how can i trust you/how can i trust you.mp4,cslrt_029,how can i trust you,,how i trust you,75,1633,0.96,0.6133
+cslrt_0197.npy,cslrt,how can i trust you/trust (2).MP4,cslrt_029,how can i trust you,,how i trust you,96,1633,0.0,0.7396
+cslrt_0198.npy,cslrt,how can i trust you/trust (3).MP4,cslrt_029,how can i trust you,,how i trust you,156,1633,0.2244,0.6667
+cslrt_0199.npy,cslrt,how can i trust you/trust (4).MP4,cslrt_029,how can i trust you,,how i trust you,124,1633,0.5,0.6935
+cslrt_0200.npy,cslrt,how can i trust you/trust (5).MP4,cslrt_029,how can i trust you,,how i trust you,114,1633,0.8333,0.5175
+cslrt_0201.npy,cslrt,how can i trust you/trust.MP4,cslrt_029,how can i trust you,,how i trust you,117,1633,0.0,0.6838
+cslrt_0202.npy,cslrt,how dare you/dare (2).MP4,cslrt_030,how dare you,,how dare you,77,1633,0.2078,0.5455
+cslrt_0203.npy,cslrt,how dare you/dare (3).MP4,cslrt_030,how dare you,,how dare you,95,1633,0.2316,0.6526
+cslrt_0204.npy,cslrt,how dare you/dare (4).MP4,cslrt_030,how dare you,,how dare you,79,1633,0.6582,0.6076
+cslrt_0205.npy,cslrt,how dare you/dare (5).MP4,cslrt_030,how dare you,,how dare you,90,1633,0.8,0.5444
+cslrt_0206.npy,cslrt,how dare you/dare.MP4,cslrt_030,how dare you,,how dare you,93,1633,0.3871,0.5376
+cslrt_0207.npy,cslrt,how dare you/how dare you (2).mp4,cslrt_030,how dare you,,how dare you,100,1633,1.0,0.9
+cslrt_0208.npy,cslrt,how dare you/how dare you.mp4,cslrt_030,how dare you,,how dare you,50,1633,0.82,0.52
+cslrt_0209.npy,cslrt,how old are you/how old are you (1).mp4,cslrt_031,how old are you,,how old you,50,1633,0.96,0.72
+cslrt_0210.npy,cslrt,how old are you/how old are you (2).mp4,cslrt_031,how old are you,,how old you,50,1633,1.0,0.76
+cslrt_0211.npy,cslrt,how old are you/how old are you (3).MP4,cslrt_031,how old are you,,how old you,111,1633,0.8198,0.3423
+cslrt_0212.npy,cslrt,how old are you/how old are you (4).MP4,cslrt_031,how old are you,,how old you,109,1633,0.0,0.5321
+cslrt_0213.npy,cslrt,how old are you/how old are you (5).MP4,cslrt_031,how old are you,,how old you,97,1633,1.0,0.4845
+cslrt_0214.npy,cslrt,how old are you/how old are you (6).MP4,cslrt_031,how old are you,,how old you,81,1633,0.0,0.7531
+cslrt_0215.npy,cslrt,how old are you/how old are you (7).MP4,cslrt_031,how old are you,,how old you,87,1633,0.0,0.8161
+cslrt_0216.npy,cslrt,i am (age)/i am (age) (1).MP4,cslrt_032,i am (age),,i age,86,1633,0.1512,0.3837
+cslrt_0217.npy,cslrt,i am (age)/i am (age) (2).MP4,cslrt_032,i am (age),,i age,74,1633,0.0,0.5541
+cslrt_0218.npy,cslrt,i am (age)/i am (age) (3).MP4,cslrt_032,i am (age),,i age,63,1633,0.0,0.5873
+cslrt_0219.npy,cslrt,i am (age)/i am (age) (4).MP4,cslrt_032,i am (age),,i age,72,1633,0.0,0.5417
+cslrt_0220.npy,cslrt,i am (age)/i am (age) (5).MP4,cslrt_032,i am (age),,i age,66,1633,0.0,0.5152
+cslrt_0221.npy,cslrt,i am (age)/i am (age) (6).mp4,cslrt_032,i am (age),,i age,50,1633,1.0,0.76
+cslrt_0222.npy,cslrt,i am afraid of that/afraid (2).MP4,cslrt_033,i am afraid of that,,i afraid that,122,1633,0.1393,0.8525
+cslrt_0223.npy,cslrt,i am afraid of that/afraid (3).MP4,cslrt_033,i am afraid of that,,i afraid that,151,1633,0.1325,0.6358
+cslrt_0224.npy,cslrt,i am afraid of that/afraid (4).MP4,cslrt_033,i am afraid of that,,i afraid that,110,1633,0.2091,0.8364
+cslrt_0225.npy,cslrt,i am afraid of that/afraid (5).MP4,cslrt_033,i am afraid of that,,i afraid that,118,1633,0.7288,0.661
+cslrt_0226.npy,cslrt,i am afraid of that/afraid.MP4,cslrt_033,i am afraid of that,,i afraid that,124,1633,0.2903,0.7339
+cslrt_0227.npy,cslrt,i am afraid of that/i am afraid of that (2).mp4,cslrt_033,i am afraid of that,,i afraid that,75,1633,0.88,0.8133
+cslrt_0228.npy,cslrt,i am afraid of that/i am afraid of that.mp4,cslrt_033,i am afraid of that,,i afraid that,75,1633,1.0,0.9067
+cslrt_0229.npy,cslrt,i am crying/i am crying (2).mp4,cslrt_034,i am crying,,i cry,75,1633,1.0,0.88
+cslrt_0230.npy,cslrt,i am crying/i am crying (3).MP4,cslrt_034,i am crying,,i cry,96,1633,0.0104,0.5938
+cslrt_0231.npy,cslrt,i am crying/i am crying (4).MP4,cslrt_034,i am crying,,i cry,77,1633,0.0,0.6364
+cslrt_0232.npy,cslrt,i am crying/i am crying (5).MP4,cslrt_034,i am crying,,i cry,98,1633,0.0816,0.1327
+cslrt_0233.npy,cslrt,i am crying/i am crying (6).MP4,cslrt_034,i am crying,,i cry,111,1633,0.0,0.5225
+cslrt_0234.npy,cslrt,i am crying/i am crying (7).MP4,cslrt_034,i am crying,,i cry,82,1633,0.0,0.5244
+cslrt_0235.npy,cslrt,i am crying/i am crying.mp4,cslrt_034,i am crying,,i cry,75,1633,1.0,0.84
+cslrt_0236.npy,cslrt,i am feeling bored/bored (2).MP4,cslrt_035,i am feeling bored,,i feeling bored,74,1633,0.4459,0.4865
+cslrt_0237.npy,cslrt,i am feeling bored/bored (3).MP4,cslrt_035,i am feeling bored,,i feeling bored,122,1633,0.377,0.6311
+cslrt_0238.npy,cslrt,i am feeling bored/bored (4).MP4,cslrt_035,i am feeling bored,,i feeling bored,119,1633,0.8739,0.8067
+cslrt_0239.npy,cslrt,i am feeling bored/bored (5).MP4,cslrt_035,i am feeling bored,,i feeling bored,101,1633,0.5743,0.5248
+cslrt_0240.npy,cslrt,i am feeling bored/bored.MP4,cslrt_035,i am feeling bored,,i feeling bored,96,1633,0.3854,0.5312
+cslrt_0241.npy,cslrt,i am feeling bored/i am feeling bored (2).mp4,cslrt_035,i am feeling bored,,i feeling bored,99,1633,0.9495,0.7879
+cslrt_0242.npy,cslrt,i am feeling bored/i am feeling bored.mp4,cslrt_035,i am feeling bored,,i feeling bored,75,1633,0.7333,0.4667
+cslrt_0243.npy,cslrt,i am feeling cold/cold (2).MP4,cslrt_036,i am feeling cold,,i feeling cold,77,1633,0.0,0.4675
+cslrt_0244.npy,cslrt,i am feeling cold/cold (3).MP4,cslrt_036,i am feeling cold,,i feeling cold,83,1633,0.0,0.5301
+cslrt_0245.npy,cslrt,i am feeling cold/cold (4).MP4,cslrt_036,i am feeling cold,,i feeling cold,81,1633,0.0,0.5556
+cslrt_0246.npy,cslrt,i am feeling cold/cold (5).MP4,cslrt_036,i am feeling cold,,i feeling cold,82,1633,0.9146,0.6829
+cslrt_0247.npy,cslrt,i am feeling cold/cold.MP4,cslrt_036,i am feeling cold,,i feeling cold,76,1633,0.0,0.4737
+cslrt_0248.npy,cslrt,i am feeling cold/i am feeling cold (2).mp4,cslrt_036,i am feeling cold,,i feeling cold,50,1633,0.98,0.62
+cslrt_0249.npy,cslrt,i am feeling cold/i am feeling cold.mp4,cslrt_036,i am feeling cold,,i feeling cold,50,1633,1.0,0.68
+cslrt_0250.npy,cslrt,i am fine. thank you sir/fine thank (2).MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,109,1633,0.5688,0.6422
+cslrt_0251.npy,cslrt,i am fine. thank you sir/fine thank (3).MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,138,1633,0.4493,0.7536
+cslrt_0252.npy,cslrt,i am fine. thank you sir/fine thank (4).MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,102,1633,0.9216,0.8235
+cslrt_0253.npy,cslrt,i am fine. thank you sir/fine thank (5).MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,129,1633,0.3953,0.4651
+cslrt_0254.npy,cslrt,i am fine. thank you sir/fine thank.MP4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,132,1633,0.1591,0.6894
+cslrt_0255.npy,cslrt,i am fine. thank you sir/i am fine. thank you sir (2).mp4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,75,1633,0.96,0.56
+cslrt_0256.npy,cslrt,i am fine. thank you sir/i am fine. thank you sir.mp4,cslrt_037,i am fine. thank you sir,,i fine thank you sir,50,1633,1.0,0.94
+cslrt_0257.npy,cslrt,i am hungry/i am hungry   (1).mp4,cslrt_038,i am hungry,,i hungry,50,1633,0.0,0.84
+cslrt_0258.npy,cslrt,i am hungry/i am hungry   (2).mp4,cslrt_038,i am hungry,,i hungry,50,1633,0.46,0.78
+cslrt_0259.npy,cslrt,i am hungry/i am hungry   (3).MP4,cslrt_038,i am hungry,,i hungry,103,1633,0.3107,0.3398
+cslrt_0260.npy,cslrt,i am hungry/i am hungry   (4).MP4,cslrt_038,i am hungry,,i hungry,127,1633,0.0866,0.6142
+cslrt_0261.npy,cslrt,i am hungry/i am hungry   (5).MP4,cslrt_038,i am hungry,,i hungry,106,1633,0.0,0.6226
+cslrt_0262.npy,cslrt,i am hungry/i am hungry   (6).MP4,cslrt_038,i am hungry,,i hungry,100,1633,0.0,0.65
+cslrt_0263.npy,cslrt,i am hungry/i am hungry   (7).MP4,cslrt_038,i am hungry,,i hungry,104,1633,0.0,0.7308
+cslrt_0264.npy,cslrt,i am in dilemma what to do/dilemma (2).MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,153,1633,0.3072,0.5229
+cslrt_0265.npy,cslrt,i am in dilemma what to do/dilemma (3).MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,183,1633,0.4863,0.6721
+cslrt_0266.npy,cslrt,i am in dilemma what to do/dilemma (4).MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,192,1633,0.4844,0.7812
+cslrt_0267.npy,cslrt,i am in dilemma what to do/dilemma (5).MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,141,1633,0.8156,0.7305
+cslrt_0268.npy,cslrt,i am in dilemma what to do/dilemma.MP4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,168,1633,0.3929,0.619
+cslrt_0269.npy,cslrt,i am in dilemma what to do/i am in dilemma what to do (2).mp4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,75,1633,0.88,0.7867
+cslrt_0270.npy,cslrt,i am in dilemma what to do/i am in dilemma what to do.mp4,cslrt_039,i am in dilemma what to do,,i in dilemma what to do,125,1633,0.76,0.48
+cslrt_0271.npy,cslrt,i am not really sure/MVI_6546.MP4,cslrt_040,i am not really sure,,i not really sure,78,1633,0.5128,0.7436
+cslrt_0272.npy,cslrt,i am not really sure/i am not really sure (2).mp4,cslrt_040,i am not really sure,,i not really sure,50,1633,0.96,0.72
+cslrt_0273.npy,cslrt,i am not really sure/i am not really sure.mp4,cslrt_040,i am not really sure,,i not really sure,75,1633,0.9867,0.84
+cslrt_0274.npy,cslrt,i am not really sure/really sure (2).MP4,cslrt_040,i am not really sure,,i not really sure,103,1633,0.1845,0.6602
+cslrt_0275.npy,cslrt,i am not really sure/really sure (3).MP4,cslrt_040,i am not really sure,,i not really sure,81,1633,0.3457,0.7531
+cslrt_0276.npy,cslrt,i am not really sure/really sure (4).MP4,cslrt_040,i am not really sure,,i not really sure,95,1633,0.2947,0.3474
+cslrt_0277.npy,cslrt,i am not really sure/really sure.MP4,cslrt_040,i am not really sure,,i not really sure,100,1633,0.2,0.58
+cslrt_0278.npy,cslrt,i am really grateful/MVI_6104.MP4,cslrt_041,i am really grateful,,i really grateful,133,1633,0.6165,0.3609
+cslrt_0279.npy,cslrt,i am really grateful/MVI_6395.MP4,cslrt_041,i am really grateful,,i really grateful,131,1633,0.313,0.6489
+cslrt_0280.npy,cslrt,i am really grateful/MVI_6539.MP4,cslrt_041,i am really grateful,,i really grateful,93,1633,0.5699,0.7204
+cslrt_0281.npy,cslrt,i am really grateful/MVI_6721.MP4,cslrt_041,i am really grateful,,i really grateful,120,1633,0.25,0.725
+cslrt_0282.npy,cslrt,i am really grateful/MVI_6849.MP4,cslrt_041,i am really grateful,,i really grateful,110,1633,0.4364,0.7727
+cslrt_0283.npy,cslrt,i am really grateful/i am really grateful (2).mp4,cslrt_041,i am really grateful,,i really grateful,50,1633,1.0,0.98
+cslrt_0284.npy,cslrt,i am really grateful/i am really grateful.mp4,cslrt_041,i am really grateful,,i really grateful,75,1633,1.0,0.6933
+cslrt_0285.npy,cslrt,i am sitting in the class/i am sitting in the class (2).mp4,cslrt_042,i am sitting in the class,,i sitting in the class,50,1633,0.88,0.64
+cslrt_0286.npy,cslrt,i am sitting in the class/i am sitting in the class.mp4,cslrt_042,i am sitting in the class,,i sitting in the class,100,1633,0.8,0.55
+cslrt_0287.npy,cslrt,i am sitting in the class/sitting (2).MP4,cslrt_042,i am sitting in the class,,i sitting in the class,160,1633,0.5625,0.4938
+cslrt_0288.npy,cslrt,i am sitting in the class/sitting (3).MP4,cslrt_042,i am sitting in the class,,i sitting in the class,173,1633,0.7514,0.7688
+cslrt_0289.npy,cslrt,i am sitting in the class/sitting (4).MP4,cslrt_042,i am sitting in the class,,i sitting in the class,177,1633,0.9492,0.8531
+cslrt_0290.npy,cslrt,i am sitting in the class/sitting (5).MP4,cslrt_042,i am sitting in the class,,i sitting in the class,176,1633,0.5341,0.5227
+cslrt_0291.npy,cslrt,i am sitting in the class/sitting.MP4,cslrt_042,i am sitting in the class,,i sitting in the class,149,1633,0.4832,0.6577
+cslrt_0292.npy,cslrt,i am so sorry to hear that/i am so sorry to hear that (2).mp4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,25,1633,1.0,0.6
+cslrt_0293.npy,cslrt,i am so sorry to hear that/i am so sorry to hear that.mp4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,75,1633,1.0,0.8
+cslrt_0294.npy,cslrt,i am so sorry to hear that/sorry hear (2).MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,88,1633,0.0,0.8295
+cslrt_0295.npy,cslrt,i am so sorry to hear that/sorry hear (3).MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,131,1633,0.0,0.7099
+cslrt_0296.npy,cslrt,i am so sorry to hear that/sorry hear (4).MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,115,1633,0.0,0.8696
+cslrt_0297.npy,cslrt,i am so sorry to hear that/sorry hear (5).MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,113,1633,0.0265,0.3805
+cslrt_0298.npy,cslrt,i am so sorry to hear that/sorry hear.MP4,cslrt_043,i am so sorry to hear that,,i am so sorry to hear that,123,1633,0.0,0.748
+cslrt_0299.npy,cslrt,i am suffering from fever/fever (2).MP4,cslrt_044,i am suffering from fever,,i suffering from fever,72,1633,0.2083,0.7361
+cslrt_0300.npy,cslrt,i am suffering from fever/fever (3).MP4,cslrt_044,i am suffering from fever,,i suffering from fever,100,1633,0.13,0.57
+cslrt_0301.npy,cslrt,i am suffering from fever/fever (4).MP4,cslrt_044,i am suffering from fever,,i suffering from fever,101,1633,0.2574,0.604
+cslrt_0302.npy,cslrt,i am suffering from fever/fever (5).MP4,cslrt_044,i am suffering from fever,,i suffering from fever,97,1633,0.8557,0.8041
+cslrt_0303.npy,cslrt,i am suffering from fever/fever.MP4,cslrt_044,i am suffering from fever,,i suffering from fever,98,1633,0.2347,0.6429
+cslrt_0304.npy,cslrt,i am suffering from fever/i am suffering from fever (2).mp4,cslrt_044,i am suffering from fever,,i suffering from fever,50,1633,0.48,0.64
+cslrt_0305.npy,cslrt,i am suffering from fever/i am suffering from fever.mp4,cslrt_044,i am suffering from fever,,i suffering from fever,50,1633,0.86,0.8
+cslrt_0306.npy,cslrt,i am tired/i am tired (2).mp4,cslrt_045,i am tired,,i tired,75,1633,0.8,0.88
+cslrt_0307.npy,cslrt,i am tired/i am tired.mp4,cslrt_045,i am tired,,i tired,75,1633,0.76,0.5867
+cslrt_0308.npy,cslrt,i am tired/tired (2).MP4,cslrt_045,i am tired,,i tired,95,1633,0.2105,0.4632
+cslrt_0309.npy,cslrt,i am tired/tired (3).MP4,cslrt_045,i am tired,,i tired,102,1633,0.3137,0.5294
+cslrt_0310.npy,cslrt,i am tired/tired (4).MP4,cslrt_045,i am tired,,i tired,74,1633,0.9865,0.8649
+cslrt_0311.npy,cslrt,i am tired/tired (5).MP4,cslrt_045,i am tired,,i tired,116,1633,0.3362,0.4224
+cslrt_0312.npy,cslrt,i am tired/tired.MP4,cslrt_045,i am tired,,i tired,105,1633,0.4381,0.5524
+cslrt_0313.npy,cslrt,i am very happy/i am very happy (2).mp4,cslrt_046,i am very happy,,i very happy,50,1633,1.0,0.8
+cslrt_0314.npy,cslrt,i am very happy/i am very happy.mp4,cslrt_046,i am very happy,,i very happy,75,1633,0.9733,0.7733
+cslrt_0315.npy,cslrt,i am very happy/very happy (2).MP4,cslrt_046,i am very happy,,i very happy,87,1633,0.5172,0.7471
+cslrt_0316.npy,cslrt,i am very happy/very happy (3).MP4,cslrt_046,i am very happy,,i very happy,74,1633,0.6486,0.6622
+cslrt_0317.npy,cslrt,i am very happy/very happy (4).MP4,cslrt_046,i am very happy,,i very happy,110,1633,0.4818,0.6364
+cslrt_0318.npy,cslrt,i am very happy/very happy.MP4,cslrt_046,i am very happy,,i very happy,89,1633,0.4831,0.7303
+cslrt_0319.npy,cslrt,i can not help you there/MVI_6109.MP4,cslrt_047,i can not help you there,,i not help you there,128,1633,0.5312,0.6094
+cslrt_0320.npy,cslrt,i can not help you there/MVI_6399.MP4,cslrt_047,i can not help you there,,i not help you there,109,1633,0.2294,0.5138
+cslrt_0321.npy,cslrt,i can not help you there/MVI_6545.MP4,cslrt_047,i can not help you there,,i not help you there,94,1633,0.5745,0.5851
+cslrt_0322.npy,cslrt,i can not help you there/MVI_6725.MP4,cslrt_047,i can not help you there,,i not help you there,101,1633,0.2574,0.7327
+cslrt_0323.npy,cslrt,i can not help you there/MVI_6854.MP4,cslrt_047,i can not help you there,,i not help you there,86,1633,0.1512,0.5698
+cslrt_0324.npy,cslrt,i can not help you there/i can not help you there (2).mp4,cslrt_047,i can not help you there,,i not help you there,50,1633,0.92,0.64
+cslrt_0325.npy,cslrt,i can not help you there/i can not help you there.mp4,cslrt_047,i can not help you there,,i not help you there,100,1633,0.94,0.64
+cslrt_0326.npy,cslrt,i do not agree/agree (2).MP4,cslrt_048,i do not agree,,i do not agree,102,1633,0.3824,0.6863
+cslrt_0327.npy,cslrt,i do not agree/agree (3).MP4,cslrt_048,i do not agree,,i do not agree,110,1633,0.4182,0.7636
+cslrt_0328.npy,cslrt,i do not agree/agree (4).MP4,cslrt_048,i do not agree,,i do not agree,110,1633,0.5182,0.8909
+cslrt_0329.npy,cslrt,i do not agree/agree (5).MP4,cslrt_048,i do not agree,,i do not agree,130,1633,0.8692,0.5615
+cslrt_0330.npy,cslrt,i do not agree/agree.MP4,cslrt_048,i do not agree,,i do not agree,100,1633,0.35,0.62
+cslrt_0331.npy,cslrt,i do not agree/i do not agree (2).mp4,cslrt_048,i do not agree,,i do not agree,50,1633,1.0,0.66
+cslrt_0332.npy,cslrt,i do not agree/i do not agree.mp4,cslrt_048,i do not agree,,i do not agree,75,1633,0.9467,0.8267
+cslrt_0333.npy,cslrt,i do not like it/hate (2).MP4,cslrt_049,i do not like it,,i do not like it,88,1633,0.1591,0.7159
+cslrt_0334.npy,cslrt,i do not like it/hate (3).MP4,cslrt_049,i do not like it,,i do not like it,104,1633,0.5192,0.6442
+cslrt_0335.npy,cslrt,i do not like it/hate (4).MP4,cslrt_049,i do not like it,,i do not like it,109,1633,0.7156,0.7248
+cslrt_0336.npy,cslrt,i do not like it/hate it.MP4,cslrt_049,i do not like it,,i do not like it,105,1633,0.1143,0.619
+cslrt_0337.npy,cslrt,i do not like it/hate.MP4,cslrt_049,i do not like it,,i do not like it,110,1633,0.5273,0.5545
+cslrt_0338.npy,cslrt,i do not like it/i do not like it (2).mp4,cslrt_049,i do not like it,,i do not like it,4500,1633,0.9002,0.8496
+cslrt_0339.npy,cslrt,i do not like it/i do not like it.mp4,cslrt_049,i do not like it,,i do not like it,100,1633,0.96,0.59
+cslrt_0340.npy,cslrt,i do not mean it/i do not mean it (3).mp4,cslrt_050,i do not mean it,,i do not mean it,75,1633,0.96,0.7333
+cslrt_0341.npy,cslrt,i do not mean it/i do not mean it.mp4,cslrt_050,i do not mean it,,i do not mean it,100,1633,0.92,0.59
+cslrt_0342.npy,cslrt,i do not mean it/mean (2).MP4,cslrt_050,i do not mean it,,i do not mean it,149,1633,0.0738,0.4564
+cslrt_0343.npy,cslrt,i do not mean it/mean (3).MP4,cslrt_050,i do not mean it,,i do not mean it,125,1633,0.296,0.64
+cslrt_0344.npy,cslrt,i do not mean it/mean (4).MP4,cslrt_050,i do not mean it,,i do not mean it,107,1633,0.5047,0.6916
+cslrt_0345.npy,cslrt,i do not mean it/mean (5).MP4,cslrt_050,i do not mean it,,i do not mean it,173,1633,0.6185,0.4971
+cslrt_0346.npy,cslrt,i do not mean it/mean.MP4,cslrt_050,i do not mean it,,i do not mean it,105,1633,0.8476,0.8286
+cslrt_0347.npy,cslrt,i dont agree/MVI_6494.MP4,cslrt_051,i dont agree,,i do not agree,100,1633,0.35,0.62
+cslrt_0348.npy,cslrt,i enjoyed a lot/enjoy (2).MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,83,1633,0.5422,0.6506
+cslrt_0349.npy,cslrt,i enjoyed a lot/enjoy.MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,71,1633,0.5211,0.5352
+cslrt_0350.npy,cslrt,i enjoyed a lot/enjoyed (2).MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,96,1633,0.2292,0.4479
+cslrt_0351.npy,cslrt,i enjoyed a lot/enjoyed (3).MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,112,1633,0.1607,0.5536
+cslrt_0352.npy,cslrt,i enjoyed a lot/enjoyed (4).MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,99,1633,0.7778,0.697
+cslrt_0353.npy,cslrt,i enjoyed a lot/enjoyed.MP4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,94,1633,0.3617,0.5532
+cslrt_0354.npy,cslrt,i enjoyed a lot/i enjoyed a lot (2).mp4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,50,1633,0.98,0.92
+cslrt_0355.npy,cslrt,i enjoyed a lot/i enjoyed a lot.mp4,cslrt_052,i enjoyed a lot,,i enjoyed a lot,75,1633,0.68,0.44
+cslrt_0356.npy,cslrt,i got hurt/got hurt (2).MP4,cslrt_053,i got hurt,,i got hurt,95,1633,0.0,0.7474
+cslrt_0357.npy,cslrt,i got hurt/got hurt (3).MP4,cslrt_053,i got hurt,,i got hurt,106,1633,0.0,0.6698
+cslrt_0358.npy,cslrt,i got hurt/got hurt (4).MP4,cslrt_053,i got hurt,,i got hurt,95,1633,0.0,0.8211
+cslrt_0359.npy,cslrt,i got hurt/got hurt (5).MP4,cslrt_053,i got hurt,,i got hurt,120,1633,0.3833,0.7333
+cslrt_0360.npy,cslrt,i got hurt/got hurt.MP4,cslrt_053,i got hurt,,i got hurt,97,1633,0.0,0.6186
+cslrt_0361.npy,cslrt,i got hurt/i got hurt (2).mp4,cslrt_053,i got hurt,,i got hurt,75,1633,1.0,0.9067
+cslrt_0362.npy,cslrt,i got hurt/i got hurt.mp4,cslrt_053,i got hurt,,i got hurt,50,1633,1.0,0.98
+cslrt_0363.npy,cslrt,i like you i love you/MVI_6207.MP4,cslrt_054,i like you i love you,,i like you i love you,76,1633,0.5658,0.7105
+cslrt_0364.npy,cslrt,i like you i love you/MVI_6505.MP4,cslrt_054,i like you i love you,,i like you i love you,76,1633,0.4605,0.6053
+cslrt_0365.npy,cslrt,i like you i love you/MVI_6682.MP4,cslrt_054,i like you i love you,,i like you i love you,79,1633,0.4557,0.481
+cslrt_0366.npy,cslrt,i like you i love you/MVI_6814.MP4,cslrt_054,i like you i love you,,i like you i love you,97,1633,0.4742,0.433
+cslrt_0367.npy,cslrt,i like you i love you/MVI_6956.MP4,cslrt_054,i like you i love you,,i like you i love you,77,1633,0.5195,0.5974
+cslrt_0368.npy,cslrt,i like you i love you/i love you (2).mp4,cslrt_054,i like you i love you,,i like you i love you,75,1633,0.8667,0.92
+cslrt_0369.npy,cslrt,i like you i love you/i love you.mp4,cslrt_054,i like you i love you,,i like you i love you,75,1633,0.72,0.8533
+cslrt_0370.npy,cslrt,i like you i love you/love.MP4,cslrt_054,i like you i love you,,i like you i love you,97,1633,0.4639,0.4433
+cslrt_0371.npy,cslrt,i need water/i need water 1.mp4,cslrt_055,i need water,,i need water,75,1633,0.92,0.68
+cslrt_0372.npy,cslrt,i need water/i need water 2.mp4,cslrt_055,i need water,,i need water,75,1633,1.0,0.76
+cslrt_0373.npy,cslrt,i need water/i need water 3.MP4,cslrt_055,i need water,,i need water,125,1633,0.0,0.568
+cslrt_0374.npy,cslrt,i need water/i need water 4.MP4,cslrt_055,i need water,,i need water,98,1633,0.0,0.6837
+cslrt_0375.npy,cslrt,i need water/i need water 5.MP4,cslrt_055,i need water,,i need water,106,1633,0.0,0.5472
+cslrt_0376.npy,cslrt,i need water/i need water 6.MP4,cslrt_055,i need water,,i need water,133,1633,0.0,0.609
+cslrt_0377.npy,cslrt,i need water/i need water 7.MP4,cslrt_055,i need water,,i need water,131,1633,0.0,0.4122
+cslrt_0378.npy,cslrt,i promise/i promise (2).mp4,cslrt_056,i promise,,i promise,50,1633,1.0,0.82
+cslrt_0379.npy,cslrt,i promise/i promise.mp4,cslrt_056,i promise,,i promise,50,1633,0.78,0.56
+cslrt_0380.npy,cslrt,i promise/promise (2).MP4,cslrt_056,i promise,,i promise,109,1633,0.6697,0.5688
+cslrt_0381.npy,cslrt,i promise/promise (3).MP4,cslrt_056,i promise,,i promise,94,1633,0.1596,0.7447
+cslrt_0382.npy,cslrt,i promise/promise (4).MP4,cslrt_056,i promise,,i promise,95,1633,0.3579,0.6737
+cslrt_0383.npy,cslrt,i promise/promise (5).MP4,cslrt_056,i promise,,i promise,91,1633,0.6813,0.3407
+cslrt_0384.npy,cslrt,i promise/promise.MP4,cslrt_056,i promise,,i promise,88,1633,0.5455,0.6591
+cslrt_0385.npy,cslrt,i really appreciate it/i really appreciate it (1).mp4,cslrt_057,i really appreciate it,,i really appreciate it,50,1633,0.9,0.84
+cslrt_0386.npy,cslrt,i really appreciate it/i really appreciate it (2).mp4,cslrt_057,i really appreciate it,,i really appreciate it,75,1633,1.0,0.5733
+cslrt_0387.npy,cslrt,i really appreciate it/i really appreciate it (3).MP4,cslrt_057,i really appreciate it,,i really appreciate it,105,1633,0.0,0.4857
+cslrt_0388.npy,cslrt,i really appreciate it/i really appreciate it (4).MP4,cslrt_057,i really appreciate it,,i really appreciate it,116,1633,0.0,0.6379
+cslrt_0389.npy,cslrt,i really appreciate it/i really appreciate it (5).MP4,cslrt_057,i really appreciate it,,i really appreciate it,99,1633,0.5051,0.7879
+cslrt_0390.npy,cslrt,i really appreciate it/i really appreciate it (6).MP4,cslrt_057,i really appreciate it,,i really appreciate it,93,1633,0.0,0.6989
+cslrt_0391.npy,cslrt,i really appreciate it/i really appreciate it (7).MP4,cslrt_057,i really appreciate it,,i really appreciate it,90,1633,0.0,0.6222
+cslrt_0392.npy,cslrt,i somehow got to know about it/i somehow got to know about it..mp4,cslrt_058,i somehow got to know about it,,i somehow got know about it,99,1633,1.0,0.798
+cslrt_0393.npy,cslrt,i somehow got to know about it/i somehow got to know about it.mp4,cslrt_058,i somehow got to know about it,,i somehow got know about it,50,1633,1.0,0.62
+cslrt_0394.npy,cslrt,i somehow got to know about it/somehow (2).MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,104,1633,0.0,0.6154
+cslrt_0395.npy,cslrt,i somehow got to know about it/somehow (3).MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,149,1633,0.0,0.5973
+cslrt_0396.npy,cslrt,i somehow got to know about it/somehow (4).MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,146,1633,0.0,0.6781
+cslrt_0397.npy,cslrt,i somehow got to know about it/somehow (5).MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,122,1633,0.9426,0.7295
+cslrt_0398.npy,cslrt,i somehow got to know about it/somehow.MP4,cslrt_058,i somehow got to know about it,,i somehow got know about it,116,1633,0.0,0.7672
+cslrt_0399.npy,cslrt,i was stopped by some one/MVI_6504.MP4,cslrt_059,i was stopped by some one,,i stopped by someone,121,1633,0.1736,0.7025
+cslrt_0400.npy,cslrt,i was stopped by some one/MVI_6955.MP4,cslrt_059,i was stopped by some one,,i stopped by someone,116,1633,0.4397,0.6983
+cslrt_0401.npy,cslrt,i was stopped by some one/i was stopped by someone (2).mp4,cslrt_059,i was stopped by some one,,i stopped by someone,125,1633,1.0,0.76
+cslrt_0402.npy,cslrt,i was stopped by some one/i was stopped by someone.mp4,cslrt_059,i was stopped by some one,,i stopped by someone,75,1633,0.8933,0.5467
+cslrt_0403.npy,cslrt,i was stopped by some one/stopped (2).MP4,cslrt_059,i was stopped by some one,,i stopped by someone,129,1633,0.2713,0.4961
+cslrt_0404.npy,cslrt,i was stopped by some one/stopped (3).MP4,cslrt_059,i was stopped by some one,,i stopped by someone,104,1633,0.75,0.7596
+cslrt_0405.npy,cslrt,i was stopped by some one/stopped.MP4,cslrt_059,i was stopped by some one,,i stopped by someone,118,1633,0.2712,0.5424
+cslrt_0406.npy,cslrt,it does not make any difference to me/difference (2).MP4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,155,1633,0.8516,0.8065
+cslrt_0407.npy,cslrt,it does not make any difference to me/difference (3).MP4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,121,1633,0.2231,0.719
+cslrt_0408.npy,cslrt,it does not make any difference to me/difference (4).MP4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,121,1633,0.3471,0.8017
+cslrt_0409.npy,cslrt,it does not make any difference to me/difference (5).MP4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,126,1633,0.4841,0.4365
+cslrt_0410.npy,cslrt,it does not make any difference to me/difference.MP4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,109,1633,0.3486,0.633
+cslrt_0411.npy,cslrt,it does not make any difference to me/it does not make any difference to me (2).mp4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,75,1633,0.9333,0.84
+cslrt_0412.npy,cslrt,it does not make any difference to me/it does not make any difference to me.mp4,cslrt_060,it does not make any difference to me,,it do not make any difference to me,50,1633,1.0,0.9
+cslrt_0413.npy,cslrt,it was nice chatting with you/MVI_6107.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,135,1633,0.7111,0.8519
+cslrt_0414.npy,cslrt,it was nice chatting with you/MVI_6398.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,130,1633,0.5846,0.6846
+cslrt_0415.npy,cslrt,it was nice chatting with you/MVI_6542.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,126,1633,0.5556,0.7619
+cslrt_0416.npy,cslrt,it was nice chatting with you/MVI_6724.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,127,1633,0.6063,0.7953
+cslrt_0417.npy,cslrt,it was nice chatting with you/MVI_6853.MP4,cslrt_061,it was nice chatting with you,,it nice chat with you,134,1633,0.7537,0.8358
+cslrt_0418.npy,cslrt,it was nice chatting with you/it was nice chatting with you (2).mp4,cslrt_061,it was nice chatting with you,,it nice chat with you,100,1633,0.7,0.68
+cslrt_0419.npy,cslrt,it was nice chatting with you/it was nice chatting with you.mp4,cslrt_061,it was nice chatting with you,,it nice chat with you,75,1633,0.9733,0.9067
+cslrt_0420.npy,cslrt,let him take time/let him take time (2).mp4,cslrt_062,let him take time,,let him take time,75,1633,0.96,0.92
+cslrt_0421.npy,cslrt,let him take time/let him take time.mp4,cslrt_062,let him take time,,let him take time,75,1633,0.88,0.6133
+cslrt_0422.npy,cslrt,let him take time/time (2).MP4,cslrt_062,let him take time,,let him take time,86,1633,0.4651,0.6512
+cslrt_0423.npy,cslrt,let him take time/time (3).MP4,cslrt_062,let him take time,,let him take time,117,1633,0.5641,0.6923
+cslrt_0424.npy,cslrt,let him take time/time (4).MP4,cslrt_062,let him take time,,let him take time,101,1633,0.6436,0.703
+cslrt_0425.npy,cslrt,let him take time/time (5).MP4,cslrt_062,let him take time,,let him take time,90,1633,0.6889,0.6778
+cslrt_0426.npy,cslrt,let him take time/time.MP4,cslrt_062,let him take time,,let him take time,95,1633,0.5263,0.6842
+cslrt_0427.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (1).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,86,1633,0.1977,0.4302
+cslrt_0428.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (2).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,88,1633,0.0682,0.4205
+cslrt_0429.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (3).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,56,1633,0.25,0.5536
+cslrt_0430.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (4).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,71,1633,0.1972,0.6761
+cslrt_0431.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (5).MP4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,67,1633,0.1791,0.791
+cslrt_0432.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (6).mp4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,50,1633,1.0,0.7
+cslrt_0433.npy,cslrt,my name is xxxxxxxx/my name is xxxxxxxx (7).mp4,cslrt_063,my name is xxxxxxxx,,my name xxxxxxxx,75,1633,0.3467,0.4667
+cslrt_0434.npy,cslrt,nice to meet you/nice to meet you (1).MP4,cslrt_064,nice to meet you,,nice meet you,118,1633,0.2034,0.1949
+cslrt_0435.npy,cslrt,nice to meet you/nice to meet you (3).MP4,cslrt_064,nice to meet you,,nice meet you,115,1633,0.9826,0.913
+cslrt_0436.npy,cslrt,nice to meet you/nice to meet you (4).MP4,cslrt_064,nice to meet you,,nice meet you,111,1633,0.1081,0.4955
+cslrt_0437.npy,cslrt,nice to meet you/nice to meet you (5).MP4,cslrt_064,nice to meet you,,nice meet you,128,1633,0.1562,0.5312
+cslrt_0438.npy,cslrt,nice to meet you/nice to meet you (6).MP4,cslrt_064,nice to meet you,,nice meet you,94,1633,0.3085,0.7872
+cslrt_0439.npy,cslrt,nice to meet you/nice to meet you (7).mp4,cslrt_064,nice to meet you,,nice meet you,50,1633,1.0,0.7
+cslrt_0440.npy,cslrt,nice to meet you/nice to meet you (8).mp4,cslrt_064,nice to meet you,,nice meet you,99,1633,0.9192,0.7071
+cslrt_0441.npy,cslrt,now onwards he will never hurt you/never hurt (2).MP4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,131,1633,0.5496,0.542
+cslrt_0442.npy,cslrt,now onwards he will never hurt you/never hurt (3).MP4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,170,1633,0.3765,0.7353
+cslrt_0443.npy,cslrt,now onwards he will never hurt you/never hurt (4).MP4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,153,1633,0.4052,0.7516
+cslrt_0444.npy,cslrt,now onwards he will never hurt you/never hurt (5).MP4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,179,1633,0.8156,0.7039
+cslrt_0445.npy,cslrt,now onwards he will never hurt you/never hurt.MP4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,146,1633,0.6096,0.7055
+cslrt_0446.npy,cslrt,now onwards he will never hurt you/now onwards he will never hurt you.mp4,cslrt_065,now onwards he will never hurt you,,now onwards he never hurt you,100,1633,0.78,0.73
+cslrt_0447.npy,cslrt,pour some more water into the glass/pour (2).MP4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,93,1633,0.3763,0.5376
+cslrt_0448.npy,cslrt,pour some more water into the glass/pour (3).MP4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,96,1633,0.4062,0.4583
+cslrt_0449.npy,cslrt,pour some more water into the glass/pour (4).MP4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,92,1633,0.9457,0.5
+cslrt_0450.npy,cslrt,pour some more water into the glass/pour (5).MP4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,96,1633,0.7396,0.5729
+cslrt_0451.npy,cslrt,pour some more water into the glass/pour some more water into the glass (2).mp4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,75,1633,0.96,0.6
+cslrt_0452.npy,cslrt,pour some more water into the glass/pour some more water into the glass.mp4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,100,1633,0.91,0.62
+cslrt_0453.npy,cslrt,pour some more water into the glass/pour.MP4,cslrt_066,pour some more water into the glass,,pour some more water into the glass,100,1633,0.24,0.53
+cslrt_0454.npy,cslrt,prepare the bed/bed (2).MP4,cslrt_067,prepare the bed,,prepare bed,96,1633,0.5833,0.4375
+cslrt_0455.npy,cslrt,prepare the bed/bed (3).MP4,cslrt_067,prepare the bed,,prepare bed,145,1633,0.6,0.6138
+cslrt_0456.npy,cslrt,prepare the bed/bed (4).MP4,cslrt_067,prepare the bed,,prepare bed,110,1633,0.4727,0.6455
+cslrt_0457.npy,cslrt,prepare the bed/bed (5).MP4,cslrt_067,prepare the bed,,prepare bed,120,1633,0.5917,0.6083
+cslrt_0458.npy,cslrt,prepare the bed/bed.MP4,cslrt_067,prepare the bed,,prepare bed,115,1633,0.8,0.7217
+cslrt_0459.npy,cslrt,prepare the bed/prepare the bed (2).mp4,cslrt_067,prepare the bed,,prepare bed,75,1633,0.8267,0.5733
+cslrt_0460.npy,cslrt,prepare the bed/prepare the bed.mp4,cslrt_067,prepare the bed,,prepare bed,100,1633,0.57,0.61
+cslrt_0461.npy,cslrt,serve the food/serve (2).MP4,cslrt_068,serve the food,,serve food,113,1633,0.2301,0.4956
+cslrt_0462.npy,cslrt,serve the food/serve (3).MP4,cslrt_068,serve the food,,serve food,166,1633,0.4277,0.5904
+cslrt_0463.npy,cslrt,serve the food/serve (4).MP4,cslrt_068,serve the food,,serve food,125,1633,0.512,0.728
+cslrt_0464.npy,cslrt,serve the food/serve (5).MP4,cslrt_068,serve the food,,serve food,112,1633,0.875,0.7589
+cslrt_0465.npy,cslrt,serve the food/serve 1.MP4,cslrt_068,serve the food,,serve food,142,1633,0.3732,0.7254
+cslrt_0466.npy,cslrt,serve the food/serve food.MP4,cslrt_068,serve the food,,serve food,120,1633,0.3833,0.5583
+cslrt_0467.npy,cslrt,serve the food/serve the food (2).mp4,cslrt_068,serve the food,,serve food,75,1633,0.8933,0.5333
+cslrt_0468.npy,cslrt,serve the food/serve the food.mp4,cslrt_068,serve the food,,serve food,75,1633,0.6933,0.2933
+cslrt_0469.npy,cslrt,serve the food/serve.MP4,cslrt_068,serve the food,,serve food,126,1633,0.7857,0.6984
+cslrt_0470.npy,cslrt,shall we go outside/MVI_6498.MP4,cslrt_069,shall we go outside,,we go outside,92,1633,0.1957,0.5978
+cslrt_0471.npy,cslrt,shall we go outside/outside (2).MP4,cslrt_069,shall we go outside,,we go outside,107,1633,0.243,0.6729
+cslrt_0472.npy,cslrt,shall we go outside/outside (3).MP4,cslrt_069,shall we go outside,,we go outside,97,1633,0.7629,0.6289
+cslrt_0473.npy,cslrt,shall we go outside/outside (4).MP4,cslrt_069,shall we go outside,,we go outside,122,1633,0.8197,0.7541
+cslrt_0474.npy,cslrt,shall we go outside/outside.MP4,cslrt_069,shall we go outside,,we go outside,108,1633,0.3981,0.6759
+cslrt_0475.npy,cslrt,shall we go outside/shall we go outside (2).mp4,cslrt_069,shall we go outside,,we go outside,50,1633,0.96,0.52
+cslrt_0476.npy,cslrt,shall we go outside/shall we go outside.mp4,cslrt_069,shall we go outside,,we go outside,75,1633,0.76,0.6533
+cslrt_0477.npy,cslrt,speak softly/softly (2).MP4,cslrt_070,speak softly,,speak softly,82,1633,0.3415,0.7683
+cslrt_0478.npy,cslrt,speak softly/softly (3).MP4,cslrt_070,speak softly,,speak softly,101,1633,0.0,0.4653
+cslrt_0479.npy,cslrt,speak softly/softly (4).MP4,cslrt_070,speak softly,,speak softly,84,1633,0.0,0.6548
+cslrt_0480.npy,cslrt,speak softly/softly (5).MP4,cslrt_070,speak softly,,speak softly,75,1633,0.96,0.7733
+cslrt_0481.npy,cslrt,speak softly/softly 1.MP4,cslrt_070,speak softly,,speak softly,90,1633,0.0,0.6778
+cslrt_0482.npy,cslrt,speak softly/softly.MP4,cslrt_070,speak softly,,speak softly,89,1633,0.0,0.6854
+cslrt_0483.npy,cslrt,speak softly/speak softly (2).mp4,cslrt_070,speak softly,,speak softly,75,1633,0.9067,0.9067
+cslrt_0484.npy,cslrt,speak softly/speak softly.mp4,cslrt_070,speak softly,,speak softly,25,1633,1.0,0.76
+cslrt_0485.npy,cslrt,take care of yourself/Take care (2).MP4,cslrt_071,take care of yourself,,take care of yourself,99,1633,0.0,0.7172
+cslrt_0486.npy,cslrt,take care of yourself/take care (3).MP4,cslrt_071,take care of yourself,,take care of yourself,121,1633,0.0,0.7603
+cslrt_0487.npy,cslrt,take care of yourself/take care (4).MP4,cslrt_071,take care of yourself,,take care of yourself,102,1633,0.0,0.7941
+cslrt_0488.npy,cslrt,take care of yourself/take care (5).MP4,cslrt_071,take care of yourself,,take care of yourself,120,1633,0.9583,0.9083
+cslrt_0489.npy,cslrt,take care of yourself/take care of yourself (2).mp4,cslrt_071,take care of yourself,,take care of yourself,50,1633,0.9,0.9
+cslrt_0490.npy,cslrt,take care of yourself/take care of yourself.mp4,cslrt_071,take care of yourself,,take care of yourself,75,1633,1.0,0.5867
+cslrt_0491.npy,cslrt,take care of yourself/take care.MP4,cslrt_071,take care of yourself,,take care of yourself,130,1633,0.0,0.7154
+cslrt_0492.npy,cslrt,tell me truth/tell me truth (2).mp4,cslrt_072,tell me truth,,tell me truth,75,1633,1.0,0.84
+cslrt_0493.npy,cslrt,tell me truth/tell me truth.mp4,cslrt_072,tell me truth,,tell me truth,50,1633,0.64,0.14
+cslrt_0494.npy,cslrt,tell me truth/truth (2).MP4,cslrt_072,tell me truth,,tell me truth,84,1633,0.2738,0.5238
+cslrt_0495.npy,cslrt,tell me truth/truth (3).MP4,cslrt_072,tell me truth,,tell me truth,73,1633,0.4521,0.6164
+cslrt_0496.npy,cslrt,tell me truth/truth (4).MP4,cslrt_072,tell me truth,,tell me truth,81,1633,0.7284,0.8395
+cslrt_0497.npy,cslrt,tell me truth/truth.MP4,cslrt_072,tell me truth,,tell me truth,77,1633,0.2597,0.5584
+cslrt_0498.npy,cslrt,thank you so much/thank you so much (1).MP4,cslrt_073,thank you so much,,thank you so much,108,1633,0.1296,0.1852
+cslrt_0499.npy,cslrt,thank you so much/thank you so much (3).MP4,cslrt_073,thank you so much,,thank you so much,98,1633,0.1837,0.3265
+cslrt_0500.npy,cslrt,thank you so much/thank you so much (4).MP4,cslrt_073,thank you so much,,thank you so much,100,1633,0.18,0.59
+cslrt_0501.npy,cslrt,thank you so much/thank you so much (5).MP4,cslrt_073,thank you so much,,thank you so much,81,1633,0.284,0.4815
+cslrt_0502.npy,cslrt,thank you so much/thank you so much (6).MP4,cslrt_073,thank you so much,,thank you so much,77,1633,0.2727,0.4675
+cslrt_0503.npy,cslrt,thank you so much/thank you so much (7).mp4,cslrt_073,thank you so much,,thank you so much,50,1633,0.74,0.68
+cslrt_0504.npy,cslrt,thank you so much/thank you so much (8).mp4,cslrt_073,thank you so much,,thank you so much,50,1633,0.04,0.3
+cslrt_0505.npy,cslrt,that is so kind of you/MVI_6106.MP4,cslrt_074,that is so kind of you,,that kind you,100,1633,0.77,0.68
+cslrt_0506.npy,cslrt,that is so kind of you/MVI_6396.MP4,cslrt_074,that is so kind of you,,that kind you,116,1633,0.0,0.5172
+cslrt_0507.npy,cslrt,that is so kind of you/MVI_6540.MP4,cslrt_074,that is so kind of you,,that kind you,87,1633,0.8506,0.7356
+cslrt_0508.npy,cslrt,that is so kind of you/MVI_6722.MP4,cslrt_074,that is so kind of you,,that kind you,94,1633,0.0,0.6596
+cslrt_0509.npy,cslrt,that is so kind of you/MVI_6850.MP4,cslrt_074,that is so kind of you,,that kind you,79,1633,0.0,0.6582
+cslrt_0510.npy,cslrt,that is so kind of you/that is so kind of you (2).mp4,cslrt_074,that is so kind of you,,that kind you,75,1633,1.0,0.96
+cslrt_0511.npy,cslrt,that is so kind of you/that is so kind of you.mp4,cslrt_074,that is so kind of you,,that kind you,75,1633,1.0,0.7333
+cslrt_0512.npy,cslrt,try to understand/try to understand (2).mp4,cslrt_075,try to understand,,try to understand,75,1633,1.0,0.9067
+cslrt_0513.npy,cslrt,try to understand/try to understand.mp4,cslrt_075,try to understand,,try to understand,75,1633,0.96,0.5867
+cslrt_0514.npy,cslrt,try to understand/understand (2).MP4,cslrt_075,try to understand,,try to understand,145,1633,0.0966,0.8
+cslrt_0515.npy,cslrt,try to understand/understand (3).MP4,cslrt_075,try to understand,,try to understand,139,1633,0.2086,0.7842
+cslrt_0516.npy,cslrt,try to understand/understand (4).MP4,cslrt_075,try to understand,,try to understand,130,1633,0.3154,0.8
+cslrt_0517.npy,cslrt,try to understand/understand (5).MP4,cslrt_075,try to understand,,try to understand,145,1633,0.8138,0.6069
+cslrt_0518.npy,cslrt,try to understand/understand.MP4,cslrt_075,try to understand,,try to understand,119,1633,0.4622,0.7311
+cslrt_0519.npy,cslrt,turn on light turn off light/turn on (2).MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,74,1633,0.0,0.5541
+cslrt_0520.npy,cslrt,turn on light turn off light/turn on (3).MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,93,1633,0.0,0.3333
+cslrt_0521.npy,cslrt,turn on light turn off light/turn on (4).MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,66,1633,0.0,0.5455
+cslrt_0522.npy,cslrt,turn on light turn off light/turn on (5).MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,81,1633,0.5062,0.642
+cslrt_0523.npy,cslrt,turn on light turn off light/turn on light turn off light.mp4,cslrt_076,turn on light turn off light,,turn on light turn off light,75,1633,0.9733,0.5867
+cslrt_0524.npy,cslrt,turn on light turn off light/turn on lightturn off light.mp4,cslrt_076,turn on light turn off light,,turn on light turn off light,50,1633,0.96,0.48
+cslrt_0525.npy,cslrt,turn on light turn off light/turn on.MP4,cslrt_076,turn on light turn off light,,turn on light turn off light,65,1633,0.0,0.5538
+cslrt_0526.npy,cslrt,we are all with you/MVI_6208.MP4,cslrt_077,we are all with you,,we all with you,89,1633,0.6629,0.4831
+cslrt_0527.npy,cslrt,we are all with you/MVI_6506.MP4,cslrt_077,we are all with you,,we all with you,86,1633,0.2442,0.407
+cslrt_0528.npy,cslrt,we are all with you/MVI_6684.MP4,cslrt_077,we are all with you,,we all with you,80,1633,0.2125,0.3125
+cslrt_0529.npy,cslrt,we are all with you/MVI_6957.MP4,cslrt_077,we are all with you,,we all with you,99,1633,0.404,0.3838
+cslrt_0530.npy,cslrt,we are all with you/all.MP4,cslrt_077,we are all with you,,we all with you,114,1633,0.2193,0.5263
+cslrt_0531.npy,cslrt,we are all with you/we are all with you (2).mp4,cslrt_077,we are all with you,,we all with you,50,1633,0.78,0.56
+cslrt_0532.npy,cslrt,we are all with you/we are all with you.mp4,cslrt_077,we are all with you,,we all with you,75,1633,0.7733,0.56
+cslrt_0533.npy,cslrt,wear the shirt/shirt (2).MP4,cslrt_078,wear the shirt,,wear shirt,69,1633,0.2899,0.5507
+cslrt_0534.npy,cslrt,wear the shirt/shirt (3).MP4,cslrt_078,wear the shirt,,wear shirt,94,1633,0.234,0.383
+cslrt_0535.npy,cslrt,wear the shirt/shirt (4).MP4,cslrt_078,wear the shirt,,wear shirt,110,1633,0.3727,0.5636
+cslrt_0536.npy,cslrt,wear the shirt/shirt (5).MP4,cslrt_078,wear the shirt,,wear shirt,100,1633,0.64,0.32
+cslrt_0537.npy,cslrt,wear the shirt/shirt.MP4,cslrt_078,wear the shirt,,wear shirt,82,1633,0.4024,0.5732
+cslrt_0538.npy,cslrt,wear the shirt/wear the shirt (2).mp4,cslrt_078,wear the shirt,,wear shirt,50,1633,0.7,0.04
+cslrt_0539.npy,cslrt,wear the shirt/wear the shirt.mp4,cslrt_078,wear the shirt,,wear shirt,50,1633,0.52,0.34
+cslrt_0540.npy,cslrt,what are you doing/what are you doing (1).MP4,cslrt_079,what are you doing,,what you do,93,1633,0.4731,0.3763
+cslrt_0541.npy,cslrt,what are you doing/what are you doing (3).MP4,cslrt_079,what are you doing,,what you do,92,1633,0.0,0.5652
+cslrt_0542.npy,cslrt,what are you doing/what are you doing (4).MP4,cslrt_079,what are you doing,,what you do,93,1633,0.0753,0.6774
+cslrt_0543.npy,cslrt,what are you doing/what are you doing (5).MP4,cslrt_079,what are you doing,,what you do,112,1633,0.0,0.6161
+cslrt_0544.npy,cslrt,what are you doing/what are you doing (6).MP4,cslrt_079,what are you doing,,what you do,99,1633,0.0,0.6869
+cslrt_0545.npy,cslrt,what are you doing/what are you doing (7).mp4,cslrt_079,what are you doing,,what you do,50,1633,1.0,0.92
+cslrt_0546.npy,cslrt,what are you doing/what are you doing (8).mp4,cslrt_079,what are you doing,,what you do,75,1633,1.0,0.8533
+cslrt_0547.npy,cslrt,what did you tell him/MVI_6497.MP4,cslrt_080,what did you tell him,,what you tell him,83,1633,0.1807,0.6386
+cslrt_0548.npy,cslrt,what did you tell him/tell him (2).MP4,cslrt_080,what did you tell him,,what you tell him,81,1633,0.0,0.5679
+cslrt_0549.npy,cslrt,what did you tell him/tell him (3).MP4,cslrt_080,what did you tell him,,what you tell him,106,1633,0.0,0.6887
+cslrt_0550.npy,cslrt,what did you tell him/tell him (4).MP4,cslrt_080,what did you tell him,,what you tell him,102,1633,0.9608,0.5392
+cslrt_0551.npy,cslrt,what did you tell him/tell him.MP4,cslrt_080,what did you tell him,,what you tell him,77,1633,0.0,0.6623
+cslrt_0552.npy,cslrt,what did you tell him/what did you tell him (2).mp4,cslrt_080,what did you tell him,,what you tell him,75,1633,1.0,0.72
+cslrt_0553.npy,cslrt,what did you tell him/what did you tell him.mp4,cslrt_080,what did you tell him,,what you tell him,50,1633,1.0,0.88
+cslrt_0554.npy,cslrt,what do you do/what do you do (1).MP4,cslrt_081,what do you do,,what you do,92,1633,0.0,0.5978
+cslrt_0555.npy,cslrt,what do you do/what do you do (3).MP4,cslrt_081,what do you do,,what you do,89,1633,0.6629,0.7191
+cslrt_0556.npy,cslrt,what do you do/what do you do (4).MP4,cslrt_081,what do you do,,what you do,99,1633,0.0,0.697
+cslrt_0557.npy,cslrt,what do you do/what do you do (5).MP4,cslrt_081,what do you do,,what you do,89,1633,0.0,0.764
+cslrt_0558.npy,cslrt,what do you do/what do you do (6).mp4,cslrt_081,what do you do,,what you do,50,1633,1.0,0.82
+cslrt_0559.npy,cslrt,what do you do/what do you do (7).mp4,cslrt_081,what do you do,,what you do,50,1633,0.92,0.78
+cslrt_0560.npy,cslrt,what do you think/what do you think (1).MP4,cslrt_082,what do you think,,what do you think,99,1633,0.1616,0.1111
+cslrt_0561.npy,cslrt,what do you think/what do you think (3).MP4,cslrt_082,what do you think,,what do you think,79,1633,0.0,0.5823
+cslrt_0562.npy,cslrt,what do you think/what do you think (4).MP4,cslrt_082,what do you think,,what do you think,75,1633,0.0,0.44
+cslrt_0563.npy,cslrt,what do you think/what do you think (5).MP4,cslrt_082,what do you think,,what do you think,100,1633,0.0,0.61
+cslrt_0564.npy,cslrt,what do you think/what do you think (6).MP4,cslrt_082,what do you think,,what do you think,86,1633,0.0,0.7791
+cslrt_0565.npy,cslrt,what do you think/what do you think (7).mp4,cslrt_082,what do you think,,what do you think,25,1633,1.0,0.56
+cslrt_0566.npy,cslrt,what do you think/what do you think (8).mp4,cslrt_082,what do you think,,what do you think,100,1633,1.0,0.75
+cslrt_0567.npy,cslrt,what do you want to become/become (2).MP4,cslrt_083,what do you want to become,,what do you want become,85,1633,0.1647,0.6
+cslrt_0568.npy,cslrt,what do you want to become/become (3).MP4,cslrt_083,what do you want to become,,what do you want become,113,1633,0.1062,0.4956
+cslrt_0569.npy,cslrt,what do you want to become/become (4).MP4,cslrt_083,what do you want to become,,what do you want become,92,1633,0.0,0.6957
+cslrt_0570.npy,cslrt,what do you want to become/become (5).MP4,cslrt_083,what do you want to become,,what do you want become,104,1633,0.9808,0.6827
+cslrt_0571.npy,cslrt,what do you want to become/become.MP4,cslrt_083,what do you want to become,,what do you want become,96,1633,0.1354,0.6667
+cslrt_0572.npy,cslrt,what do you want to become/what do you want to become (2).mp4,cslrt_083,what do you want to become,,what do you want become,50,1633,1.0,0.64
+cslrt_0573.npy,cslrt,what do you want to become/what do you want to become.mp4,cslrt_083,what do you want to become,,what do you want become,100,1633,0.89,0.33
+cslrt_0574.npy,cslrt,what happened/MVI_6495.MP4,cslrt_084,what happened,,what happened,94,1633,0.1809,0.5426
+cslrt_0575.npy,cslrt,what happened/happen.MP4,cslrt_084,what happened,,what happened,94,1633,0.4574,0.6277
+cslrt_0576.npy,cslrt,what happened/happened (2).MP4,cslrt_084,what happened,,what happened,89,1633,0.0,0.573
+cslrt_0577.npy,cslrt,what happened/happened (3).MP4,cslrt_084,what happened,,what happened,89,1633,0.6629,0.7191
+cslrt_0578.npy,cslrt,what happened/happened.MP4,cslrt_084,what happened,,what happened,62,1633,0.0,0.5968
+cslrt_0579.npy,cslrt,what happened/what happened.mp4,cslrt_084,what happened,,what happened,75,1633,0.92,0.7867
+cslrt_0580.npy,cslrt,what have you planned for your career/MVI_6499.MP4,cslrt_085,what have you planned for your career,,what have you plan your career,146,1633,0.589,0.6849
+cslrt_0581.npy,cslrt,what have you planned for your career/what have you planned for your career (2).mp4,cslrt_085,what have you planned for your career,,what have you plan your career,50,1633,1.0,0.66
+cslrt_0582.npy,cslrt,what have you planned for your career/what have you planned for your career.mp4,cslrt_085,what have you planned for your career,,what have you plan your career,99,1633,0.8283,0.6869
+cslrt_0583.npy,cslrt,what is your phone number/what is your phone number (1).MP4,cslrt_086,what is your phone number,,what your phone number,147,1633,0.1973,0.4218
+cslrt_0584.npy,cslrt,what is your phone number/what is your phone number (3).MP4,cslrt_086,what is your phone number,,what your phone number,116,1633,0.2241,0.6897
+cslrt_0585.npy,cslrt,what is your phone number/what is your phone number (4).MP4,cslrt_086,what is your phone number,,what your phone number,138,1633,0.0797,0.5217
+cslrt_0586.npy,cslrt,what is your phone number/what is your phone number (5).MP4,cslrt_086,what is your phone number,,what your phone number,134,1633,0.0,0.709
+cslrt_0587.npy,cslrt,what is your phone number/what is your phone number (6).MP4,cslrt_086,what is your phone number,,what your phone number,112,1633,0.0,0.8125
+cslrt_0588.npy,cslrt,what is your phone number/what is your phone number (7).mp4,cslrt_086,what is your phone number,,what your phone number,50,1633,0.9,0.86
+cslrt_0589.npy,cslrt,what is your phone number/what is your phone number (8).mp4,cslrt_086,what is your phone number,,what your phone number,75,1633,1.0,0.8533
+cslrt_0590.npy,cslrt,what you want/what you want (1).MP4,cslrt_087,what you want,,what you want,88,1633,0.0,0.0682
+cslrt_0591.npy,cslrt,what you want/what you want (3).MP4,cslrt_087,what you want,,what you want,92,1633,0.5109,0.5217
+cslrt_0592.npy,cslrt,what you want/what you want (4).MP4,cslrt_087,what you want,,what you want,105,1633,0.0095,0.2476
+cslrt_0593.npy,cslrt,what you want/what you want (5).MP4,cslrt_087,what you want,,what you want,94,1633,0.3085,0.5957
+cslrt_0594.npy,cslrt,what you want/what you want (6).MP4,cslrt_087,what you want,,what you want,93,1633,0.3871,0.5484
+cslrt_0595.npy,cslrt,what you want/what you want (7).mp4,cslrt_087,what you want,,what you want,25,1633,1.0,0.84
+cslrt_0596.npy,cslrt,what you want/what you want (8).mp4,cslrt_087,what you want,,what you want,100,1633,0.17,0.52
+cslrt_0597.npy,cslrt,when will the train leave/leave (2).MP4,cslrt_088,when will the train leave,,when train leave,119,1633,0.1933,0.4286
+cslrt_0598.npy,cslrt,when will the train leave/leave (3).MP4,cslrt_088,when will the train leave,,when train leave,110,1633,0.2636,0.4909
+cslrt_0599.npy,cslrt,when will the train leave/leave (4).MP4,cslrt_088,when will the train leave,,when train leave,107,1633,0.4019,0.5234
+cslrt_0600.npy,cslrt,when will the train leave/leave (5).MP4,cslrt_088,when will the train leave,,when train leave,117,1633,0.9573,0.5556
+cslrt_0601.npy,cslrt,when will the train leave/leave.MP4,cslrt_088,when will the train leave,,when train leave,121,1633,0.314,0.562
+cslrt_0602.npy,cslrt,when will the train leave/when will the train leave (2).mp4,cslrt_088,when will the train leave,,when train leave,50,1633,1.0,0.34
+cslrt_0603.npy,cslrt,when will the train leave/when will the train leave.mp4,cslrt_088,when will the train leave,,when train leave,100,1633,0.96,0.73
+cslrt_0604.npy,cslrt,where are you from/where are you from (1).MP4,cslrt_089,where are you from,,where you from,96,1633,0.3229,0.5833
+cslrt_0605.npy,cslrt,where are you from/where are you from (3).MP4,cslrt_089,where are you from,,where you from,95,1633,0.7895,0.5579
+cslrt_0606.npy,cslrt,where are you from/where are you from (4).MP4,cslrt_089,where are you from,,where you from,95,1633,0.3263,0.7579
+cslrt_0607.npy,cslrt,where are you from/where are you from (5).MP4,cslrt_089,where are you from,,where you from,96,1633,0.2396,0.6146
+cslrt_0608.npy,cslrt,where are you from/where are you from (6).mp4,cslrt_089,where are you from,,where you from,25,1633,0.96,0.64
+cslrt_0609.npy,cslrt,where are you from/where are you from (7).mp4,cslrt_089,where are you from,,where you from,50,1633,0.68,0.54
+cslrt_0610.npy,cslrt,which collegeschool are you from/college school (2).MP4,cslrt_090,which college school are you from,,which college school you from,174,1633,0.2701,0.7069
+cslrt_0611.npy,cslrt,which collegeschool are you from/college school (3).MP4,cslrt_090,which college school are you from,,which college school you from,149,1633,0.745,0.651
+cslrt_0612.npy,cslrt,which collegeschool are you from/college school.MP4,cslrt_090,which college school are you from,,which college school you from,141,1633,0.4539,0.6099
+cslrt_0613.npy,cslrt,which collegeschool are you from/school college (2).MP4,cslrt_090,which college school are you from,,which college school you from,192,1633,0.5208,0.8594
+cslrt_0614.npy,cslrt,which collegeschool are you from/school college.MP4,cslrt_090,which college school are you from,,which college school you from,129,1633,0.4341,0.6822
+cslrt_0615.npy,cslrt,which collegeschool are you from/which collegeschool are you from (2).mp4,cslrt_090,which college school are you from,,which college school you from,50,1633,0.92,0.64
+cslrt_0616.npy,cslrt,which collegeschool are you from/which collegeschool are you from.mp4,cslrt_090,which college school are you from,,which college school you from,75,1633,0.4933,0.36
+cslrt_0617.npy,cslrt,who are you/who are you (1).MP4,cslrt_091,who are you,,who you,106,1633,0.0,0.0
+cslrt_0618.npy,cslrt,who are you/who are you (3).MP4,cslrt_091,who are you,,who you,83,1633,0.0,0.4217
+cslrt_0619.npy,cslrt,who are you/who are you (4).MP4,cslrt_091,who are you,,who you,75,1633,0.0,0.44
+cslrt_0620.npy,cslrt,who are you/who are you (5).MP4,cslrt_091,who are you,,who you,70,1633,0.0,0.4
+cslrt_0621.npy,cslrt,who are you/who are you (6).MP4,cslrt_091,who are you,,who you,87,1633,0.0,0.7701
+cslrt_0622.npy,cslrt,who are you/who are you (7).mp4,cslrt_091,who are you,,who you,50,1633,0.82,0.6
+cslrt_0623.npy,cslrt,who are you/who are you (8).mp4,cslrt_091,who are you,,who you,50,1633,0.4,0.48
+cslrt_0624.npy,cslrt,why are you angry/angry (2).MP4,cslrt_092,why are you angry,,why you angry,88,1633,0.0795,0.5114
+cslrt_0625.npy,cslrt,why are you angry/angry (3).MP4,cslrt_092,why are you angry,,why you angry,93,1633,0.129,0.4946
+cslrt_0626.npy,cslrt,why are you angry/angry (4).MP4,cslrt_092,why are you angry,,why you angry,99,1633,0.6768,0.7071
+cslrt_0627.npy,cslrt,why are you angry/angry (5).MP4,cslrt_092,why are you angry,,why you angry,93,1633,0.9355,0.4409
+cslrt_0628.npy,cslrt,why are you angry/angry.MP4,cslrt_092,why are you angry,,why you angry,79,1633,0.1392,0.6582
+cslrt_0629.npy,cslrt,why are you angry/why are you angry (2).mp4,cslrt_092,why are you angry,,why you angry,50,1633,1.0,0.76
+cslrt_0630.npy,cslrt,why are you angry/why are you angry.mp4,cslrt_092,why are you angry,,why you angry,50,1633,0.88,0.6
+cslrt_0631.npy,cslrt,why are you crying/crying (2).MP4,cslrt_093,why are you crying,,why you cry,100,1633,0.0,0.49
+cslrt_0632.npy,cslrt,why are you crying/crying (3).MP4,cslrt_093,why are you crying,,why you cry,116,1633,0.1552,0.6638
+cslrt_0633.npy,cslrt,why are you crying/crying (4).MP4,cslrt_093,why are you crying,,why you cry,91,1633,0.5055,0.6374
+cslrt_0634.npy,cslrt,why are you crying/crying (5).MP4,cslrt_093,why are you crying,,why you cry,100,1633,0.95,0.77
+cslrt_0635.npy,cslrt,why are you crying/crying.MP4,cslrt_093,why are you crying,,why you cry,100,1633,0.15,0.61
+cslrt_0636.npy,cslrt,why are you crying/why are you crying (2).mp4,cslrt_093,why are you crying,,why you cry,50,1633,1.0,0.82
+cslrt_0637.npy,cslrt,why are you crying/why are you crying.mp4,cslrt_093,why are you crying,,why you cry,75,1633,0.76,0.6267
+cslrt_0638.npy,cslrt,why are you disappointed/disappointed (2).MP4,cslrt_094,why are you disappointed,,why you disappointed,123,1633,0.0,0.5041
+cslrt_0639.npy,cslrt,why are you disappointed/disappointed (3).MP4,cslrt_094,why are you disappointed,,why you disappointed,103,1633,0.0,0.4175
+cslrt_0640.npy,cslrt,why are you disappointed/disappointed (4).MP4,cslrt_094,why are you disappointed,,why you disappointed,99,1633,0.0,0.5859
+cslrt_0641.npy,cslrt,why are you disappointed/disappointed (5).MP4,cslrt_094,why are you disappointed,,why you disappointed,116,1633,0.9483,0.6552
+cslrt_0642.npy,cslrt,why are you disappointed/disappointed.MP4,cslrt_094,why are you disappointed,,why you disappointed,94,1633,0.0,0.5638
+cslrt_0643.npy,cslrt,why are you disappointed/why are you disappointed (2).mp4,cslrt_094,why are you disappointed,,why you disappointed,75,1633,0.88,0.76
+cslrt_0644.npy,cslrt,why are you disappointed/why are you disappointed.mp4,cslrt_094,why are you disappointed,,why you disappointed,75,1633,0.9733,0.5067
+cslrt_0645.npy,cslrt,you are bad/bad (2).MP4,cslrt_095,you are bad,,you bad,77,1633,0.0,0.5325
+cslrt_0646.npy,cslrt,you are bad/bad (3).MP4,cslrt_095,you are bad,,you bad,76,1633,0.0,0.4342
+cslrt_0647.npy,cslrt,you are bad/bad (4).MP4,cslrt_095,you are bad,,you bad,73,1633,0.0,0.5068
+cslrt_0648.npy,cslrt,you are bad/bad (5).MP4,cslrt_095,you are bad,,you bad,58,1633,0.6897,0.5517
+cslrt_0649.npy,cslrt,you are bad/bad 1.MP4,cslrt_095,you are bad,,you bad,101,1633,0.0,0.5644
+cslrt_0650.npy,cslrt,you are bad/bad.MP4,cslrt_095,you are bad,,you bad,75,1633,0.0,0.4667
+cslrt_0651.npy,cslrt,you are bad/you are bad (2).mp4,cslrt_095,you are bad,,you bad,25,1633,1.0,0.64
+cslrt_0652.npy,cslrt,you are bad/you are bad.mp4,cslrt_095,you are bad,,you bad,25,1633,1.0,0.76
+cslrt_0653.npy,cslrt,you are good/good (2).MP4,cslrt_096,you are good,,you good,71,1633,0.0,0.5915
+cslrt_0654.npy,cslrt,you are good/good (3).MP4,cslrt_096,you are good,,you good,69,1633,0.0,0.4638
+cslrt_0655.npy,cslrt,you are good/good (4).MP4,cslrt_096,you are good,,you good,70,1633,0.0,0.5571
+cslrt_0656.npy,cslrt,you are good/good (5).MP4,cslrt_096,you are good,,you good,76,1633,0.3158,0.4737
+cslrt_0657.npy,cslrt,you are good/good.MP4,cslrt_096,you are good,,you good,66,1633,0.0,0.5455
+cslrt_0658.npy,cslrt,you are good/you are good (2).mp4,cslrt_096,you are good,,you good,25,1633,1.0,0.92
+cslrt_0659.npy,cslrt,you are good/you are good.mp4,cslrt_096,you are good,,you good,50,1633,1.0,0.56
+cslrt_0660.npy,cslrt,you are welcome/welcome (2).MP4,cslrt_097,you are welcome,,you welcome,51,1633,0.5686,0.451
+cslrt_0661.npy,cslrt,you are welcome/welcome (3).MP4,cslrt_097,you are welcome,,you welcome,83,1633,0.4096,0.4096
+cslrt_0662.npy,cslrt,you are welcome/welcome (4).MP4,cslrt_097,you are welcome,,you welcome,66,1633,0.6515,0.5
+cslrt_0663.npy,cslrt,you are welcome/welcome (5).MP4,cslrt_097,you are welcome,,you welcome,82,1633,0.1951,0.1098
+cslrt_0664.npy,cslrt,you are welcome/welcome.MP4,cslrt_097,you are welcome,,you welcome,71,1633,0.4366,0.5352
+cslrt_0665.npy,cslrt,you are welcome/you are welcome (2).mp4,cslrt_097,you are welcome,,you welcome,50,1633,0.9,0.66
+cslrt_0666.npy,cslrt,you are welcome/you are welcome.mp4,cslrt_097,you are welcome,,you welcome,25,1633,0.76,0.52
+cslrt_0667.npy,cslrt,you can do it/can do (2).MP4,cslrt_098,you can do it,,you do it,95,1633,0.0,0.6
+cslrt_0668.npy,cslrt,you can do it/can do (3).MP4,cslrt_098,you can do it,,you do it,98,1633,0.0,0.7449
+cslrt_0669.npy,cslrt,you can do it/can do (4).MP4,cslrt_098,you can do it,,you do it,87,1633,0.0,0.7816
+cslrt_0670.npy,cslrt,you can do it/can do (5).MP4,cslrt_098,you can do it,,you do it,85,1633,0.8588,0.4
+cslrt_0671.npy,cslrt,you can do it/can do.MP4,cslrt_098,you can do it,,you do it,95,1633,0.0,0.5789
+cslrt_0672.npy,cslrt,you can do it/you can do it (2).mp4,cslrt_098,you can do it,,you do it,50,1633,0.9,0.74
+cslrt_0673.npy,cslrt,you can do it/you can do it.mp4,cslrt_098,you can do it,,you do it,75,1633,1.0,0.84
+cslrt_0674.npy,cslrt,"you do anything, i do not care/care.MP4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,169,1633,0.4615,0.7988
+cslrt_0675.npy,cslrt,"you do anything, i do not care/donotcare.MP4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,133,1633,0.3684,0.7218
+cslrt_0676.npy,cslrt,"you do anything, i do not care/dont care (2).MP4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,150,1633,0.8933,0.6933
+cslrt_0677.npy,cslrt,"you do anything, i do not care/dont care.MP4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,186,1633,0.4086,0.7581
+cslrt_0678.npy,cslrt,"you do anything, i do not care/you do anything, i do not care (2).mp4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,75,1633,0.88,0.52
+cslrt_0679.npy,cslrt,"you do anything, i do not care/you do anything, i do not care.mp4",cslrt_099,"you do anything, i do not care",,you do anything i do not care,125,1633,0.76,0.56
+cslrt_0680.npy,cslrt,"you need a medicine, take this one/medicine (2).MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,118,1633,0.4237,0.6441
+cslrt_0681.npy,cslrt,"you need a medicine, take this one/medicine (3).MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,155,1633,0.671,0.6839
+cslrt_0682.npy,cslrt,"you need a medicine, take this one/medicine (4).MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,111,1633,0.7207,0.6036
+cslrt_0683.npy,cslrt,"you need a medicine, take this one/medicine (5).MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,115,1633,0.8174,0.7043
+cslrt_0684.npy,cslrt,"you need a medicine, take this one/medicine.MP4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,118,1633,0.5424,0.5339
+cslrt_0685.npy,cslrt,"you need a medicine, take this one/you need a medicine, take this one..mp4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,50,1633,0.94,0.6
+cslrt_0686.npy,cslrt,"you need a medicine, take this one/you need a medicine, take this one.mp4",cslrt_100,"you need a medicine, take this one",,you need a medicine take this one,75,1633,0.9067,0.4
+islvt_0000.npy,islvt,1 hello you how 2.mp4,islvt_1,hello how are you,नमस्कार कसा आहेस,hello you how,102,1633,0.6471,0.6765
+islvt_0001.npy,islvt,1 hello you how.mp4,islvt_1,hello how are you,नमस्कार कसा आहेस,hello you how,93,1633,0.957,0.8495
+islvt_0002.npy,islvt,10 granfather sick(2).mp4,islvt_10,grandfather is sick,आजोबा आजारी आहेत,grandfather sick,162,1633,0.5494,0.9877
+islvt_0003.npy,islvt,10 granfather sick.mp4,islvt_10,grandfather is sick,आजोबा आजारी आहेत,grandfather sick,123,1633,1.0,0.9187
+islvt_0004.npy,islvt,11 grand mother market go(2).mp4,islvt_11,Grand mother is going to market,आजी बाजारात जाणार आहेत,grand mother market go,207,1633,0.8068,0.8841
+islvt_0005.npy,islvt,11 grand mother market go.mp4,islvt_11,Grand mother is going to market,आजी बाजारात जाणार आहेत,grand mother market go,219,1633,0.9909,0.9452
+islvt_0006.npy,islvt,12 grandmother market go will(2).mp4,islvt_12,Grandmother will go the market,आजी बाजारात जाईल,grand mother market go will,291,1633,0.89,0.9107
+islvt_0007.npy,islvt,12 grandmother market go will.mp4,islvt_12,Grandmother will go the market,आजी बाजारात जाईल,grand mother market go will,189,1633,0.9947,0.963
+islvt_0008.npy,islvt,13 before grand mother market go finish(2).mp4,islvt_13,grandmother had gone to market,आजी बाजारात गेली होती,before grand mother market go finish,243,1633,0.7407,0.7366
+islvt_0009.npy,islvt,13 before grand mother market go finish.mp4,islvt_13,grandmother had gone to market,आजी बाजारात गेली होती,before grand mother market go finish,210,1633,0.9952,0.9381
+islvt_0010.npy,islvt,14 baby cute(2).mp4,islvt_14,baby is cute,बाळ गोंडस आहे,baby cute,120,1633,0.6667,0.9167
+islvt_0011.npy,islvt,14 baby cute.mp4,islvt_14,baby is cute,बाळ गोंडस आहे,baby cute,135,1633,0.9111,0.8593
+islvt_0012.npy,islvt,15 both just seperate(2).mp4,islvt_15,the couple just seperated,हे जोडपे नुकतेच विभक्त झाले,both just separate,165,1633,0.903,0.8182
+islvt_0013.npy,islvt,15 both just seperate.mp4,islvt_15,the couple just seperated,हे जोडपे नुकतेच विभक्त झाले,both just separate,165,1633,1.0,0.9758
+islvt_0014.npy,islvt,16 they apply divorce(2).mp4,islvt_16,they were granted divorced,त्यांना घटस्फोट मंजूर करण्यात आला,they apply divorce,195,1633,0.8821,0.9231
+islvt_0015.npy,islvt,16 they apply divorce.mp4,islvt_16,they were granted divorced,त्यांना घटस्फोट मंजूर करण्यात आला,they apply divorce,204,1633,0.9951,0.9559
+islvt_0016.npy,islvt,17 we place see go which(2).mp4,islvt_17,which places can we go to see,आपण कोणत्या ठिकाणी जाऊन पाहू शकतो,we place see go which,225,1633,0.8089,0.92
+islvt_0017.npy,islvt,17 we place see go which.mp4,islvt_17,which places can we go to see,आपण कोणत्या ठिकाणी जाऊन पाहू शकतो,we place see go which,201,1633,0.995,0.9851
+islvt_0018.npy,islvt,18 i home reach very late(2).mp4,islvt_18,i came home very late,मी खूप उशीरा घरी आलो,i home reach very late,192,1633,0.8594,0.9323
+islvt_0019.npy,islvt,18 i home reach very late.mp4,islvt_18,i came home very late,मी खूप उशीरा घरी आलो,i home reach very late,186,1633,0.9731,0.9409
+islvt_0020.npy,islvt,19 this work my not(2).mp4,islvt_19,this is not mywork,हे माझे काम नाही,this work my not,177,1633,0.9209,0.9548
+islvt_0021.npy,islvt,19 this work my not.mp4,islvt_19,this is not mywork,हे माझे काम नाही,this work my not,156,1633,0.9679,0.9808
+islvt_0022.npy,islvt,2 Home welcome- Copy.mp4,islvt_2,welcome home,घरात स्वागत आहे,home welcome,114,1633,0.9825,0.9298
+islvt_0023.npy,islvt,2 Home welcome.mp4,islvt_2,welcome home,घरात स्वागत आहे,home welcome,114,1633,0.9825,0.9649
+islvt_0024.npy,islvt,20 this day i inform you(2).mp4,islvt_20,i will let you know in a day,मी तुम्हाला एका दिवसात कळवेल,this day i inform you,141,1633,0.6241,0.8794
+islvt_0025.npy,islvt,20 this day i inform you.mp4,islvt_20,i will let you know in a day,मी तुम्हाला एका दिवसात कळवेल,this day i inform you,144,1633,0.9931,0.9028
+islvt_0026.npy,islvt,21 we night go out(2).mp4,islvt_21,we are going out in night,आम्ही रात्री बाहेर जात आहोत,we night go out,165,1633,0.8727,0.9636
+islvt_0027.npy,islvt,21 we night go out.mp4,islvt_21,we are going out in night,आम्ही रात्री बाहेर जात आहोत,we night go out,153,1633,1.0,0.9412
+islvt_0028.npy,islvt,22 we this week holiday(2).mp4,islvt_22,This week we are having holiday,या आठवड्यात आम्हाला सुट्टी आहे,we this week holiday,174,1633,0.9483,0.9598
+islvt_0029.npy,islvt,22 we this week holiday.mp4,islvt_22,This week we are having holiday,या आठवड्यात आम्हाला सुट्टी आहे,we this week holiday,174,1633,0.9943,0.9483
+islvt_0030.npy,islvt,23 christmas month celebration(2).mp4,islvt_23,christmas is a month of celebration,ख्रिसमस हा उत्सवाचा महिना आहे,christmas month celebration,243,1633,0.9465,0.9342
+islvt_0031.npy,islvt,23 christmas month celebration.mp4,islvt_23,christmas is a month of celebration,ख्रिसमस हा उत्सवाचा महिना आहे,christmas month celebration,204,1633,0.9951,0.9853
+islvt_0032.npy,islvt,24 this year feb 29 date leap not(2).mp4,islvt_24,this is not a leap year,हे लीप वर्ष नाही,this year feb 29 date leap not,291,1633,0.921,0.8557
+islvt_0033.npy,islvt,24 this year feb 29 date leap not.mp4,islvt_24,this is not a leap year,हे लीप वर्ष नाही,this year feb 29 date leap not,261,1633,1.0,0.9808
+islvt_0034.npy,islvt,25 raju first come tanu after.mp4,islvt_25,raju came before tanu,राजू तनुच्या आधी आला,raju first come tanu after,270,1633,0.9926,0.9704
+islvt_0035.npy,islvt,26 first him eat after i eat(2).mp4,islvt_26,i will eat after him,मी त्याच्या मागे खाईन,first him eat after i eat,234,1633,0.8932,0.8333
+islvt_0036.npy,islvt,26 first him eat after i eat.mp4,islvt_26,i will eat after him,मी त्याच्या मागे खाईन,first him eat after i eat,240,1633,0.9917,0.9792
+islvt_0037.npy,islvt,28 you work finish(2).mp4,islvt_28,finish your work,तुमचे काम पूर्ण करा,you work finish,138,1633,0.8768,0.9565
+islvt_0038.npy,islvt,28 you work finish.mp4,islvt_28,finish your work,तुमचे काम पूर्ण करा,you work finish,159,1633,0.9874,0.9623
+islvt_0039.npy,islvt,29 furnac machine near teamrature hot(2).mp4,islvt_29,the temparature near furnac is hot,भट्टीजवळचे तापमान गरम असते,furnace machine near temperature hot,318,1633,0.9371,0.8962
+islvt_0040.npy,islvt,29 furnac machine near teamrature hot.mp4,islvt_29,the temparature near furnac is hot,भट्टीजवळचे तापमान गरम असते,furnace machine near temperature hot,315,1633,0.9778,0.9333
+islvt_0041.npy,islvt,3 family big(2).mp4,islvt_3,familly is big,कुटुंब मोठे आहे,family big,129,1633,0.9767,0.9845
+islvt_0042.npy,islvt,3 family big.mp4,islvt_3,familly is big,कुटुंब मोठे आहे,family big,99,1633,0.9798,0.8586
+islvt_0043.npy,islvt,30 hot very here(2).mp4,islvt_30,it is veryhot here,येथे खूप गरम आहे,hot very here,168,1633,0.9405,0.9702
+islvt_0044.npy,islvt,30 hot very here.mp4,islvt_30,it is veryhot here,येथे खूप गरम आहे,hot very here,153,1633,0.9869,0.9608
+islvt_0045.npy,islvt,31 food taste good(2).mp4,islvt_31,food is tastty,अन्न चवदार आहे,food taste good,144,1633,0.4861,0.9722
+islvt_0046.npy,islvt,31 food taste good.mp4,islvt_31,food is tastty,अन्न चवदार आहे,food taste good,138,1633,1.0,0.9783
+islvt_0047.npy,islvt,32 it cold coffee(2).mp4,islvt_32,it is cold coffee,ती थंड कॉफी आहे,it cold coffee,159,1633,0.8302,0.9182
+islvt_0048.npy,islvt,32 it cold coffee.mp4,islvt_32,it is cold coffee,ती थंड कॉफी आहे,it cold coffee,153,1633,1.0,0.9935
+islvt_0049.npy,islvt,33 pune cold(2).mp4,islvt_33,it is cold in pune,पुनरमध्ये थंडी आहे,pune cold,144,1633,0.9583,0.9375
+islvt_0050.npy,islvt,33 pune cold.mp4,islvt_33,it is cold in pune,पुनरमध्ये थंडी आहे,pune cold,138,1633,0.9928,0.971
+islvt_0051.npy,islvt,34 pizza food healthy not(2).mp4,islvt_34,pizza is not healhty food,पिझ्झा हे आरोग्यदायी अन्न नाही,pizza food healthy not,231,1633,0.8831,0.9264
+islvt_0052.npy,islvt,34 pizza food healthy not.mp4,islvt_34,pizza is not healhty food,पिझ्झा हे आरोग्यदायी अन्न नाही,pizza food healthy not,222,1633,0.9865,0.9685
+islvt_0053.npy,islvt,35 milk health good(2).mp4,islvt_35,milk is good for health,दूध आरोग्यासाठी चांगले आहे,milk health good,162,1633,0.7963,0.8951
+islvt_0054.npy,islvt,35 milk health good.mp4,islvt_35,milk is good for health,दूध आरोग्यासाठी चांगले आहे,milk health good,165,1633,0.9333,0.8848
+islvt_0055.npy,islvt,36 children milk drink like(2).mp4,islvt_36,children like to drink milk,मुलांना दूध प्यायला आवडते,children milk drink like,192,1633,0.901,0.8177
+islvt_0056.npy,islvt,36 children milk drink like.mp4,islvt_36,children like to drink milk,मुलांना दूध प्यायला आवडते,children milk drink like,201,1633,0.9751,0.9552
+islvt_0057.npy,islvt,37 coffee hot(2).mp4,islvt_37,coffee is hot,कॉफी गरम आहे,coffee hot,144,1633,0.9722,0.9583
+islvt_0058.npy,islvt,37 coffee hot.mp4,islvt_37,coffee is hot,कॉफी गरम आहे,coffee hot,126,1633,0.9841,0.9841
+islvt_0059.npy,islvt,38 curd sweet(2).mp4,islvt_38,curd is sweet,दही गोड आहे,curd sweet,159,1633,0.9182,0.9811
+islvt_0060.npy,islvt,38 curd sweet.mp4,islvt_38,curd is sweet,दही गोड आहे,curd sweet,138,1633,1.0,0.8696
+islvt_0061.npy,islvt,39 egg white(2).mp4,islvt_39,eggs are white,अंडी पांढरी आहेत,egg white,147,1633,0.7415,0.966
+islvt_0062.npy,islvt,39 egg white.mp4,islvt_39,eggs are white,अंडी पांढरी आहेत,egg white,153,1633,0.9935,0.9673
+islvt_0063.npy,islvt,4 mother food cook- Copy-CokUY0.mp4,islvt_4,mother cooks food,आई अन्न शिजवते,mother food cook,147,1633,0.9524,0.9184
+islvt_0064.npy,islvt,4 mother food cook- Copy.mp4,islvt_4,mother cooks food,आई अन्न शिजवते,mother food cook,147,1633,0.966,0.898
+islvt_0065.npy,islvt,40 my bag color blue(2).mp4,islvt_40,my bag is of blue colour,माझी बॅग निळ्या रंगाची आहे,my bag color blue,186,1633,0.9355,0.8548
+islvt_0066.npy,islvt,40 my bag color blue.mp4,islvt_40,my bag is of blue colour,माझी बॅग निळ्या रंगाची आहे,my bag color blue,171,1633,0.9942,0.9708
+islvt_0067.npy,islvt,41 dress color green(2).mp4,islvt_41,the dress is in green,ड्रेस हिरव्या रंगात आहे,dress color green,141,1633,0.8085,0.9574
+islvt_0068.npy,islvt,41 dress color green.mp4,islvt_41,the dress is in green,ड्रेस हिरव्या रंगात आहे,dress color green,153,1633,0.9935,0.8627
+islvt_0069.npy,islvt,43 eyescolor black.mp4,islvt_43,Black eyes,काळे डोळे,eyes color black,165,1633,0.703,0.9758
+islvt_0070.npy,islvt,44 i black coffe like(2).mp4,islvt_44,i love black  coffee,मला ब्लॅक कॉफी आवडते,i black coffee like,168,1633,0.994,0.9643
+islvt_0071.npy,islvt,44 i black coffe like.mp4,islvt_44,i love black  coffee,मला ब्लॅक कॉफी आवडते,i black coffee like,159,1633,0.8616,0.9371
+islvt_0072.npy,islvt,45 she money not(2).mp4,islvt_45,she has no money,तिच्याकडे पैसे नाहीत,she money not,150,1633,0.5867,0.9867
+islvt_0073.npy,islvt,45 she money not.mp4,islvt_45,she has no money,तिच्याकडे पैसे नाहीत,she money not,123,1633,0.9919,0.9919
+islvt_0074.npy,islvt,46 apple in vitamin-mineral have(2).mp4,islvt_46,apple are nutricious,सफरचंद पौष्टिक आहेत,apple in vitamin-mineral have,240,1633,0.9708,0.9458
+islvt_0075.npy,islvt,46 apple in vitamin-mineral have.mp4,islvt_46,apple are nutricious,सफरचंद पौष्टिक आहेत,apple in vitamin-mineral have,243,1633,0.7778,0.9424
+islvt_0076.npy,islvt,47 cheese topings good(2).mp4,islvt_47,cheese toppings are good,चीज टॉपी जीएस चांगले आहेत,cheese toppings good,132,1633,0.6667,0.8106
+islvt_0077.npy,islvt,47 cheese topings good.mp4,islvt_47,cheese toppings are good,चीज टॉपी जीएस चांगले आहेत,cheese toppings good,147,1633,0.9932,0.9524
+islvt_0078.npy,islvt,48 he drink more(2).mp4,islvt_48,he drinks too much,तो खूप मद्यपान करतो,he drink more,141,1633,0.773,0.9291
+islvt_0079.npy,islvt,48 he drink more.mp4,islvt_48,he drinks too much,तो खूप मद्यपान करतो,he drink more,135,1633,0.9778,0.9556
+islvt_0080.npy,islvt,49 she live life like queen(2).mp4,islvt_49,she is born with silver spoon,ती चांदीच्या चमच्याने जन्मली आहे,she live life like queen,225,1633,0.9156,0.8
+islvt_0081.npy,islvt,49 she live life like queen.mp4,islvt_49,she is born with silver spoon,ती चांदीच्या चमच्याने जन्मली आहे,she live life like queen,213,1633,0.9906,0.9577
+islvt_0082.npy,islvt,5 boy short(2).mp4,islvt_5,Boy is short,मुलगा लहान आहे,boy short,177,1633,0.904,0.9774
+islvt_0083.npy,islvt,5 boy short.mp4,islvt_5,Boy is short,मुलगा लहान आहे,boy short,177,1633,0.9887,0.9605
+islvt_0084.npy,islvt,50 i fruit fork eat(2).mp4,islvt_50,i eat fruits with fork,मी काट्याने फ्युट्स खातो,i fruit fork eat,177,1633,0.8588,0.9266
+islvt_0085.npy,islvt,50 i fruit fork eat.mp4,islvt_50,i eat fruits with fork,मी काट्याने फ्युट्स खातो,i fruit fork eat,246,1633,0.9837,0.9919
+islvt_0086.npy,islvt,51 Cup color white light(2).mp4,islvt_51,cup is of white colour,कप पांढऱ्या रंगाचा आहे,cup color white light,225,1633,0.9378,0.9778
+islvt_0087.npy,islvt,51 Cup color white light.mp4,islvt_51,cup is of white colour,कप पांढऱ्या रंगाचा आहे,cup color white light,204,1633,0.9951,0.9657
+islvt_0088.npy,islvt,52 cereals protein have(2).mp4,islvt_52,cereals have protein,तृणधान्यांमध्ये प्रथिने असतात,cereals protein have,324,1633,0.9352,0.966
+islvt_0089.npy,islvt,52 cereals protein have.mp4,islvt_52,cereals have protein,तृणधान्यांमध्ये प्रथिने असतात,cereals protein have,309,1633,0.9838,0.9676
+islvt_0090.npy,islvt,53 water cold- Copy.mp4,islvt_53,water is cold,पाणी थंड आहे,water cold,114,1633,0.5175,0.9912
+islvt_0091.npy,islvt,53 water cold.mp4,islvt_53,water is cold,पाणी थंड आहे,water cold,114,1633,0.4825,0.9825
+islvt_0092.npy,islvt,54 cookies stale(2).mp4,islvt_54,cookies are stale,कुकीज शिळ्या आहेत,cookies stale,261,1633,0.8889,0.9425
+islvt_0093.npy,islvt,54 cookies stale.mp4,islvt_54,cookies are stale,कुकीज शिळ्या आहेत,cookies stale,240,1633,0.9917,0.9625
+islvt_0094.npy,islvt,55 cookies fresh(2).mp4,islvt_55,cookies are fresh,कुकीज ताज्या आहेत,cookies fresh,210,1633,0.6095,0.9571
+islvt_0095.npy,islvt,55 cookies fresh.mp4,islvt_55,cookies are fresh,कुकीज ताज्या आहेत,cookies fresh,192,1633,0.9948,0.9583
+islvt_0096.npy,islvt,56 clothes old.mp4,islvt_56,clothes are old,कपडे जुने आहेत,clothes old,135,1633,0.963,0.8889
+islvt_0097.npy,islvt,56 clothes old_1.mp4,islvt_56,clothes are old,कपडे जुने आहेत,clothes old,174,1633,0.9943,0.8793
+islvt_0098.npy,islvt,57 shirt white(2).mp4,islvt_57,shirt is white,शर्ट पांढरा आहे,shirt white,216,1633,0.8009,0.9306
+islvt_0099.npy,islvt,57 shirt white.mp4,islvt_57,shirt is white,शर्ट पांढरा आहे,shirt white,180,1633,1.0,0.9722
+islvt_0100.npy,islvt,58 pants old.mp4,islvt_58,pants are old,पॅंट जुनी आहे,pants old,141,1633,0.8085,0.8723
+islvt_0101.npy,islvt,58 pants old_1.mp4,islvt_58,pants are old,पॅंट जुनी आहे,pants old,147,1633,0.966,0.8639
+islvt_0102.npy,islvt,59 socks torn(2).mp4,islvt_59,socks are torn,मोजे फाटलेले आहेत,socks torn,165,1633,0.6909,0.9576
+islvt_0103.npy,islvt,59 socks torn.mp4,islvt_59,socks are torn,मोजे फाटलेले आहेत,socks torn,150,1633,1.0,0.9933
+islvt_0104.npy,islvt,6 girl hungry(2).mp4,islvt_6,girl is hungry,मुलगी भुकेली आहे,girl hungry,216,1633,0.7361,0.875
+islvt_0105.npy,islvt,6 girl hungry.mp4,islvt_6,girl is hungry,मुलगी भुकेली आहे,girl hungry,189,1633,1.0,0.9418
+islvt_0106.npy,islvt,60 shoes dirty(2).mp4,islvt_60,shoes are dirty,शूज गलिच्छ आहेत,shoes dirty,132,1633,0.9773,0.7955
+islvt_0107.npy,islvt,60 shoes dirty.mp4,islvt_60,shoes are dirty,शूज गलिच्छ आहेत,shoes dirty,132,1633,0.9773,0.9545
+islvt_0108.npy,islvt,61 Health important(2).mp4,islvt_61,Health is important,आरोग्य महत्वाचे आहे,health important,162,1633,0.8025,0.9259
+islvt_0109.npy,islvt,61 Health important.mp4,islvt_61,Health is important,आरोग्य महत्वाचे आहे,health important,156,1633,0.9615,0.9423
+islvt_0110.npy,islvt,62 your hands wash(2).mp4,islvt_62,wash your hands,आपले हात धुआ,your hands wash,186,1633,0.8978,0.9624
+islvt_0111.npy,islvt,62 your hands wash.mp4,islvt_62,wash your hands,आपले हात धुआ,your hands wash,165,1633,1.0,0.9515
+islvt_0112.npy,islvt,63 i her give ten rupees have(2).mp4,islvt_63,i have to give her ten rupees,मला तिला दहा रुपये द्यावे लागतील.,i her give ten rupees have,252,1633,0.8214,0.9484
+islvt_0113.npy,islvt,63 i her give ten rupees have.mp4,islvt_63,i have to give her ten rupees,मला तिला दहा रुपये द्यावे लागतील.,i her give ten rupees have,228,1633,0.943,0.9518
+islvt_0114.npy,islvt,64 Money american use dollars-GZoEyI.mp4,islvt_64,dollars are american currency,डॉलर हे अमेरिकन चलन आहे.,money american use dollars,219,1633,0.7626,1.0
+islvt_0115.npy,islvt,64 Money american use dollars.mp4,islvt_64,dollars are american currency,डॉलर हे अमेरिकन चलन आहे.,money american use dollars,219,1633,0.7443,0.9909
+islvt_0116.npy,islvt,65 coins many too(2).mp4,islvt_65,coins are too many,मला तिला दहा रुपये द्यावे लागतील,coins many too,156,1633,0.7628,1.0
+islvt_0117.npy,islvt,65 coins many too.mp4,islvt_65,coins are too many,मला तिला दहा रुपये द्यावे लागतील,coins many too,150,1633,0.9867,0.9733
+islvt_0118.npy,islvt,66 ticket cost what.mp4,islvt_66,what is thecost of tickets,तिकिटांची किंमत किती आहे?,tickets cost what,168,1633,0.9286,0.994
+islvt_0119.npy,islvt,66 tickets cost what.mp4,islvt_66,what is thecost of tickets,तिकिटांची किंमत किती आहे?,tickets cost what,138,1633,1.0,0.971
+islvt_0120.npy,islvt,67 i paisa five have(2).mp4,islvt_67,i have five paisa,नाणी खूप आहेत,i paisa five have,186,1633,0.9086,0.9194
+islvt_0121.npy,islvt,67 i paisa five have.mp4,islvt_67,i have five paisa,नाणी खूप आहेत,i paisa five have,177,1633,1.0,0.9605
+islvt_0122.npy,islvt,68 there zoo in animals many(2).mp4,islvt_68,there are many animals in zoo,तिकिटांची किंमत काय आहे,there zoo in animals many,237,1633,0.8481,0.9705
+islvt_0123.npy,islvt,68 there zoo in animals many.mp4,islvt_68,there are many animals in zoo,तिकिटांची किंमत काय आहे,there zoo in animals many,171,1633,0.9942,0.9591
+islvt_0124.npy,islvt,69 Cat apet animal(2).mp4,islvt_69,Cat is apet animal,मांजर हा चपखल प्राणी आहे,cat pet animal,189,1633,0.8466,0.9153
+islvt_0125.npy,islvt,69 Cat apet animal.mp4,islvt_69,Cat is apet animal,मांजर हा चपखल प्राणी आहे,cat pet animal,174,1633,0.977,0.9425
+islvt_0126.npy,islvt,7 marraige today(2).mp4,islvt_7,Marriage is today,आज लग्न आहे,marriage today,129,1633,0.7054,0.8062
+islvt_0127.npy,islvt,7 marraige today.mp4,islvt_7,Marriage is today,आज लग्न आहे,marriage today,123,1633,1.0,0.935
+islvt_0128.npy,islvt,70 dog pet animal(2).mp4,islvt_70,dog is a pet animal,कुत्रा हा पाळीव प्राणी आहे,dog pet animal,171,1633,0.8596,0.9532
+islvt_0129.npy,islvt,70 dog pet animal.mp4,islvt_70,dog is a pet animal,कुत्रा हा पाळीव प्राणी आहे,dog pet animal,165,1633,0.9939,0.9515
+islvt_0130.npy,islvt,71 birds sky fly.mp4,islvt_71,birds fly in sky,पक्षी आकाशात उडतात,birds sky fly,270,1633,0.9333,0.9667
+islvt_0131.npy,islvt,71 birds sky fly_1.mp4,islvt_71,birds fly in sky,पक्षी आकाशात उडतात,birds sky fly,267,1633,0.7566,0.9513
+islvt_0132.npy,islvt,72 i bathroom go(2).mp4,islvt_72,i go to bathroom,मी बाथरूमला जातो,i bathroom go,177,1633,0.9435,0.9774
+islvt_0133.npy,islvt,72 i bathroom go.mp4,islvt_72,i go to bathroom,मी बाथरूमला जातो,i bathroom go,198,1633,1.0,0.9747
+islvt_0134.npy,islvt,73 my teeth brush(2).mp4,islvt_73,i brush  my teeth,मी दात घासतो,my teeth brush,153,1633,0.9935,0.9739
+islvt_0135.npy,islvt,73 my teeth brush.mp4,islvt_73,i brush  my teeth,मी दात घासतो,my teeth brush,162,1633,0.858,0.9938
+islvt_0136.npy,islvt,74 her teeth broke.mp4,islvt_74,she broke her teeth,तिने तिचे दात तोडले,her teeth broke,162,1633,0.9877,0.9815
+islvt_0137.npy,islvt,75 sleep well(2).mp4,islvt_75,sleep well,चांगली झोप,sleep well,105,1633,0.981,0.9905
+islvt_0138.npy,islvt,75 sleep well.mp4,islvt_75,sleep well,चांगली झोप,sleep well,105,1633,0.981,0.7429
+islvt_0139.npy,islvt,76 his hair comb will(2).mp4,islvt_76,he will comb his hair,तो त्याचे केस चोळणार आहे.,his hair comb will,234,1633,0.9615,0.8675
+islvt_0140.npy,islvt,76 his hair comb will.mp4,islvt_76,he will comb his hair,तो त्याचे केस चोळणार आहे.,his hair comb will,246,1633,1.0,0.874
+islvt_0141.npy,islvt,77 room in sun light 2.mp4,islvt_77,there is sun light in room,खोलीत सूर्यप्रकाश आहे,room in sun light,207,1633,0.8454,0.9855
+islvt_0142.npy,islvt,77 room in sun light.mp4,islvt_77,there is sun light in room,खोलीत सूर्यप्रकाश आहे,room in sun light,195,1633,1.0,0.9846
+islvt_0143.npy,islvt,79 your Teeth clean 2.mp4,islvt_79,clean yourTeeth,आपले दात स्वच्छ करा,your teeth clean,144,1633,1.0,0.9653
+islvt_0144.npy,islvt,8 aunty plants water(2)- Copy.mp4,islvt_8,aunty is watring plants,आंटी झाडांना पाणी देत ​​आहे,aunty plants water,222,1633,0.8108,0.964
+islvt_0145.npy,islvt,8 aunty plants water(2).mp4,islvt_8,aunty is watring plants,आंटी झाडांना पाणी देत ​​आहे,aunty plants water,222,1633,0.8514,0.9685
+islvt_0146.npy,islvt,80 floor clean(2).mp4,islvt_80,clean the floor,फरशी स्वच्छ करा,floor clean,276,1633,0.8913,0.8225
+islvt_0147.npy,islvt,80 floor clean.mp4,islvt_80,clean the floor,फरशी स्वच्छ करा,floor clean,246,1633,0.9675,0.9593
+islvt_0148.npy,islvt,81 this comb wooden(2).mp4,islvt_81,this is a wooden comb,ही एक लाकडी कंगवा आहे,this comb wooden,159,1633,0.7358,0.8365
+islvt_0149.npy,islvt,81 this comb wooden.mp4,islvt_81,this is a wooden comb,ही एक लाकडी कंगवा आहे,this comb wooden,168,1633,1.0,0.9762
+islvt_0150.npy,islvt,9 uncle friuts get(2).mp4,islvt_9,uncle gets fruits,काकांना फळे मिळतात,uncle fruits get,156,1633,0.5577,0.9872
+islvt_0151.npy,islvt,9 uncle friuts get.mp4,islvt_9,uncle gets fruits,काकांना फळे मिळतात,uncle fruits get,165,1633,0.9939,0.9697

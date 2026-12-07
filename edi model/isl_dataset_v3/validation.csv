@@ -1,0 +1,16 @@
+filename,video,sentence_id,english,marathi,gloss,frames,features,left_hand_detection,right_hand_detection
+0000.npy,1 hello you how 2.mp4,1,hello how are you,नमस्कार कसा आहेस,hello you how,102,1633,0.6471,0.6765
+0021.npy,19 this work my not.mp4,19,this is not mywork,हे माझे काम नाही,this work my not,156,1633,0.9679,0.9808
+0028.npy,22 we this week holiday(2).mp4,22,This week we are having holiday,या आठवड्यात आम्हाला सुट्टी आहे,we this week holiday,174,1633,0.9483,0.9598
+0036.npy,26 first him eat after i eat.mp4,26,i will eat after him,मी त्याच्या मागे खाईन,first him eat after i eat,240,1633,0.9917,0.9792
+0040.npy,29 furnac machine near teamrature hot.mp4,29,the temparature near furnac is hot,भट्टीजवळचे तापमान गरम असते,furnace machine near temperature hot,315,1633,0.9778,0.9333
+0047.npy,32 it cold coffee(2).mp4,32,it is cold coffee,ती थंड कॉफी आहे,it cold coffee,159,1633,0.8302,0.9182
+0056.npy,36 children milk drink like.mp4,36,children like to drink milk,मुलांना दूध प्यायला आवडते,children milk drink like,201,1633,0.9751,0.9552
+0072.npy,45 she money not(2).mp4,45,she has no money,तिच्याकडे पैसे नाहीत,she money not,150,1633,0.5867,0.9867
+0077.npy,47 cheese topings good.mp4,47,cheese toppings are good,चीज टॉपी जीएस चांगले आहेत,cheese toppings good,147,1633,0.9932,0.9524
+0083.npy,5 boy short.mp4,5,Boy is short,मुलगा लहान आहे,boy short,177,1633,0.9887,0.9605
+0099.npy,57 shirt white.mp4,57,shirt is white,शर्ट पांढरा आहे,shirt white,180,1633,1.0,0.9722
+0103.npy,59 socks torn.mp4,59,socks are torn,मोजे फाटलेले आहेत,socks torn,150,1633,1.0,0.9933
+0106.npy,60 shoes dirty(2).mp4,60,shoes are dirty,शूज गलिच्छ आहेत,shoes dirty,132,1633,0.9773,0.7955
+0116.npy,65 coins many too(2).mp4,65,coins are too many,मला तिला दहा रुपये द्यावे लागतील,coins many too,156,1633,0.7628,1.0
+0132.npy,72 i bathroom go(2).mp4,72,i go to bathroom,मी बाथरूमला जातो,i bathroom go,177,1633,0.9435,0.9774

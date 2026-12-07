@@ -1,0 +1,39 @@
+# macOS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+*.tmp.*
+
+# Virtual environments
+edi model/signsetu_env/
+edi model/signsetu_py312/
+venv/
+.venv/
+
+# Raw video & landmark datasets (too large for Git; keep metadata CSVs & vocabularies)
+*.mp4
+*.MP4
+*.mov
+*.avi
+*.mkv
+*.webm
+**/sequences/
+
+edi model/Indian Sign Language Video and Text dataset for sentences (ISLVT)/
+edi model/ISL_CSLRT_Corpus/Videos_Sentence_Level/
+edi model/ISL_CSLRT_Corpus/Frames_Sentence_Level/
+edi model/ISL_CSLRT_Corpus/Frames_Word_Level/
+
+edi model/isl_dataset/
+edi model/isl_dataset_pilot/
+edi model/isl_dataset_v2/
+edi model/isl_dataset_v3/backup_sentence_split/
+
+edi model/how2sign_dataset_2k/
+edi model/how2sign_pilot/
+edi model/openpose_output/
+edi model/data/
+edi model/data_backup/
+edi model/how2sign_realigned_train.csv
+edi model/how2sign_8000_selection.csv
+edi model/how2sign_2000_selection.csv
