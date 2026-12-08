@@ -1,5 +1,6 @@
 import csv
 import os
+import threading
 
 os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
 
@@ -33,6 +34,9 @@ from signsetu_isl_train_v3_cpu import (
 )
 
 
+_ISL_INFER_LOCK = threading.Lock()
+
+
 def _get_points(landmarks, count):
     if landmarks is None:
         return np.zeros((count, 3), dtype=np.float32), 0
@@ -40,6 +44,21 @@ def _get_points(landmarks, count):
     if points.shape != (count, 3):
         return np.zeros((count, 3), dtype=np.float32), 0
     return points, 1
+
+
+def extract_holistic_frame(rgb_frame: np.ndarray, holistic_model):
+    """Extract a single (1633,) MediaPipe Holistic feature vector and return (feat, result)."""
+    result = holistic_model.process(rgb_frame)
+    pose, pose_ok = _get_points(result.pose_landmarks, 33)
+    face, face_ok = _get_points(result.face_landmarks, 468)
+    left, left_ok = _get_points(result.left_hand_landmarks, 21)
+    right, right_ok = _get_points(result.right_hand_landmarks, 21)
+
+    flags = np.array([pose_ok, face_ok, left_ok, right_ok], dtype=np.float32)
+    feat = np.concatenate(
+        [pose.flatten(), face.flatten(), left.flatten(), right.flatten(), flags]
+    ).astype(np.float32)
+    return feat, result
 
 
 def extract_landmarks_from_video(video_path: str) -> np.ndarray:
@@ -61,19 +80,8 @@ def extract_landmarks_from_video(video_path: str) -> np.ndarray:
             if not ok:
                 break
             rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            result = model.process(rgb)
-
-            pose, pose_ok = _get_points(result.pose_landmarks, 33)
-            face, face_ok = _get_points(result.face_landmarks, 468)
-            left, left_ok = _get_points(result.left_hand_landmarks, 21)
-            right, right_ok = _get_points(result.right_hand_landmarks, 21)
-
-            flags = np.array([pose_ok, face_ok, left_ok, right_ok], dtype=np.float32)
-            frames.append(
-                np.concatenate(
-                    [pose.flatten(), face.flatten(), left.flatten(), right.flatten(), flags]
-                )
-            )
+            feat, _ = extract_holistic_frame(rgb, model)
+            frames.append(feat)
 
     cap.release()
     if not frames:
@@ -165,26 +173,27 @@ def _predict_from_raw_1633(bundle, sequence_1633: np.ndarray, already_v3_scaled:
     x = tf.convert_to_tensor(norm_seq[np.newaxis, :, :], dtype=tf.float32)
     input_length = tf.constant([get_output_length(len(norm_seq))], dtype=tf.int32)
 
-    with tf.device("/CPU:0"):
-        outputs = bundle["model"](x, training=False)
-    ctc_logits = outputs["ctc_logits"]
-    sent_logits = outputs["sentence_logits"]
+    with _ISL_INFER_LOCK:
+        with tf.device("/CPU:0"):
+            outputs = bundle["model"](x, training=False)
+        ctc_logits = outputs["ctc_logits"]
+        sent_logits = outputs["sentence_logits"]
 
-    pred_ids = decode_logits(ctc_logits, input_length, beam_width=10)[0]
-    ctc_tokens = [
-        bundle["id_to_token"][str(int(t))]
-        for t in pred_ids
-        if str(int(t)) in bundle["id_to_token"] and int(t) > 0
-    ]
-    raw_ctc_gloss = " ".join(ctc_tokens)
+        pred_ids = decode_logits(ctc_logits, input_length, beam_width=10)[0]
+        ctc_tokens = [
+            bundle["id_to_token"][str(int(t))]
+            for t in pred_ids
+            if str(int(t)) in bundle["id_to_token"] and int(t) > 0
+        ]
+        raw_ctc_gloss = " ".join(ctc_tokens)
 
-    best_sid, hybrid_conf, sent_prob = hybrid_score_sequence(
-        ctc_logits,
-        sent_logits,
-        input_length[0],
-        bundle["cand_yb"],
-        bundle["cand_ll"],
-    )
+        best_sid, hybrid_conf, sent_prob = hybrid_score_sequence(
+            ctc_logits,
+            sent_logits,
+            input_length[0],
+            bundle["cand_yb"],
+            bundle["cand_ll"],
+        )
     hybrid_gloss = bundle["sentence_list"][best_sid]
 
     # Prefer exact CTC match if it hits a known gloss; otherwise use hybrid lexicon rescoring.
@@ -224,6 +233,11 @@ def _predict_from_raw_1633(bundle, sequence_1633: np.ndarray, already_v3_scaled:
 def predict_from_v3_sequence(bundle, sequence: np.ndarray):
     """Predict gloss tokens from a dataset (T, 1633) sequence."""
     return _predict_from_raw_1633(bundle, sequence, already_v3_scaled=bundle.get("v3_scaled", False))
+
+
+def predict_from_raw_sequence(bundle, raw_sequence: np.ndarray):
+    """Predict gloss tokens from raw (unscaled) MediaPipe (T, 1633) frames."""
+    return _predict_from_raw_1633(bundle, raw_sequence, already_v3_scaled=False)
 
 
 def predict_from_video(bundle, video_path: str):

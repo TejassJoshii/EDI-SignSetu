@@ -1,12 +1,13 @@
 """
 SignSetu web app.
-Run with the SignSetu environment:
+Run with:
   /Users/tejasjoshi/signsetu_metal_test/bin/python -m streamlit run app.py
 Supports:
-  1. ISL Sentence Translator (v3 CTC model: upload video or test held-out clips)
+  1. ISL Sentence Translator: Live Webcam, Video Upload, and Dataset Explorer
   2. Quick Signs & Live Camera (0-10 digit classifier from signsetu.py)
 """
 import csv
+import html
 import json
 import os
 import tempfile
@@ -37,9 +38,169 @@ import signsetu_isl_inference as isl
 
 _DIGIT_MODEL_LOCK = threading.Lock()
 
-st.set_page_config(page_title="SignSetu", page_icon="🤟", layout="centered")
-st.title("🤟 SignSetu")
-st.caption("Sign language to text & speech — ISL sentence recognition (v3 CTC) and live quick signs.")
+st.set_page_config(
+    page_title="SignSetu — AI Sign Language Translator",
+    page_icon="🤟",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
+
+CUSTOM_CSS = """
+<style>
+.block-container {
+    padding-top: 1.4rem;
+    padding-bottom: 2.5rem;
+    max-width: 1220px;
+}
+.ss-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #064e3b 100%);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 18px;
+    padding: 1.35rem 1.6rem;
+    margin-bottom: 1.2rem;
+    color: #f8fafc;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.22);
+}
+.ss-hero-title {
+    font-size: 1.95rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+.ss-hero-sub {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    margin: 0 0 0.9rem 0;
+}
+.ss-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.ss-badge {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #e2e8f0;
+    padding: 0.26rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.ss-badge-green {
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+}
+.ss-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.86));
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    color: #f8fafc;
+    margin-bottom: 0.9rem;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.16);
+}
+.ss-card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+.ss-english {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+.ss-marathi {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #6ee7b7;
+    margin-bottom: 0.8rem;
+}
+.ss-gloss-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.8rem;
+}
+.ss-gloss-pill {
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #7dd3fc;
+    padding: 0.18rem 0.58rem;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+.ss-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+.ss-meta-box {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 10px;
+    padding: 0.45rem 0.6rem;
+    text-align: center;
+}
+.ss-meta-val {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+.ss-meta-key {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.ss-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+.ss-status-signing {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+}
+.ss-status-busy {
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fcd34d;
+}
+.ss-status-idle {
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    color: #cbd5e1;
+}
+.ss-history-item {
+    background: rgba(30, 41, 59, 0.55);
+    border-left: 3px solid #34d399;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.45rem;
+    color: #e2e8f0;
+}
+</style>
+"""
+
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
 @st.cache_resource
@@ -66,141 +227,535 @@ def get_speaker():
     return S.Speaker()
 
 
-def render_speech_button(text: str, key_suffix: str):
+def render_speech_button(text: str, key_suffix: str, auto_play: bool = True):
+    play_call = "speak();" if auto_play else ""
     components.html(
         f"""
-        <button id="b_{key_suffix}" style="padding:8px 14px;font-size:15px;cursor:pointer">🔊 Speak again</button>
+        <button id="b_{key_suffix}" style="
+            background:#059669;color:#fff;border:none;border-radius:10px;
+            padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;">
+            🔊 Speak translation
+        </button>
         <script>
           const text = {json.dumps(text)};
           function speak() {{
+            if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
-            window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            window.speechSynthesis.speak(u);
           }}
           document.getElementById("b_{key_suffix}").onclick = speak;
-          speak();
+          {play_call}
         </script>
         """,
-        height=55,
+        height=48,
     )
 
 
-def render_isl_prediction(result: dict, speak_on: bool, speech_key: str):
-    if result["gloss"]:
-        st.success(f"**Predicted Gloss:** {result['gloss']}")
+def render_isl_prediction_card(result: dict, speak_on: bool, speech_key: str, auto_play: bool = True):
+    english = html.escape(result.get("english") or "No sentence detected yet")
+    marathi = html.escape(result.get("marathi") or "")
+    gloss_tokens = result.get("tokens") or []
+    match_type = result.get("match_type", "none")
+
+    if match_type == "exact":
+        badge_text = "Exact Gloss Match"
+    elif match_type == "hybrid":
+        conf_pct = int(round(result.get("confidence", 0.0) * 100))
+        badge_text = f"Hybrid Match · {conf_pct}% confidence"
+    elif match_type == "closest":
+        overlap_pct = int(round(result.get("match_overlap", 0.0) * 100))
+        badge_text = f"Closest Match · {overlap_pct}% overlap"
     else:
-        st.warning(
-            "Model predicted an empty gloss sequence. "
-            "Ensure the signer's upper body and hands are clearly visible."
+        badge_text = "Open CTC Decoding"
+
+    pills_html = "".join(
+        f'<span class="ss-gloss-pill">{html.escape(tok)}</span>' for tok in gloss_tokens
+    ) or '<span class="ss-gloss-pill">&lt;EMPTY&gt;</span>'
+
+    marathi_html = f'<div class="ss-marathi">{marathi}</div>' if marathi else ""
+
+    raw_ctc = result.get("raw_ctc_gloss", "")
+    raw_ctc_html = (
+        f'<div style="font-size:0.78rem;color:#94a3b8;margin-top:0.25rem;">Raw CTC beam: <code>{html.escape(raw_ctc)}</code></div>'
+        if raw_ctc and raw_ctc != result.get("gloss", "")
+        else ""
+    )
+
+    card_html = f"""
+    <div class="ss-card">
+      <div class="ss-card-label">Translation · {html.escape(badge_text)}</div>
+      <div class="ss-english">{english}</div>
+      {marathi_html}
+      <div class="ss-card-label" style="margin-top:0.4rem;">ISL Gloss Sequence</div>
+      <div class="ss-gloss-row">{pills_html}</div>
+      {raw_ctc_html}
+      <div class="ss-meta-grid">
+        <div class="ss-meta-box">
+          <div class="ss-meta-val">{int(result.get('frames', 0))}</div>
+          <div class="ss-meta-key">Frames</div>
+        </div>
+        <div class="ss-meta-box">
+          <div class="ss-meta-val">{result.get('pose_rate', 0.0):.0%}</div>
+          <div class="ss-meta-key">Pose</div>
+        </div>
+        <div class="ss-meta-box">
+          <div class="ss-meta-val">{result.get('left_hand_rate', 0.0):.0%}</div>
+          <div class="ss-meta-key">Left Hand</div>
+        </div>
+        <div class="ss-meta-box">
+          <div class="ss-meta-val">{result.get('right_hand_rate', 0.0):.0%}</div>
+          <div class="ss-meta-key">Right Hand</div>
+        </div>
+      </div>
+    </div>
+    """
+    st.markdown(card_html, unsafe_allow_html=True)
+
+    if not result.get("gloss"):
+        st.warning("Ensure your upper body and hands are clearly visible in the frame.")
+
+    if speak_on and result.get("english"):
+        render_speech_button(result["english"], speech_key, auto_play=auto_play)
+
+
+def _draw_holistic_overlay(bgr_img, result):
+    mp_draw = isl.mp.solutions.drawing_utils
+    mp_hol = isl.mp.solutions.holistic
+    if result.pose_landmarks:
+        mp_draw.draw_landmarks(
+            bgr_img,
+            result.pose_landmarks,
+            mp_hol.POSE_CONNECTIONS,
+            landmark_drawing_spec=mp_draw.DrawingSpec(color=(56, 189, 248), thickness=1, circle_radius=2),
+            connection_drawing_spec=mp_draw.DrawingSpec(color=(14, 165, 233), thickness=2),
+        )
+    if result.left_hand_landmarks:
+        mp_draw.draw_landmarks(
+            bgr_img,
+            result.left_hand_landmarks,
+            mp_hol.HAND_CONNECTIONS,
+            landmark_drawing_spec=mp_draw.DrawingSpec(color=(52, 211, 153), thickness=2, circle_radius=3),
+            connection_drawing_spec=mp_draw.DrawingSpec(color=(16, 185, 129), thickness=2),
+        )
+    if result.right_hand_landmarks:
+        mp_draw.draw_landmarks(
+            bgr_img,
+            result.right_hand_landmarks,
+            mp_hol.HAND_CONNECTIONS,
+            landmark_drawing_spec=mp_draw.DrawingSpec(color=(251, 191, 36), thickness=2, circle_radius=3),
+            connection_drawing_spec=mp_draw.DrawingSpec(color=(245, 158, 11), thickness=2),
         )
 
-    if result["match_type"] == "exact":
-        st.info(f"**Matched English:** {result['english']}")
-        if result["marathi"]:
-            st.info(f"**Marathi:** {result['marathi']}")
-    elif result["match_type"] == "hybrid":
-        conf_pct = int(round(result.get("confidence", 0.0) * 100))
-        st.info(f"**Matched English ({conf_pct}% confidence):** {result['english']}")
-        if result["marathi"]:
-            st.info(f"**Marathi:** {result['marathi']}")
-        if result.get("raw_ctc_gloss") and result["raw_ctc_gloss"] != result["gloss"]:
-            st.caption(f"Raw CTC beam gloss: `{result['raw_ctc_gloss']}`")
-    elif result["match_type"] == "closest":
-        overlap_pct = int(round(result.get("match_overlap", 0.0) * 100))
-        st.info(f"**Closest English Match ({overlap_pct}% gloss overlap):** {result['english']}")
-        if result["marathi"]:
-            st.info(f"**Marathi:** {result['marathi']}")
-    elif result["gloss"]:
-        st.caption("No dataset sentence matched the predicted gloss closely enough for English/Marathi lookup.")
 
-    st.caption(
-        f"Frames: {result['frames']} | "
-        f"Pose: {result['pose_rate']:.0%} | "
-        f"Left hand: {result['left_hand_rate']:.0%} | "
-        f"Right hand: {result['right_hand_rate']:.0%}"
+with st.sidebar:
+    st.markdown("### 🤟 SignSetu Controls")
+    app_mode = st.radio(
+        "Workspace",
+        ["ISL Sentence Translator", "Quick Signs (0–10)"],
+        index=0,
     )
+    output_mode = st.radio("Output Mode", ["Text on screen", "Text + speech"], horizontal=False)
+    speak_on = output_mode == "Text + speech"
+    st.divider()
 
-    if speak_on and result["english"]:
-        render_speech_button(result["english"], speech_key)
-
-
-app_mode = st.sidebar.radio(
-    "Mode",
-    ["ISL Sentence Translator (v3)", "Quick Signs & Live Camera (0-10)"],
-)
-
-if app_mode == "ISL Sentence Translator (v3)":
+if app_mode == "ISL Sentence Translator":
     try:
-        with st.spinner("Loading ISL v3 CTC model..."):
+        with st.spinner("Loading ISL Multi-Task CTC model..."):
             bundle = get_isl_bundle()
     except Exception as e:
-        st.error(f"Could not load ISL v3 model: {e}")
+        st.error(f"Could not load ISL model: {e}")
         st.stop()
 
-    st.caption(f"Loaded checkpoint: `{os.path.basename(bundle['checkpoint'])}`")
-    mode = st.radio("Output", ["Text on screen", "Text + speech"], horizontal=True)
-    speak_on = mode == "Text + speech"
+    speaker = get_speaker()
+    num_sentences = len(bundle["sentence_list"])
+    num_vocab = len(bundle["word_to_id"])
 
-    tab_dataset, tab_upload = st.tabs(["🧪 Test on ISL dataset clip", "📁 Upload ISL video"])
+    with st.sidebar:
+        st.markdown("#### Live Camera Settings")
+        auto_translate = st.toggle("Auto-translate on pause", value=True)
+        mirror_preview = st.toggle("Mirror selfie preview", value=True)
+        pause_frames = st.slider("Pause threshold (frames)", 8, 35, 16, 2)
+        min_sign_frames = st.slider("Minimum sign frames", 12, 45, 20, 2)
+        st.divider()
+        st.caption(f"Dataset: `{bundle['base_dir']}`")
+        st.caption(f"Checkpoint: `{os.path.basename(bundle['checkpoint'])}`")
 
-    with tab_dataset:
-        split_choice = st.radio(
-            "Dataset split",
-            ["validation", "test", "train"],
-            horizontal=True,
-        )
-        rows = get_isl_split_rows(split_choice)
-        if not rows:
-            st.warning(f"No rows found in {split_choice}.csv")
-        else:
-            idx = st.selectbox(
-                "Choose an ISL clip",
-                range(len(rows)),
-                format_func=lambda i: f"{rows[i]['filename']} — {rows[i]['english']} ({rows[i]['video']})",
-            )
-            row = rows[idx]
-            if st.button("Translate ISL Clip", type="primary", key="isl_dataset_btn"):
-                seq_path = os.path.join(isl.BASE, "sequences", row["filename"])
-                if not os.path.exists(seq_path):
-                    st.error(f"Sequence file missing: {seq_path}")
+    st.markdown(
+        f"""
+        <div class="ss-hero">
+          <div class="ss-hero-title">🤟 SignSetu</div>
+          <div class="ss-hero-sub">Real-time Indian Sign Language to English &amp; Marathi translation</div>
+          <div class="ss-badges">
+            <span class="ss-badge ss-badge-green">{num_sentences} ISL Sentences</span>
+            <span class="ss-badge">{num_vocab} Gloss Tokens</span>
+            <span class="ss-badge">272-Dim View-Invariant Features</span>
+            <span class="ss-badge">ISLVT + ISL-CSLRT</span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    tab_live, tab_upload, tab_dataset = st.tabs(
+        ["📹 Live ISL Translation", "📁 Upload ISL Video", "🧪 Dataset Explorer"]
+    )
+
+    class ISLLiveProcessor(VideoProcessorBase):
+        def __init__(self):
+            self.holistic = None
+            self.lock = threading.Lock()
+            self.frames = []
+            self.idle_frames = 0
+            self.auto_translate = True
+            self.mirror_preview = True
+            self.pause_frames = 16
+            self.min_frames = 20
+            self.speak = False
+            self.is_inferring = False
+            self.status = "READY"
+            self.latest_result = None
+            self.history = []
+            self.error_msg = None
+
+        def _run_inference(self, seq_array: np.ndarray):
+            try:
+                res = isl.predict_from_raw_sequence(bundle, seq_array)
+                with self.lock:
+                    self.latest_result = res
+                    if res.get("english"):
+                        self.history.insert(
+                            0,
+                            {
+                                "time": time.strftime("%H:%M:%S"),
+                                "english": res["english"],
+                                "marathi": res.get("marathi", ""),
+                                "gloss": res.get("gloss", ""),
+                                "conf": res.get("confidence", 0.0),
+                            },
+                        )
+                        self.history = self.history[:10]
+                if self.speak and res.get("english"):
+                    speaker.say(res["english"])
+            except Exception as exc:
+                with self.lock:
+                    self.error_msg = str(exc)
+            finally:
+                with self.lock:
+                    self.is_inferring = False
+                    self.status = "READY"
+
+        def trigger_manual_translate(self):
+            with self.lock:
+                if self.is_inferring or len(self.frames) < 10:
+                    return False
+                seq = np.stack(self.frames).astype(np.float32)
+                self.frames = []
+                self.idle_frames = 0
+                self.is_inferring = True
+                self.status = "TRANSLATING"
+                self.error_msg = None
+            threading.Thread(target=self._run_inference, args=(seq,), daemon=True).start()
+            return True
+
+        def clear_all(self):
+            with self.lock:
+                self.frames = []
+                self.idle_frames = 0
+                self.latest_result = None
+                self.history = []
+                self.error_msg = None
+                if not self.is_inferring:
+                    self.status = "READY"
+
+        def recv(self, frame):
+            bgr = frame.to_ndarray(format="bgr24")
+            if self.holistic is None:
+                self.holistic = isl.mp.solutions.holistic.Holistic(
+                    static_image_mode=False,
+                    model_complexity=1,
+                    min_detection_confidence=0.5,
+                    min_tracking_confidence=0.5,
+                )
+
+            rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+            feat, result = isl.extract_holistic_frame(rgb, self.holistic)
+            _draw_holistic_overlay(bgr, result)
+
+            hand_visible = (feat[1631] > 0.5) or (feat[1632] > 0.5)
+            seq_to_run = None
+
+            with self.lock:
+                if hand_visible:
+                    self.frames.append(feat)
+                    self.idle_frames = 0
+                    if not self.is_inferring:
+                        self.status = "SIGNING"
                 else:
-                    seq = np.load(seq_path).astype(np.float32)
-                    result = isl.predict_from_v3_sequence(bundle, seq)
+                    if len(self.frames) > 0:
+                        self.idle_frames += 1
 
-                    st.subheader("Prediction")
-                    render_isl_prediction(result, speak_on, "dataset")
+                should_auto = (
+                    self.auto_translate
+                    and not self.is_inferring
+                    and (
+                        (len(self.frames) >= self.min_frames and self.idle_frames >= self.pause_frames)
+                        or len(self.frames) >= 180
+                    )
+                )
+                if should_auto:
+                    seq_to_run = np.stack(self.frames).astype(np.float32)
+                    self.frames = []
+                    self.idle_frames = 0
+                    self.is_inferring = True
+                    self.status = "TRANSLATING"
+                    self.error_msg = None
 
-                    st.divider()
-                    st.markdown("**Ground-truth Reference**")
-                    st.write(f"- **Reference Gloss:** `{row['gloss']}`")
-                    st.write(f"- **Reference English:** {row['english']}")
-                    st.write(f"- **Reference Marathi:** {row['marathi']}")
+                buf_len = len(self.frames)
+                cur_status = self.status
+                last_eng = self.latest_result["english"] if self.latest_result else ""
+
+            if seq_to_run is not None:
+                threading.Thread(target=self._run_inference, args=(seq_to_run,), daemon=True).start()
+
+            disp = cv2.flip(bgr, 1) if self.mirror_preview else bgr
+            h, w = disp.shape[:2]
+            overlay = disp.copy()
+            cv2.rectangle(overlay, (0, 0), (w, 42), (15, 23, 42), -1)
+            cv2.addWeighted(overlay, 0.72, disp, 0.28, 0, disp)
+
+            if cur_status == "SIGNING":
+                hud_text = f"SIGNING  ({buf_len} frames)"
+                hud_color = (110, 231, 183)
+            elif cur_status == "TRANSLATING":
+                hud_text = "TRANSLATING..."
+                hud_color = (252, 211, 77)
+            else:
+                hud_text = f"READY  (buffer: {buf_len})"
+                hud_color = (203, 213, 225)
+            cv2.putText(disp, hud_text, (14, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.72, hud_color, 2)
+
+            if last_eng:
+                overlay2 = disp.copy()
+                cv2.rectangle(overlay2, (0, h - 46), (w, h), (15, 23, 42), -1)
+                cv2.addWeighted(overlay2, 0.78, disp, 0.22, 0, disp)
+                cv2.putText(disp, last_eng[:62], (14, h - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+
+            return av.VideoFrame.from_ndarray(disp, format="bgr24")
+
+    with tab_live:
+        if not WEBRTC_AVAILABLE:
+            st.warning("Live camera requires `streamlit-webrtc` and `av` in your active Python environment.")
+        else:
+            col_cam, col_live_out = st.columns([1.15, 1.0], gap="large")
+            with col_cam:
+                st.caption("Click **START**, allow camera access, sign a sentence, and lower your hands for ~1s to auto-translate.")
+                ctx = webrtc_streamer(
+                    key="signsetu-isl-live",
+                    mode=WebRtcMode.SENDRECV,
+                    video_processor_factory=ISLLiveProcessor,
+                    media_stream_constraints={"video": True, "audio": False},
+                    rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+                    async_processing=True,
+                )
+                btn_c1, btn_c2 = st.columns(2)
+                with btn_c1:
+                    if st.button("⚡ Translate Buffer Now", type="primary", use_container_width=True):
+                        if ctx.video_processor:
+                            if not ctx.video_processor.trigger_manual_translate():
+                                st.toast("Hold your hands up to capture at least 10 frames first.")
+                with btn_c2:
+                    if st.button("🗑️ Clear Live Transcript", use_container_width=True):
+                        if ctx.video_processor:
+                            ctx.video_processor.clear_all()
+
+            with col_live_out:
+                @st.fragment(run_every=0.45)
+                def render_isl_live_panel():
+                    if not ctx.state.playing:
+                        st.markdown(
+                            '<span class="ss-status-pill ss-status-idle">● Camera Standby</span>',
+                            unsafe_allow_html=True,
+                        )
+                        st.info("Press **START** on the camera panel to begin real-time ISL sentence translation.")
+                        return
+
+                    p = ctx.video_processor
+                    if not p:
+                        return
+
+                    p.auto_translate = auto_translate
+                    p.mirror_preview = mirror_preview
+                    p.pause_frames = pause_frames
+                    p.min_frames = min_sign_frames
+                    p.speak = speak_on
+
+                    with p.lock:
+                        status = p.status
+                        buf_len = len(p.frames)
+                        latest = p.latest_result
+                        history = list(p.history)
+                        err = p.error_msg
+
+                    if status == "SIGNING":
+                        st.markdown(
+                            f'<span class="ss-status-pill ss-status-signing">● Capturing Sign ({buf_len} frames)</span>',
+                            unsafe_allow_html=True,
+                        )
+                    elif status == "TRANSLATING":
+                        st.markdown(
+                            '<span class="ss-status-pill ss-status-busy">● Translating Phrase...</span>',
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        st.markdown(
+                            f'<span class="ss-status-pill ss-status-idle">● Ready · Raise Hands to Sign</span>',
+                            unsafe_allow_html=True,
+                        )
+
+                    if err:
+                        st.error(f"Live inference error: {err}")
+
+                    if latest:
+                        render_isl_prediction_card(latest, speak_on=False, speech_key="live_card", auto_play=False)
+                    else:
+                        st.markdown(
+                            """
+                            <div class="ss-card">
+                              <div class="ss-card-label">Live Translation</div>
+                              <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
+                                Waiting for your first signed sentence...
+                              </div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+
+                    if history:
+                        st.markdown("**Recent Live Translations**")
+                        for item in history[:5]:
+                            mar = f" · {html.escape(item['marathi'])}" if item["marathi"] else ""
+                            st.markdown(
+                                f"""
+                                <div class="ss-history-item">
+                                  <div style="font-weight:700;">{html.escape(item['english'])}{mar}</div>
+                                  <div style="font-size:0.78rem;color:#94a3b8;">
+                                    {item['time']} · gloss: <code>{html.escape(item['gloss'])}</code> · {item['conf']:.0%}
+                                  </div>
+                                </div>
+                                """,
+                                unsafe_allow_html=True,
+                            )
+
+                render_isl_live_panel()
 
     with tab_upload:
-        up = st.file_uploader(
-            "Upload an Indian Sign Language video",
-            type=["mp4", "mov", "avi", "mkv", "webm"],
-            key="isl_upload",
-        )
-        if up:
-            st.video(up)
-            if st.button("Translate Uploaded Video", type="primary", key="isl_upload_btn"):
+        col_up_l, col_up_r = st.columns([1.0, 1.05], gap="large")
+        with col_up_l:
+            up = st.file_uploader(
+                "Upload an Indian Sign Language video",
+                type=["mp4", "mov", "avi", "mkv", "webm"],
+                key="isl_upload",
+            )
+            if up:
+                st.video(up)
+                run_up = st.button("Translate Uploaded Video", type="primary", use_container_width=True, key="isl_upload_btn")
+            else:
+                run_up = False
+                st.info("Upload an `.mp4`, `.mov`, `.avi`, `.mkv`, or `.webm` video to translate.")
+
+        with col_up_r:
+            if up and run_up:
                 suffix = os.path.splitext(up.name)[1] or ".mp4"
                 with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as f:
                     f.write(up.getbuffer())
                     tmp_path = f.name
                 try:
                     with st.spinner("Extracting MediaPipe Holistic landmarks and decoding..."):
-                        result = isl.predict_from_video(bundle, tmp_path)
+                        st.session_state["isl_upload_result"] = isl.predict_from_video(bundle, tmp_path)
                 except Exception as e:
                     st.error(f"Could not process video: {e}")
-                    result = None
+                    st.session_state["isl_upload_result"] = None
                 finally:
                     if os.path.exists(tmp_path):
                         os.remove(tmp_path)
 
-                if result:
-                    st.subheader("Prediction")
-                    render_isl_prediction(result, speak_on, "upload")
+            if st.session_state.get("isl_upload_result"):
+                render_isl_prediction_card(st.session_state["isl_upload_result"], speak_on, "upload")
+            else:
+                st.markdown(
+                    """
+                    <div class="ss-card">
+                      <div class="ss-card-label">Video Translation</div>
+                      <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
+                        Upload a signing video on the left and click Translate Uploaded Video.
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+    with tab_dataset:
+        col_ds_l, col_ds_r = st.columns([1.0, 1.05], gap="large")
+        with col_ds_l:
+            split_choice = st.radio(
+                "Dataset split",
+                ["validation", "test", "train"],
+                horizontal=True,
+            )
+            rows = get_isl_split_rows(split_choice)
+            if not rows:
+                st.warning(f"No rows found in {split_choice}.csv")
+                row = None
+                run_ds = False
+            else:
+                idx = st.selectbox(
+                    "Choose an ISL clip",
+                    range(len(rows)),
+                    format_func=lambda i: f"{rows[i]['filename']} — {rows[i]['english']} ({rows[i]['video']})",
+                )
+                row = rows[idx]
+                st.caption(f"Source: `{row.get('source', 'islvt')}` · Video: `{row['video']}` · Frames: `{row['frames']}`")
+                run_ds = st.button("Translate ISL Clip", type="primary", use_container_width=True, key="isl_dataset_btn")
+
+        with col_ds_r:
+            if row and run_ds:
+                seq_path = os.path.join(isl.BASE, "sequences", row["filename"])
+                if not os.path.exists(seq_path):
+                    st.error(f"Sequence file missing: {seq_path}")
+                else:
+                    seq = np.load(seq_path).astype(np.float32)
+                    st.session_state["isl_ds_result"] = isl.predict_from_v3_sequence(bundle, seq)
+                    st.session_state["isl_ds_ref"] = row
+
+            if st.session_state.get("isl_ds_result"):
+                render_isl_prediction_card(st.session_state["isl_ds_result"], speak_on, "dataset")
+                ref = st.session_state.get("isl_ds_ref", {})
+                if ref:
+                    mar_ref = f" · Marathi: {html.escape(ref['marathi'])}" if ref.get("marathi") else ""
+                    st.markdown(
+                        f"""
+                        <div class="ss-history-item" style="border-left-color:#38bdf8;">
+                          <div class="ss-card-label">Ground-Truth Reference</div>
+                          <div><b>English:</b> {html.escape(str(ref.get('english', '')))}{mar_ref}</div>
+                          <div style="font-size:0.82rem;color:#94a3b8;"><b>Gloss:</b> <code>{html.escape(str(ref.get('gloss', '')))}</code></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.markdown(
+                    """
+                    <div class="ss-card">
+                      <div class="ss-card-label">Dataset Explorer</div>
+                      <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
+                        Pick any clip on the left and click Translate ISL Clip to compare prediction vs reference.
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
 else:
     try:
@@ -210,26 +765,117 @@ else:
         st.stop()
     speaker = get_speaker()
 
-    st.caption(f"Trained signs in `signsetu_model.keras`: {', '.join(S.LABELS)}")
-    mode = st.radio("Output", ["Text on screen", "Text + speech"], horizontal=True)
-    speak_on = mode == "Text + speech"
-    gap = st.slider(
-        "Pause that ends a sentence (seconds)",
-        1.0,
-        5.0,
-        S.SENT_GAP,
-        0.5,
-        help="After this long with no new sign, the words so far become one sentence.",
+    with st.sidebar:
+        gap = st.slider(
+            "Pause that ends a sentence (seconds)",
+            1.0,
+            5.0,
+            S.SENT_GAP,
+            0.5,
+            help="After this long with no new sign, the words so far become one sentence.",
+        )
+        st.caption(f"Trained labels: `{', '.join(S.LABELS)}`")
+
+    st.markdown(
+        """
+        <div class="ss-hero">
+          <div class="ss-hero-title">🤟 SignSetu · Quick Signs (0–10)</div>
+          <div class="ss-hero-sub">Fast sliding-window hand classifier for digits 0–10 via video upload or live webcam</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-    tab_video, tab_live = st.tabs(["📁 Upload video", "📷 Live camera"])
+    tab_live, tab_video = st.tabs(["📷 Live Camera", "📁 Upload Video"])
+
+    class LiveProcessor(VideoProcessorBase):
+        def __init__(self):
+            self.rec = S.Recognizer(model)
+            self.builder = S.SentenceBuilder()
+            self.h = None
+            self.speak = False
+
+        def recv(self, frame):
+            img = cv2.flip(frame.to_ndarray(format="bgr24"), 1)
+            if self.h is None:
+                self.h = S.new_hands()
+            res = self.h.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+            if res.multi_hand_landmarks:
+                for hl in res.multi_hand_landmarks:
+                    S.draw.draw_landmarks(img, hl, S.mp.solutions.hands.HAND_CONNECTIONS)
+            now = time.time()
+            with _DIGIT_MODEL_LOCK:
+                word = self.rec.step(res, now)
+            done = self.builder.update(word, now)
+            if done and self.speak:
+                speaker.say(done)
+            cv2.putText(img, " ".join(self.builder.words)[-40:], (20, 60), cv2.FONT_HERSHEY_SIMPLEX, 1.2, (0, 255, 0), 3)
+            if self.builder.sentences:
+                cv2.putText(
+                    img,
+                    self.builder.sentences[-1][-60:],
+                    (20, img.shape[0] - 20),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.9,
+                    (255, 255, 255),
+                    2,
+                )
+            return av.VideoFrame.from_ndarray(img, format="bgr24")
+
+    with tab_live:
+        if not WEBRTC_AVAILABLE:
+            st.warning("Live camera requires `streamlit-webrtc` and `av` in your active Python environment.")
+        else:
+            col_q_l, col_q_r = st.columns([1.15, 1.0], gap="large")
+            with col_q_l:
+                ctx = webrtc_streamer(
+                    key="signsetu-live",
+                    mode=WebRtcMode.SENDRECV,
+                    video_processor_factory=LiveProcessor,
+                    media_stream_constraints={"video": True, "audio": False},
+                    rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
+                    async_processing=True,
+                )
+                if st.button("🗑️ Clear Live Text", use_container_width=True) and ctx.video_processor:
+                    ctx.video_processor.builder.sentences.clear()
+                    ctx.video_processor.builder.words.clear()
+            with col_q_r:
+                @st.fragment(run_every=0.4)
+                def render_live_status():
+                    if not ctx.state.playing:
+                        st.info("Click **START** to begin live digit recognition.")
+                        return
+                    p = ctx.video_processor
+                    if p:
+                        p.speak = speak_on
+                        p.builder.end_gap = gap
+                        text = " ".join(p.builder.sentences)
+                        if p.builder.words:
+                            text += " " + " ".join(p.builder.words) + " ..."
+                        shown = html.escape(text.strip()) if text.strip() else "Waiting for a sign..."
+                        st.markdown(
+                            f"""
+                            <div class="ss-card">
+                              <div class="ss-card-label">Live Quick-Sign Output</div>
+                              <div class="ss-english">{shown}</div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+
+                render_live_status()
 
     with tab_video:
-        up = st.file_uploader("Sign language video", type=["mp4", "mov", "avi", "mkv", "webm"])
-        mirrored = st.checkbox("My video is already mirrored (selfie view)", value=False)
-        if up:
-            st.video(up)
-            if st.button("Decode video", type="primary"):
+        col_v_l, col_v_r = st.columns([1.0, 1.05], gap="large")
+        with col_v_l:
+            up = st.file_uploader("Sign language video", type=["mp4", "mov", "avi", "mkv", "webm"])
+            mirrored = st.checkbox("My video is already mirrored (selfie view)", value=False)
+            run_q = bool(up and st.button("Decode Video", type="primary", use_container_width=True))
+            if up:
+                st.video(up)
+
+        with col_v_r:
+            if up and run_q:
                 suffix = os.path.splitext(up.name)[1] or ".mp4"
                 with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as f:
                     f.write(up.getbuffer())
@@ -253,94 +899,17 @@ else:
 
                 text = " ".join(sentences)
                 if not words:
-                    st.warning(
-                        "No signs recognised. Make sure the signer's hands are clearly visible, "
-                        "or try the mirrored option above."
-                    )
+                    st.warning("No signs recognised. Make sure hands are clearly visible or toggle mirroring.")
                 else:
-                    st.subheader("English text")
-                    st.success(text)
+                    st.markdown(
+                        f"""
+                        <div class="ss-card">
+                          <div class="ss-card-label">Decoded Text</div>
+                          <div class="ss-english">{html.escape(text)}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
                     st.dataframe([{"time (s)": t, "sign": w} for t, w in words], hide_index=True)
                     if speak_on:
                         render_speech_button(text, "digit_upload")
-
-    class LiveProcessor(VideoProcessorBase):
-        def __init__(self):
-            self.rec = S.Recognizer(model)
-            self.builder = S.SentenceBuilder()
-            self.h = None
-            self.speak = False
-
-        def recv(self, frame):
-            img = cv2.flip(frame.to_ndarray(format="bgr24"), 1)
-            if self.h is None:
-                self.h = S.new_hands()
-            res = self.h.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
-            if res.multi_hand_landmarks:
-                for hl in res.multi_hand_landmarks:
-                    S.draw.draw_landmarks(img, hl, S.mp.solutions.hands.HAND_CONNECTIONS)
-            now = time.time()
-            with _DIGIT_MODEL_LOCK:
-                word = self.rec.step(res, now)
-            done = self.builder.update(word, now)
-            if done and self.speak:
-                speaker.say(done)
-            cv2.putText(
-                img,
-                " ".join(self.builder.words)[-40:],
-                (20, 60),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                1.2,
-                (0, 255, 0),
-                3,
-            )
-            if self.builder.sentences:
-                cv2.putText(
-                    img,
-                    self.builder.sentences[-1][-60:],
-                    (20, img.shape[0] - 20),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.9,
-                    (255, 255, 255),
-                    2,
-                )
-            return av.VideoFrame.from_ndarray(img, format="bgr24")
-
-    with tab_live:
-        if not WEBRTC_AVAILABLE:
-            st.warning(
-                "Live camera requires `streamlit-webrtc` and `av` in your active Python environment."
-            )
-        else:
-            st.caption("Click START and allow camera access. Sign one word at a time, then pause to finish the sentence.")
-            ctx = webrtc_streamer(
-                key="signsetu-live",
-                mode=WebRtcMode.SENDRECV,
-                video_processor_factory=LiveProcessor,
-                media_stream_constraints={"video": True, "audio": False},
-                rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
-                async_processing=True,
-            )
-            if st.button("Clear live text") and ctx.video_processor:
-                ctx.video_processor.builder.sentences.clear()
-                ctx.video_processor.builder.words.clear()
-            st.caption("In live mode, speech plays from the computer running the app, one sentence at a time.")
-
-            @st.fragment(run_every=0.4)
-            def render_live_status():
-                if not ctx.state.playing:
-                    st.info("Click START above to begin live recognition.")
-                    return
-                p = ctx.video_processor
-                if p:
-                    p.speak = speak_on
-                    p.builder.end_gap = gap
-                    text = " ".join(p.builder.sentences)
-                    if p.builder.words:
-                        text += " " + " ".join(p.builder.words) + " ..."
-                    if text.strip():
-                        st.success(text.strip())
-                    else:
-                        st.info("Waiting for a sign...")
-
-            render_live_status()

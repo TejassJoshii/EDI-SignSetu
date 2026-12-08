@@ -25,15 +25,8 @@ edi model/ISL_CSLRT_Corpus/Frames_Sentence_Level/
 edi model/ISL_CSLRT_Corpus/Frames_Word_Level/
 
 edi model/isl_dataset/
-edi model/isl_dataset_pilot/
-edi model/isl_dataset_v2/
 edi model/isl_dataset_v3/backup_sentence_split/
-
-edi model/how2sign_dataset_2k/
-edi model/how2sign_pilot/
-edi model/openpose_output/
 edi model/data/
-edi model/data_backup/
-edi model/how2sign_realigned_train.csv
-edi model/how2sign_8000_selection.csv
-edi model/how2sign_2000_selection.csv
+
+# Large archived datasets and outputs
+edi model/unused_archive/old_datasets_and_outputs/
