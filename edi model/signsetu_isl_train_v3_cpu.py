@@ -504,14 +504,13 @@ def main():
 
     lexicon = prepare_lexicon_tensors(sentence_list, word_to_id)
 
-    with open(os.path.join(dataset_dir, "train.csv"), "r", newline="") as f:
-        train_filenames = [row["filename"] for row in csv.DictReader(f) if os.path.exists(os.path.join(dataset_dir, "sequences", row["filename"]))]
-    # Balance smaller ISLVT corpus (1-2 clips/sentence) with CSLRT (5-7 clips/sentence)
+    from collections import Counter
+    sent_counts = Counter(sid for _, _, sid in raw_train_1633)
+    # Gently balance rarer multi-word ISLVT/CSLRT sentences against denser 16-clip classes.
     train_pool = []
-    for i, fn in enumerate(train_filenames[:len(raw_train_1633)]):
-        train_pool.append(i)
-        if fn.startswith("islvt_"):
-            train_pool.append(i)
+    for i, (_, _, sid) in enumerate(raw_train_1633):
+        repeats = max(1, min(4, int(round(8.0 / max(sent_counts[sid], 1)))))
+        train_pool.extend([i] * repeats)
     train_pool = np.array(train_pool, dtype=np.int32)
 
     steps_per_epoch = max((len(train_pool) + args.batch_size - 1) // args.batch_size, 1)
@@ -641,6 +640,25 @@ def main():
         f"Hybrid Exact: {final_train['hybrid_exact']}/{final_train['total']}"
     )
 
+    def _print_source_breakdown(split_name, eval_result):
+        csv_path = os.path.join(dataset_dir, f"{split_name}.csv")
+        if not os.path.exists(csv_path):
+            return
+        with open(csv_path, "r", newline="") as f:
+            sources = [
+                row.get("source", row["filename"].split("_")[0])
+                for row in csv.DictReader(f)
+                if os.path.exists(os.path.join(dataset_dir, "sequences", row["filename"]))
+            ]
+        by_src = {}
+        for src, (true_sid, hyb_sid, _) in zip(sources, eval_result["hybrid_pairs"]):
+            st_rec = by_src.setdefault(src, [0, 0])
+            st_rec[1] += 1
+            if true_sid == hyb_sid:
+                st_rec[0] += 1
+        for src, (hit, tot) in sorted(by_src.items()):
+            print(f"    Source [{src}]: Hybrid {hit}/{tot} ({hit / max(tot, 1):.1%})")
+
     print("\n" + "=" * 60)
     print("VALIDATION RESULTS (BEST CHECKPOINT)")
     print("=" * 60)
@@ -651,6 +669,7 @@ def main():
         f"SentHead: {final_val['sent_exact']}/{final_val['total']} | "
         f"Hybrid: {final_val['hybrid_exact']}/{final_val['total']}"
     )
+    _print_source_breakdown("validation", final_val)
     for i, ((_, ctc_pred), (true_sid, hyb_sid, conf)) in enumerate(
         zip(final_val["decoded_pairs"], final_val["hybrid_pairs"]), 1
     ):
@@ -670,6 +689,7 @@ def main():
         f"SentHead: {final_test['sent_exact']}/{final_test['total']} | "
         f"Hybrid: {final_test['hybrid_exact']}/{final_test['total']}"
     )
+    _print_source_breakdown("test", final_test)
     for i, ((_, ctc_pred), (true_sid, hyb_sid, conf)) in enumerate(
         zip(final_test["decoded_pairs"], final_test["hybrid_pairs"]), 1
     ):
