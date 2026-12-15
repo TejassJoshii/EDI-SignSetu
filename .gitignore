@@ -30,3 +30,7 @@ edi model/data/
 
 # Large archived datasets and outputs
 edi model/unused_archive/old_datasets_and_outputs/
+
+# Local EDI submission documents
+edi_submission_docs/
+
