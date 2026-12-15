@@ -6,6 +6,7 @@ Supports:
   1. ISL Sentence Translator: Live Webcam, Video Upload, and Dataset Explorer
   2. Quick Signs & Live Camera (0-10 digit classifier from signsetu.py)
 """
+from collections import deque
 import csv
 import html
 import json
@@ -283,6 +284,17 @@ def render_isl_prediction_card(result: dict, speak_on: bool, speech_key: str, au
         else ""
     )
 
+    top_cands = result.get("top_candidates") or []
+    alt_pills = "".join(
+        f'<span class="ss-gloss-pill" style="opacity:0.82;">{html.escape(c["english"])} ({c["confidence"]:.0%})</span>'
+        for c in top_cands[1:3]
+    )
+    alt_html = (
+        f'<div style="font-size:0.76rem;color:#94a3b8;margin-top:0.45rem;">Close alternatives: {alt_pills}</div>'
+        if alt_pills and result.get("match_type") != "exact"
+        else ""
+    )
+
     card_html = f"""
     <div class="ss-card">
       <div class="ss-card-label">Translation · {html.escape(badge_text)}</div>
@@ -291,6 +303,7 @@ def render_isl_prediction_card(result: dict, speak_on: bool, speech_key: str, au
       <div class="ss-card-label" style="margin-top:0.4rem;">ISL Gloss Sequence</div>
       <div class="ss-gloss-row">{pills_html}</div>
       {raw_ctc_html}
+      {alt_html}
       <div class="ss-meta-grid">
         <div class="ss-meta-box">
           <div class="ss-meta-val">{int(result.get('frames', 0))}</div>
@@ -315,6 +328,8 @@ def render_isl_prediction_card(result: dict, speak_on: bool, speech_key: str, au
 
     if not result.get("gloss"):
         st.warning("Ensure your upper body and hands are clearly visible in the frame.")
+    elif result.get("low_confidence"):
+        st.warning("Low confidence match — sit slightly back so head, chest, and both hands are clearly framed, then pause briefly after signing.")
 
     if speak_on and result.get("english"):
         render_speech_button(result["english"], speech_key, auto_play=auto_play)
@@ -373,11 +388,34 @@ if app_mode == "ISL Sentence Translator":
     num_vocab = len(bundle["word_to_id"])
 
     with st.sidebar:
+        st.markdown("#### Recognition Scope")
+        scope_choice = st.radio(
+            "Vocabulary Mode",
+            [
+                "All 238 Signs & Sentences",
+                "61 Everyday Signs & Phrases (99.2% Acc)",
+                "177 Sentences Only (ISLVT + CSLRT)",
+            ],
+            index=0,
+            help="Use '61 Everyday Signs & Phrases' for highest live accuracy on greetings & common words, or 'All 238' for full sentence support.",
+        )
+        if scope_choice.startswith("61 "):
+            allowed_sources = ("vid61",)
+        elif scope_choice.startswith("177 "):
+            allowed_sources = ("islvt", "cslrt")
+        else:
+            allowed_sources = None
+
         st.markdown("#### Live Camera Settings")
         auto_translate = st.toggle("Auto-translate on pause", value=True)
         mirror_preview = st.toggle("Mirror selfie preview", value=True)
-        pause_frames = st.slider("Pause threshold (frames)", 8, 35, 16, 2)
-        min_sign_frames = st.slider("Minimum sign frames", 12, 45, 20, 2)
+        flip_camera_input = st.toggle(
+            "Camera feed already mirrored",
+            value=False,
+            help="Enable only if MediaPipe swaps your Left/Right hands on screen.",
+        )
+        pause_frames = st.slider("Pause threshold (frames)", 6, 30, 14, 2)
+        min_sign_frames = st.slider("Minimum active hand frames", 10, 40, 16, 2)
         st.divider()
         st.caption(f"Dataset: `{bundle['base_dir']}`")
         st.caption(f"Checkpoint: `{os.path.basename(bundle['checkpoint'])}`")
@@ -388,10 +426,10 @@ if app_mode == "ISL Sentence Translator":
           <div class="ss-hero-title">🤟 SignSetu</div>
           <div class="ss-hero-sub">Real-time Indian Sign Language to English &amp; Marathi translation</div>
           <div class="ss-badges">
-            <span class="ss-badge ss-badge-green">{num_sentences} ISL Sentences</span>
+            <span class="ss-badge ss-badge-green">{num_sentences} ISL Classes &amp; Sentences</span>
             <span class="ss-badge">{num_vocab} Gloss Tokens</span>
             <span class="ss-badge">272-Dim View-Invariant Features</span>
-            <span class="ss-badge">ISLVT + ISL-CSLRT</span>
+            <span class="ss-badge">ISLVT + CSLRT + 61-Class ISL</span>
           </div>
         </div>
         """,
@@ -406,12 +444,19 @@ if app_mode == "ISL Sentence Translator":
         def __init__(self):
             self.holistic = None
             self.lock = threading.Lock()
+            self.pre_roll = deque(maxlen=4)
             self.frames = []
+            self.timestamps = []
+            self.hand_flags = []
+            self.signing_active = False
             self.idle_frames = 0
+            self.recent_ts = deque(maxlen=25)
             self.auto_translate = True
             self.mirror_preview = True
-            self.pause_frames = 16
-            self.min_frames = 20
+            self.flip_camera_input = False
+            self.pause_frames = 14
+            self.min_frames = 16
+            self.allowed_sources = None
             self.speak = False
             self.is_inferring = False
             self.status = "READY"
@@ -419,12 +464,27 @@ if app_mode == "ISL Sentence Translator":
             self.history = []
             self.error_msg = None
 
-        def _run_inference(self, seq_array: np.ndarray):
+        @staticmethod
+        def _prepare_segment(raw_frames, raw_ts, raw_hands):
+            # Trim long trailing non-hand pause tail cleanly while keeping continuous frames.
+            hand_idx = [i for i, hv in enumerate(raw_hands) if hv]
+            if hand_idx:
+                end_i = min(len(raw_frames), hand_idx[-1] + 3)
+                raw_frames = raw_frames[:end_i]
+                raw_ts = raw_ts[:end_i]
+            seq = np.stack(raw_frames).astype(np.float32)
+            return isl.resample_raw_sequence(seq, timestamps=raw_ts, target_fps=30.0)
+
+        def _run_inference(self, seq_array: np.ndarray, sources_snap):
             try:
-                res = isl.predict_from_raw_sequence(bundle, seq_array)
+                res = isl.predict_from_raw_sequence(
+                    bundle,
+                    seq_array,
+                    allowed_sources=sources_snap,
+                )
                 with self.lock:
                     self.latest_result = res
-                    if res.get("english"):
+                    if res.get("english") and not res.get("low_confidence"):
                         self.history.insert(
                             0,
                             {
@@ -436,7 +496,7 @@ if app_mode == "ISL Sentence Translator":
                             },
                         )
                         self.history = self.history[:10]
-                if self.speak and res.get("english"):
+                if self.speak and res.get("english") and not res.get("low_confidence"):
                     speaker.say(res["english"])
             except Exception as exc:
                 with self.lock:
@@ -448,20 +508,31 @@ if app_mode == "ISL Sentence Translator":
 
         def trigger_manual_translate(self):
             with self.lock:
-                if self.is_inferring or len(self.frames) < 10:
+                active_cnt = sum(1 for h in self.hand_flags if h)
+                if self.is_inferring or len(self.frames) < 10 or active_cnt < 6:
                     return False
-                seq = np.stack(self.frames).astype(np.float32)
+                seq = self._prepare_segment(list(self.frames), list(self.timestamps), list(self.hand_flags))
+                sources_snap = self.allowed_sources
                 self.frames = []
+                self.timestamps = []
+                self.hand_flags = []
+                self.signing_active = False
                 self.idle_frames = 0
                 self.is_inferring = True
                 self.status = "TRANSLATING"
                 self.error_msg = None
-            threading.Thread(target=self._run_inference, args=(seq,), daemon=True).start()
+            threading.Thread(
+                target=self._run_inference, args=(seq, sources_snap), daemon=True
+            ).start()
             return True
 
         def clear_all(self):
             with self.lock:
+                self.pre_roll.clear()
                 self.frames = []
+                self.timestamps = []
+                self.hand_flags = []
+                self.signing_active = False
                 self.idle_frames = 0
                 self.latest_result = None
                 self.history = []
@@ -471,6 +542,15 @@ if app_mode == "ISL Sentence Translator":
 
         def recv(self, frame):
             bgr = frame.to_ndarray(format="bgr24")
+            if self.flip_camera_input:
+                bgr = cv2.flip(bgr, 1)
+
+            # Downscale high-res webcam feeds to ~640px width for 2x+ FPS matching training resolution.
+            h0, w0 = bgr.shape[:2]
+            if w0 > 640:
+                new_h = max(1, int(round(h0 * (640.0 / w0))))
+                bgr = cv2.resize(bgr, (640, new_h), interpolation=cv2.INTER_AREA)
+
             if self.holistic is None:
                 self.holistic = isl.mp.solutions.holistic.Holistic(
                     static_image_mode=False,
@@ -479,68 +559,130 @@ if app_mode == "ISL Sentence Translator":
                     min_tracking_confidence=0.5,
                 )
 
+            now = time.monotonic()
             rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
             feat, result = isl.extract_holistic_frame(rgb, self.holistic)
             _draw_holistic_overlay(bgr, result)
 
-            hand_visible = (feat[1631] > 0.5) or (feat[1632] > 0.5)
+            pose_visible = feat[1629] > 0.5
+            left_visible = feat[1631] > 0.5
+            right_visible = feat[1632] > 0.5
+            hand_visible = left_visible or right_visible
+
+            # Check camera framing distance (shoulder span in [0.12, 0.55] fits training distribution).
+            too_close = False
+            if pose_visible:
+                sh_w = abs(float(feat[11 * 3]) - float(feat[12 * 3]))
+                too_close = sh_w > 0.54
+
             seq_to_run = None
+            sources_snap = None
 
             with self.lock:
-                if hand_visible:
-                    self.frames.append(feat)
-                    self.idle_frames = 0
-                    if not self.is_inferring:
-                        self.status = "SIGNING"
+                self.recent_ts.append(now)
+                if len(self.recent_ts) >= 2 and (self.recent_ts[-1] - self.recent_ts[0]) > 0:
+                    live_fps = (len(self.recent_ts) - 1) / (self.recent_ts[-1] - self.recent_ts[0])
                 else:
-                    if len(self.frames) > 0:
+                    live_fps = 0.0
+
+                if not self.signing_active:
+                    if hand_visible:
+                        self.signing_active = True
+                        for pf, pt in self.pre_roll:
+                            self.frames.append(pf)
+                            self.timestamps.append(pt)
+                            self.hand_flags.append(True)
+                        self.frames.append(feat)
+                        self.timestamps.append(now)
+                        self.hand_flags.append(True)
+                        self.idle_frames = 0
+                        if not self.is_inferring:
+                            self.status = "SIGNING"
+                    else:
+                        self.pre_roll.append((feat, now))
+                else:
+                    # Record continuous frames during signing so velocity has zero holes.
+                    self.frames.append(feat)
+                    self.timestamps.append(now)
+                    self.hand_flags.append(hand_visible)
+                    if hand_visible:
+                        self.idle_frames = 0
+                        if not self.is_inferring:
+                            self.status = "SIGNING"
+                    else:
                         self.idle_frames += 1
 
+                active_cnt = sum(1 for hv in self.hand_flags if hv)
                 should_auto = (
                     self.auto_translate
                     and not self.is_inferring
+                    and self.signing_active
                     and (
-                        (len(self.frames) >= self.min_frames and self.idle_frames >= self.pause_frames)
-                        or len(self.frames) >= 180
+                        (active_cnt >= self.min_frames and self.idle_frames >= self.pause_frames)
+                        or len(self.frames) >= 220
                     )
                 )
                 if should_auto:
-                    seq_to_run = np.stack(self.frames).astype(np.float32)
+                    seq_to_run = self._prepare_segment(
+                        list(self.frames), list(self.timestamps), list(self.hand_flags)
+                    )
+                    sources_snap = self.allowed_sources
                     self.frames = []
+                    self.timestamps = []
+                    self.hand_flags = []
+                    self.signing_active = False
                     self.idle_frames = 0
+                    self.pre_roll.clear()
                     self.is_inferring = True
                     self.status = "TRANSLATING"
                     self.error_msg = None
+                elif self.signing_active and active_cnt < self.min_frames and self.idle_frames >= self.pause_frames:
+                    # Discard brief accidental hand flickers cleanly.
+                    self.frames = []
+                    self.timestamps = []
+                    self.hand_flags = []
+                    self.signing_active = False
+                    self.idle_frames = 0
+                    if not self.is_inferring:
+                        self.status = "READY"
 
-                buf_len = len(self.frames)
+                buf_len = active_cnt if self.signing_active else 0
                 cur_status = self.status
-                last_eng = self.latest_result["english"] if self.latest_result else ""
+                last_res = self.latest_result
 
             if seq_to_run is not None:
-                threading.Thread(target=self._run_inference, args=(seq_to_run,), daemon=True).start()
+                threading.Thread(
+                    target=self._run_inference, args=(seq_to_run, sources_snap), daemon=True
+                ).start()
 
             disp = cv2.flip(bgr, 1) if self.mirror_preview else bgr
             h, w = disp.shape[:2]
             overlay = disp.copy()
-            cv2.rectangle(overlay, (0, 0), (w, 42), (15, 23, 42), -1)
+            cv2.rectangle(overlay, (0, 0), (w, 46), (15, 23, 42), -1)
             cv2.addWeighted(overlay, 0.72, disp, 0.28, 0, disp)
 
             if cur_status == "SIGNING":
-                hud_text = f"SIGNING  ({buf_len} frames)"
+                hud_text = f"SIGNING ({buf_len}fr)"
                 hud_color = (110, 231, 183)
             elif cur_status == "TRANSLATING":
                 hud_text = "TRANSLATING..."
                 hud_color = (252, 211, 77)
             else:
-                hud_text = f"READY  (buffer: {buf_len})"
+                hud_text = "READY"
                 hud_color = (203, 213, 225)
-            cv2.putText(disp, hud_text, (14, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.72, hud_color, 2)
 
-            if last_eng:
+            cv2.putText(disp, hud_text, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.65, hud_color, 2)
+            track_text = f"P:{'OK' if pose_visible else '-'} L:{'OK' if left_visible else '-'} R:{'OK' if right_visible else '-'} {live_fps:.0f}fps"
+            cv2.putText(disp, track_text, (max(210, w - 285), 29), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (148, 163, 184), 1)
+
+            if too_close:
+                cv2.putText(disp, "Step back slightly so chest & both hands show", (12, 68), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (251, 191, 36), 2)
+
+            if last_res and last_res.get("english") and not last_res.get("low_confidence"):
                 overlay2 = disp.copy()
                 cv2.rectangle(overlay2, (0, h - 46), (w, h), (15, 23, 42), -1)
                 cv2.addWeighted(overlay2, 0.78, disp, 0.22, 0, disp)
-                cv2.putText(disp, last_eng[:62], (14, h - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2)
+                cv2.putText(disp, last_res["english"][:62], (14, h - 15), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (255, 255, 255), 2)
 
             return av.VideoFrame.from_ndarray(disp, format="bgr24")
 
@@ -587,13 +729,15 @@ if app_mode == "ISL Sentence Translator":
 
                     p.auto_translate = auto_translate
                     p.mirror_preview = mirror_preview
+                    p.flip_camera_input = flip_camera_input
                     p.pause_frames = pause_frames
                     p.min_frames = min_sign_frames
+                    p.allowed_sources = allowed_sources
                     p.speak = speak_on
 
                     with p.lock:
                         status = p.status
-                        buf_len = len(p.frames)
+                        buf_len = sum(1 for hv in p.hand_flags if hv) if p.signing_active else 0
                         latest = p.latest_result
                         history = list(p.history)
                         err = p.error_msg
@@ -650,6 +794,25 @@ if app_mode == "ISL Sentence Translator":
 
                 render_isl_live_panel()
 
+            with st.expander("📖 Supported Live Signs & Sentences Reference", expanded=False):
+                st.caption("For the highest live accuracy (~99%), select **61 Everyday Signs & Phrases** in the left sidebar, sit at arm's length so head + chest + both hands show clearly, sign naturally (~2–4 s), then lower hands out of view.")
+                vid61_items = sorted(
+                    {
+                        info["english"]
+                        for info in bundle["lookup"].values()
+                        if "vid61" in info.get("sources", set())
+                    }
+                )
+                sent_items = sorted(
+                    {
+                        info["english"]
+                        for info in bundle["lookup"].values()
+                        if info.get("sources", set()) & {"islvt", "cslrt"}
+                    }
+                )
+                st.markdown(f"**61 Everyday Signs & Phrases ({len(vid61_items)}):** " + ", ".join(f"`{x}`" for x in vid61_items))
+                st.markdown(f"**Sample ISL Sentences ({len(sent_items)} total):** " + ", ".join(f"`{x}`" for x in sent_items[:24]) + ", ...")
+
     with tab_upload:
         col_up_l, col_up_r = st.columns([1.0, 1.05], gap="large")
         with col_up_l:
@@ -673,7 +836,9 @@ if app_mode == "ISL Sentence Translator":
                     tmp_path = f.name
                 try:
                     with st.spinner("Extracting MediaPipe Holistic landmarks and decoding..."):
-                        st.session_state["isl_upload_result"] = isl.predict_from_video(bundle, tmp_path)
+                        st.session_state["isl_upload_result"] = isl.predict_from_video(
+                            bundle, tmp_path, allowed_sources=allowed_sources
+                        )
                 except Exception as e:
                     st.error(f"Could not process video: {e}")
                     st.session_state["isl_upload_result"] = None
@@ -726,7 +891,9 @@ if app_mode == "ISL Sentence Translator":
                     st.error(f"Sequence file missing: {seq_path}")
                 else:
                     seq = np.load(seq_path).astype(np.float32)
-                    st.session_state["isl_ds_result"] = isl.predict_from_v3_sequence(bundle, seq)
+                    st.session_state["isl_ds_result"] = isl.predict_from_v3_sequence(
+                        bundle, seq, allowed_sources=allowed_sources
+                    )
                     st.session_state["isl_ds_ref"] = row
 
             if st.session_state.get("isl_ds_result"):
