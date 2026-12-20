@@ -156,14 +156,49 @@ def normalize_sequence(seq, stats):
 
 
 def augment_raw_sequence(raw_seq, stats, rng, already_v3_scaled=False):
-    """Temporal scaling, mild 3D yaw jitter, Gaussian noise, and light time masking."""
-    scale = rng.uniform(0.86, 1.14)
-    new_len = max(16, int(round(len(raw_seq) * scale)))
-    if new_len != len(raw_seq):
-        idx = np.linspace(0, len(raw_seq) - 1, new_len).astype(np.int32)
-        seq = raw_seq[idx]
-    else:
-        seq = raw_seq
+    """Simulate webcam speed, edge trimming, waist-cutoff low hand masking, yaw jitter, and noise."""
+    seq = raw_seq.copy()
+    T = len(seq)
+
+    # Randomly trim 0-12% leading/trailing idle frames so live tight segments match.
+    if T > 36 and rng.random() < 0.45:
+        s_trim = int(rng.integers(0, max(1, int(T * 0.12))))
+        e_trim = int(rng.integers(0, max(1, int(T * 0.12))))
+        if T - e_trim - s_trim >= 24:
+            seq = seq[s_trim:T - e_trim]
+
+    # Simulate realistic webcam speeds (fast 1.5s signs to slower 5s signs).
+    scale = rng.uniform(0.60, 1.25)
+    new_len = max(16, int(round(len(seq) * scale)))
+    if new_len != len(seq):
+        idx = np.linspace(0, len(seq) - 1, new_len).astype(np.int32)
+        seq = seq[idx]
+
+    # Simulate laptop webcam waist cutoff masking low/resting hands below upper chest.
+    pose_ok = seq[:, 1629] > 0.5
+    if np.any(pose_ok):
+        p_xy = seq[:, :99].reshape(len(seq), 33, 3)
+        sh_y = (p_xy[:, 11, 1] + p_xy[:, 12, 1]) / 2.0
+        head_y = max(float(np.median(np.abs(sh_y[pose_ok] - p_xy[pose_ok, 0, 1]))), 0.06)
+        cutoff_y = sh_y + 1.45 * head_y
+        chest_y = sh_y + 1.25 * head_y
+
+        drop_low_frames = rng.random() < 0.55
+        drop_inactive_hand = rng.random() < 0.35
+        for s_col, e_col, flag_col in [(1503, 1566, 1631), (1566, 1629, 1632)]:
+            valid = seq[:, flag_col] > 0.5
+            if not np.any(valid):
+                continue
+            wrist_y = seq[:, s_col + 1]  # landmark 0 (wrist) y coordinate
+            low_mask = valid & (wrist_y > cutoff_y)
+            if drop_low_frames and np.any(low_mask):
+                seq[low_mask, s_col:e_col] = 0.0
+                seq[low_mask, flag_col] = 0.0
+            elif drop_inactive_hand:
+                low_ratio = float(np.mean(wrist_y[valid] > chest_y[valid]))
+                if low_ratio >= 0.72:
+                    seq[:, s_col:e_col] = 0.0
+                    seq[:, flag_col] = 0.0
 
     yaw_jitter = float(rng.uniform(-0.35, 0.35))
     feats = extract_view_invariant_features(
@@ -579,11 +614,24 @@ def main():
             epoch_count += len(batch_samples)
 
         train_loss = epoch_loss / max(epoch_count, 1)
+        run_lexicon = (epoch == 1) or (epoch == args.epochs) or (epoch >= 12 and epoch % 3 == 0)
         val_metrics = evaluate_split(
-            model, val_samples, args.batch_size, beam_width=1, lexicon=lexicon
+            model, val_samples, args.batch_size, beam_width=1, lexicon=lexicon if run_lexicon else None
         )
+        if not run_lexicon:
+            # Estimate progress from SentenceHead while skipping expensive full-lexicon CTC scoring.
+            with tf.device("/CPU:0"):
+                s_hits = 0
+                for st_i in range(0, len(val_samples), args.batch_size):
+                    ch = val_samples[st_i:st_i + args.batch_size]
+                    xb = make_batch(ch)[0]
+                    sl = model(xb, training=False)["sentence_logits"].numpy()
+                    for row_i, item in enumerate(ch):
+                        if int(np.argmax(sl[row_i])) == int(item[2]):
+                            s_hits += 1
+                val_metrics["sent_exact"] = s_hits
 
-        improved = (
+        improved = run_lexicon and (
             val_metrics["hybrid_exact"] > best_hybrid_exact
             or (
                 val_metrics["hybrid_exact"] == best_hybrid_exact

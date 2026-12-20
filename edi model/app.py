@@ -450,6 +450,8 @@ if app_mode == "ISL Sentence Translator":
             self.hand_flags = []
             self.signing_active = False
             self.idle_frames = 0
+            self.still_frames = 0
+            self.prev_wrist_xy = None
             self.recent_ts = deque(maxlen=25)
             self.auto_translate = True
             self.mirror_preview = True
@@ -466,12 +468,13 @@ if app_mode == "ISL Sentence Translator":
 
         @staticmethod
         def _prepare_segment(raw_frames, raw_ts, raw_hands):
-            # Trim long trailing non-hand pause tail cleanly while keeping continuous frames.
+            # Trim long leading/trailing non-hand idle tails while preserving continuous frames.
             hand_idx = [i for i, hv in enumerate(raw_hands) if hv]
             if hand_idx:
+                start_i = max(0, hand_idx[0] - 2)
                 end_i = min(len(raw_frames), hand_idx[-1] + 3)
-                raw_frames = raw_frames[:end_i]
-                raw_ts = raw_ts[:end_i]
+                raw_frames = raw_frames[start_i:end_i]
+                raw_ts = raw_ts[start_i:end_i]
             seq = np.stack(raw_frames).astype(np.float32)
             return isl.resample_raw_sequence(seq, timestamps=raw_ts, target_fps=30.0)
 
@@ -518,6 +521,7 @@ if app_mode == "ISL Sentence Translator":
                 self.hand_flags = []
                 self.signing_active = False
                 self.idle_frames = 0
+                self.still_frames = 0
                 self.is_inferring = True
                 self.status = "TRANSLATING"
                 self.error_msg = None
@@ -534,6 +538,8 @@ if app_mode == "ISL Sentence Translator":
                 self.hand_flags = []
                 self.signing_active = False
                 self.idle_frames = 0
+                self.still_frames = 0
+                self.prev_wrist_xy = None
                 self.latest_result = None
                 self.history = []
                 self.error_msg = None
@@ -569,11 +575,29 @@ if app_mode == "ISL Sentence Translator":
             right_visible = feat[1632] > 0.5
             hand_visible = left_visible or right_visible
 
-            # Check camera framing distance (shoulder span in [0.12, 0.55] fits training distribution).
+            # Check camera framing distance and wrist resting motion for smart pause detection.
             too_close = False
+            wrist_xy = np.array(
+                [
+                    feat[1503] if left_visible else feat[15 * 3],
+                    feat[1504] if left_visible else feat[15 * 3 + 1],
+                    feat[1566] if right_visible else feat[16 * 3],
+                    feat[1567] if right_visible else feat[16 * 3 + 1],
+                ],
+                dtype=np.float32,
+            )
+            hands_low_and_still = False
             if pose_visible:
                 sh_w = abs(float(feat[11 * 3]) - float(feat[12 * 3]))
                 too_close = sh_w > 0.54
+                sh_y = 0.5 * (float(feat[11 * 3 + 1]) + float(feat[12 * 3 + 1]))
+                head_y = max(abs(sh_y - float(feat[1])), 0.06)
+                l_low = (not left_visible) or (float(feat[1504]) > sh_y + 1.35 * head_y)
+                r_low = (not right_visible) or (float(feat[1567]) > sh_y + 1.35 * head_y)
+                if l_low and r_low and self.prev_wrist_xy is not None:
+                    delta = float(np.max(np.abs(wrist_xy - self.prev_wrist_xy)))
+                    hands_low_and_still = delta < 0.012
+            self.prev_wrist_xy = wrist_xy
 
             seq_to_run = None
             sources_snap = None
@@ -586,16 +610,17 @@ if app_mode == "ISL Sentence Translator":
                     live_fps = 0.0
 
                 if not self.signing_active:
-                    if hand_visible:
+                    if hand_visible and not hands_low_and_still:
                         self.signing_active = True
                         for pf, pt in self.pre_roll:
                             self.frames.append(pf)
                             self.timestamps.append(pt)
-                            self.hand_flags.append(True)
+                            self.hand_flags.append(False)
                         self.frames.append(feat)
                         self.timestamps.append(now)
                         self.hand_flags.append(True)
                         self.idle_frames = 0
+                        self.still_frames = 0
                         if not self.is_inferring:
                             self.status = "SIGNING"
                     else:
@@ -605,20 +630,27 @@ if app_mode == "ISL Sentence Translator":
                     self.frames.append(feat)
                     self.timestamps.append(now)
                     self.hand_flags.append(hand_visible)
-                    if hand_visible:
+                    if hand_visible and not hands_low_and_still:
                         self.idle_frames = 0
+                        self.still_frames = 0
                         if not self.is_inferring:
                             self.status = "SIGNING"
-                    else:
+                    elif not hand_visible:
                         self.idle_frames += 1
+                    else:
+                        self.still_frames += 1
 
                 active_cnt = sum(1 for hv in self.hand_flags if hv)
+                pause_reached = (
+                    self.idle_frames >= self.pause_frames
+                    or self.still_frames >= max(self.pause_frames + 4, 18)
+                )
                 should_auto = (
                     self.auto_translate
                     and not self.is_inferring
                     and self.signing_active
                     and (
-                        (active_cnt >= self.min_frames and self.idle_frames >= self.pause_frames)
+                        (active_cnt >= self.min_frames and pause_reached)
                         or len(self.frames) >= 220
                     )
                 )
@@ -632,17 +664,19 @@ if app_mode == "ISL Sentence Translator":
                     self.hand_flags = []
                     self.signing_active = False
                     self.idle_frames = 0
+                    self.still_frames = 0
                     self.pre_roll.clear()
                     self.is_inferring = True
                     self.status = "TRANSLATING"
                     self.error_msg = None
-                elif self.signing_active and active_cnt < self.min_frames and self.idle_frames >= self.pause_frames:
+                elif self.signing_active and active_cnt < self.min_frames and pause_reached:
                     # Discard brief accidental hand flickers cleanly.
                     self.frames = []
                     self.timestamps = []
                     self.hand_flags = []
                     self.signing_active = False
                     self.idle_frames = 0
+                    self.still_frames = 0
                     if not self.is_inferring:
                         self.status = "READY"
 

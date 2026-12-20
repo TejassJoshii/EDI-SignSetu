@@ -58,13 +58,12 @@ def extract_view_invariant_features(
 
     if np.any(pose_ok):
         sh_mid = (p[pose_ok, 11, :2] + p[pose_ok, 12, :2]) / 2.0
-        hip_mid = (p[pose_ok, 23, :2] + p[pose_ok, 24, :2]) / 2.0
         mid_xy = np.median(sh_mid, axis=0)
         mid_z = np.median((p[pose_ok, 11, 2] + p[pose_ok, 12, 2]) / 2.0) * POSE_Z_SCALE
 
-        torso_y = float(np.median(np.abs(hip_mid[:, 1] - sh_mid[:, 1])))
+        # Scale strictly by head-to-shoulder height so laptop webcams without visible hips match training.
         head_y = float(np.median(np.abs(sh_mid[:, 1] - p[pose_ok, 0, 1])))
-        dy = max(torso_y * 0.36 if torso_y > 0.15 else head_y, 0.08)
+        dy = max(head_y * 0.92, 0.07)
 
         sv = np.median(p[pose_ok, 11, :] - p[pose_ok, 12, :], axis=0)
         vx, vz = float(sv[0]), float(sv[2]) * POSE_Z_SCALE
@@ -132,7 +131,7 @@ def extract_view_invariant_features(
     lsh, rsh = pc[:, 11, :], pc[:, 12, :]
     lel, rel_p = pc[:, 13, :], pc[:, 14, :]
     lwr, rwr = pc[:, 15, :], pc[:, 16, :]
-    hip_c = (pc[:, 23, :] + pc[:, 24, :]) / 2.0
+    sh_c = (lsh + rsh) / 2.0
 
     dists = np.stack(
         [
@@ -144,8 +143,8 @@ def extract_view_invariant_features(
             np.linalg.norm(rwr - rsh, axis=-1),
             np.linalg.norm(lwr - rwr, axis=-1),
             np.linalg.norm(lel - rel_p, axis=-1),
-            np.linalg.norm(lwr - hip_c, axis=-1),
-            np.linalg.norm(rwr - hip_c, axis=-1),
+            np.linalg.norm(lwr - sh_c, axis=-1),
+            np.linalg.norm(rwr - sh_c, axis=-1),
             np.linalg.norm(lwr[:, :2] - nose[:, :2], axis=-1),
             np.linalg.norm(rwr[:, :2] - nose[:, :2], axis=-1),
             lwr[:, 1] - nose[:, 1],

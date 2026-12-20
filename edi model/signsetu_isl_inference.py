@@ -97,11 +97,28 @@ def resample_raw_sequence(
         return seq
 
     t_grid = np.linspace(0.0, duration, target_len, dtype=np.float64)
-    out = np.empty((target_len, seq.shape[1]), dtype=np.float32)
-    for d in range(seq.shape[1] - 4):
-        out[:, d] = np.interp(t_grid, t, seq[:, d]).astype(np.float32)
+    out = np.zeros((target_len, seq.shape[1]), dtype=np.float32)
     nn_idx = np.clip(np.searchsorted(t, t_grid, side="left"), 0, T - 1)
     out[:, -4:] = seq[nn_idx, -4:]
+
+    # Interpolate each landmark stream strictly across its own valid (detected) frames
+    # so zero-padded undetected frames never corrupt hand/pose positions.
+    blocks = [
+        (0, 99, 1629),       # pose
+        (99, 1503, 1630),    # face
+        (1503, 1566, 1631),  # left hand
+        (1566, 1629, 1632),  # right hand
+    ]
+    for s_col, e_col, flag_col in blocks:
+        valid_mask = seq[:, flag_col] > 0.5
+        if not np.any(valid_mask):
+            continue
+        t_v = t[valid_mask]
+        seq_v = seq[valid_mask, s_col:e_col]
+        out_valid = out[:, flag_col] > 0.5
+        for d in range(e_col - s_col):
+            interp_vals = np.interp(t_grid, t_v, seq_v[:, d]).astype(np.float32)
+            out[out_valid, s_col + d] = interp_vals[out_valid]
     return out
 
 
