@@ -19,6 +19,7 @@ os.environ.setdefault("HDF5_USE_FILE_LOCKING", "FALSE")
 
 import cv2
 import numpy as np
+import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 

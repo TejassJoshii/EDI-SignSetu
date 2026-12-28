@@ -278,14 +278,29 @@ def delete_custom_sample(filename: str, base_dir: str = isl.BASE) -> bool:
 
 
 def get_running_train_pid() -> int | None:
-    """Return active background training PID if still alive, else clean up stale PID file."""
+    """Return active background training PID if still alive (reaping finished child zombies)."""
     if not os.path.exists(TRAIN_PID_PATH):
         return None
     try:
         pid = int(Path(TRAIN_PID_PATH).read_text().strip())
+        try:
+            waited_pid, _ = os.waitpid(pid, os.WNOHANG)
+            if waited_pid == pid:
+                raise ProcessLookupError("Child process exited")
+        except ChildProcessError:
+            pass
         os.kill(pid, 0)
+        # Guard against zombie processes spawned elsewhere that still answer signal 0
+        stat = subprocess.run(
+            ["ps", "-p", str(pid), "-o", "stat="],
+            capture_output=True,
+            text=True,
+            timeout=2,
+        ).stdout.strip()
+        if not stat or stat.startswith("Z"):
+            raise ProcessLookupError("Process is dead or zombie")
         return pid
-    except (ValueError, ProcessLookupError, PermissionError, OSError):
+    except (ValueError, ProcessLookupError, PermissionError, OSError, subprocess.SubprocessError):
         try:
             os.remove(TRAIN_PID_PATH)
         except OSError:
@@ -328,13 +343,16 @@ def start_training_job(
         "--patience",
         str(int(patience)),
     ]
-    proc = subprocess.Popen(
-        cmd,
-        cwd=os.path.dirname(os.path.abspath(__file__)),
-        stdout=log_f,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=os.path.dirname(os.path.abspath(__file__)),
+            stdout=log_f,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+    finally:
+        log_f.close()
     Path(TRAIN_PID_PATH).write_text(str(proc.pid))
     return proc.pid
 
