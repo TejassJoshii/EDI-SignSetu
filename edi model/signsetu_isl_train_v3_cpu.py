@@ -15,6 +15,7 @@ from signsetu_isl_model import (
     build_isl_multitask_model,
     extract_view_invariant_features,
     get_output_length,
+    mirror_raw_sequence,
 )
 from signsetu_isl_prepare_v3_splits import normalize_gloss_text
 
@@ -158,6 +159,9 @@ def normalize_sequence(seq, stats):
 def augment_raw_sequence(raw_seq, stats, rng, already_v3_scaled=False):
     """Simulate webcam speed, edge trimming, waist-cutoff low hand masking, yaw jitter, and noise."""
     seq = raw_seq.copy()
+    # Add 20% horizontal mirror augmentation for dominant-hand & webcam flip robustness.
+    if rng.random() < 0.20:
+        seq = mirror_raw_sequence(seq)
     T = len(seq)
 
     # Randomly trim 0-12% leading/trailing idle frames so live tight segments match.
@@ -488,6 +492,11 @@ def main():
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     parser.add_argument("--lr", type=float, default=LEARNING_RATE)
     parser.add_argument("--patience", type=int, default=PATIENCE)
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Warm-start from existing best weights when vocab/sentences are compatible.",
+    )
     args = parser.parse_args()
 
     dataset_dir = args.dataset
@@ -530,8 +539,17 @@ def main():
     if not raw_train_feats or not raw_val_feats:
         raise RuntimeError("Training or validation data is empty.")
 
-    stats = fit_normalization_stats(raw_train_feats)
-    save_normalization_stats(stats, STATS_PATH)
+    if args.resume and os.path.exists(STATS_PATH):
+        prev_stats = load_normalization_stats(STATS_PATH)
+        if len(prev_stats["mean"]) == FEATURE_DIM:
+            stats = prev_stats
+            print("Loaded existing normalization stats for warm-start resume.")
+        else:
+            stats = fit_normalization_stats(raw_train_feats)
+            save_normalization_stats(stats, STATS_PATH)
+    else:
+        stats = fit_normalization_stats(raw_train_feats)
+        save_normalization_stats(stats, STATS_PATH)
 
     train_eval_samples = [(normalize_sequence(x, stats), y, sid) for x, y, sid in raw_train_feats]
     val_samples = [(normalize_sequence(x, stats), y, sid) for x, y, sid in raw_val_feats]
@@ -541,10 +559,10 @@ def main():
 
     from collections import Counter
     sent_counts = Counter(sid for _, _, sid in raw_train_1633)
-    # Gently balance rarer multi-word ISLVT/CSLRT sentences against denser 16-clip classes.
+    # Strongly balance 1-5 clip ISLVT/CSLRT/custom sentences against denser 16-clip classes.
     train_pool = []
     for i, (_, _, sid) in enumerate(raw_train_1633):
-        repeats = max(1, min(4, int(round(8.0 / max(sent_counts[sid], 1)))))
+        repeats = max(1, min(6, int(round(12.0 / max(sent_counts[sid], 1)))))
         train_pool.extend([i] * repeats)
     train_pool = np.array(train_pool, dtype=np.int32)
 
@@ -563,6 +581,22 @@ def main():
         )
         optimizer = tf.keras.optimizers.Adam(learning_rate=lr_schedule)
 
+    resumed_exact = False
+    if args.resume and os.path.exists(BEST_CHECKPOINT_PATH):
+        try:
+            model.load_weights(BEST_CHECKPOINT_PATH)
+            resumed_exact = True
+            print(f"Warm-started all layers from {BEST_CHECKPOINT_PATH}")
+        except Exception:
+            try:
+                model.load_weights(BEST_CHECKPOINT_PATH, skip_mismatch=True)
+                print(
+                    f"Warm-started matching backbone weights from {BEST_CHECKPOINT_PATH} "
+                    f"(new vocabulary/classes reinitialized)."
+                )
+            except Exception as exc:
+                print(f"Could not load resume weights ({exc}); training from scratch.")
+
     print(f"Model parameters: {model.count_params():,}")
     print(f"Batch size: {args.batch_size} | Max epochs: {args.epochs} | Peak LR: {args.lr}")
 
@@ -574,9 +608,14 @@ def main():
     )
 
     os.makedirs(CHECKPOINT_DIR, exist_ok=True)
-    best_hybrid_exact = -1
-    best_val_wer = float("inf")
-    best_val_loss = float("inf")
+    if resumed_exact:
+        best_hybrid_exact = baseline["hybrid_exact"]
+        best_val_wer = baseline["wer"]
+        best_val_loss = baseline["loss"]
+    else:
+        best_hybrid_exact = -1
+        best_val_wer = float("inf")
+        best_val_loss = float("inf")
     epochs_no_improve = 0
 
     for epoch in range(1, args.epochs + 1):
@@ -614,7 +653,12 @@ def main():
             epoch_count += len(batch_samples)
 
         train_loss = epoch_loss / max(epoch_count, 1)
-        run_lexicon = (epoch == 1) or (epoch == args.epochs) or (epoch >= 12 and epoch % 3 == 0)
+        run_lexicon = (
+            (epoch == 1)
+            or (epoch == args.epochs)
+            or (epoch >= 12 and epoch % 3 == 0)
+            or (args.resume and epoch % 2 == 0)
+        )
         val_metrics = evaluate_split(
             model, val_samples, args.batch_size, beam_width=1, lexicon=lexicon if run_lexicon else None
         )
@@ -654,7 +698,7 @@ def main():
             marker = ""
 
         if epoch == 1 or epoch % 5 == 0 or improved or (
-            epochs_no_improve >= args.patience and epoch >= 45
+            epochs_no_improve >= args.patience and (epoch >= 45 or args.resume)
         ):
             print(
                 f"Epoch {epoch:2d}/{args.epochs} | "
@@ -666,7 +710,7 @@ def main():
                 flush=True,
             )
 
-        if epochs_no_improve >= args.patience and epoch >= 45:
+        if epochs_no_improve >= args.patience and (epoch >= 45 or args.resume):
             print(f"Early stopping at epoch {epoch} (no improvement for {args.patience} epochs).")
             break
 

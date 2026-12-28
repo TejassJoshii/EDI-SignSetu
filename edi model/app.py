@@ -181,7 +181,10 @@ def render_isl_prediction_card(result: dict, speak_on: bool, speech_key: str, au
     if not result.get("gloss"):
         st.warning("Ensure your upper body and hands are clearly visible in the frame.")
     elif result.get("low_confidence"):
-        st.warning("Low confidence match — sit slightly back so head, chest, and both hands are clearly framed, then pause briefly after signing.")
+        st.warning(
+            "Low confidence match — sit slightly back so head, chest, and both hands are clearly framed, then pause ~1s after signing. "
+            "For rare phrases (e.g. 'hello you how'), record 2–3 clips in Admin Studio -> Add Training Data and run a quick warm-start fine-tune."
+        )
 
     if speak_on and result.get("english"):
         render_speech_button(result["english"], speech_key, auto_play=auto_play)
@@ -478,9 +481,84 @@ if portal_mode == "Admin Studio":
                         st.error(str(exc))
 
     with tab_add_data:
-        col_add_l, col_add_r = st.columns([1.1, 1.0], gap="large")
+        class AdminClipRecorder(VideoProcessorBase):
+            def __init__(self):
+                self.holistic = None
+                self.lock = threading.Lock()
+                self.recording = False
+                self.frames = []
+                self.timestamps = []
+                self.mirror_preview = True
+                self.flip_camera_input = False
+
+            def start_recording(self):
+                with self.lock:
+                    self.frames = []
+                    self.timestamps = []
+                    self.recording = True
+
+            def stop_recording(self):
+                with self.lock:
+                    self.recording = False
+
+            def clear_recording(self):
+                with self.lock:
+                    self.recording = False
+                    self.frames = []
+                    self.timestamps = []
+
+            def snapshot(self):
+                with self.lock:
+                    return list(self.frames), list(self.timestamps), bool(self.recording)
+
+            def recv(self, frame):
+                bgr = frame.to_ndarray(format="bgr24")
+                if self.flip_camera_input:
+                    bgr = cv2.flip(bgr, 1)
+                h0, w0 = bgr.shape[:2]
+                if w0 > 640:
+                    new_h = max(1, int(round(h0 * (640.0 / w0))))
+                    bgr = cv2.resize(bgr, (640, new_h), interpolation=cv2.INTER_AREA)
+                if self.holistic is None:
+                    self.holistic = isl.mp.solutions.holistic.Holistic(
+                        static_image_mode=False,
+                        model_complexity=1,
+                        min_detection_confidence=0.5,
+                        min_tracking_confidence=0.5,
+                    )
+                now = time.monotonic()
+                rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+                feat, result = isl.extract_holistic_frame(rgb, self.holistic)
+                _draw_holistic_overlay(bgr, result)
+
+                with self.lock:
+                    if self.recording and len(self.frames) < 240:
+                        self.frames.append(feat)
+                        self.timestamps.append(now)
+                    rec_now = self.recording
+                    cnt = len(self.frames)
+                    dur = (self.timestamps[-1] - self.timestamps[0]) if len(self.timestamps) >= 2 else 0.0
+
+                disp = cv2.flip(bgr, 1) if self.mirror_preview else bgr
+                h, w = disp.shape[:2]
+                overlay = disp.copy()
+                cv2.rectangle(overlay, (0, 0), (w, 42), (15, 23, 42), -1)
+                cv2.addWeighted(overlay, 0.72, disp, 0.28, 0, disp)
+                if rec_now:
+                    hud = f"REC {dur:.1f}s ({cnt} frames)"
+                    color = (248, 113, 113)
+                elif cnt > 0:
+                    hud = f"CAPTURED {dur:.1f}s ({cnt} frames)"
+                    color = (110, 231, 183)
+                else:
+                    hud = "RECORDER READY"
+                    color = (203, 213, 225)
+                cv2.putText(disp, hud, (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.62, color, 2)
+                return av.VideoFrame.from_ndarray(disp, format="bgr24")
+
+        col_add_l, col_add_r = st.columns([1.15, 0.95], gap="large")
         with col_add_l:
-            st.markdown("#### Upload New Labeled ISL Video Clip")
+            st.markdown("#### Add Labeled ISL Clip")
             existing_glosses = sorted(meta_df["gloss"].dropna().astype(str).unique().tolist()) if not meta_df.empty else []
             label_mode = st.radio(
                 "Target Sign / Sentence",
@@ -500,44 +578,144 @@ if portal_mode == "Admin Studio":
                 in_mar = st.text_input("Marathi Translation (optional)", placeholder="e.g. कृपया मला मदत करा")
 
             target_split = st.radio("Assign to Split", ["train", "validation", "test"], horizontal=True, index=0)
-            new_vid = st.file_uploader(
-                "Upload Training Video",
-                type=["mp4", "mov", "avi", "mkv", "webm"],
-                key="admin_add_vid",
+            capture_src = st.radio(
+                "Input Source",
+                ["Record Live Webcam Clip", "Upload Video File"],
+                horizontal=True,
             )
-            add_btn = st.button(
-                "Extract Landmarks & Add Clip",
-                type="primary",
-                use_container_width=True,
-                disabled=(new_vid is None or not in_gloss.strip()),
-            )
-            if add_btn and new_vid is not None:
-                suffix = os.path.splitext(new_vid.name)[1] or ".mp4"
-                with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tf_vid:
-                    tf_vid.write(new_vid.getbuffer())
-                    tmp_vid_path = tf_vid.name
-                try:
-                    with st.spinner("Extracting 1,633-D MediaPipe Holistic landmarks and updating dataset..."):
-                        added = admin_utils.add_labeled_video_sample(
-                            video_path=tmp_vid_path,
-                            original_name=new_vid.name,
-                            gloss_text=in_gloss,
-                            english_text=in_eng,
-                            marathi_text=in_mar,
-                            split_name=target_split,
-                            base_dir=isl.BASE,
+
+            if capture_src == "Upload Video File":
+                new_vid = st.file_uploader(
+                    "Upload Training Video",
+                    type=["mp4", "mov", "avi", "mkv", "webm"],
+                    key="admin_add_vid",
+                )
+                add_btn = st.button(
+                    "Extract Landmarks & Add Clip",
+                    type="primary",
+                    use_container_width=True,
+                    disabled=(new_vid is None or not in_gloss.strip()),
+                )
+                if add_btn and new_vid is not None:
+                    suffix = os.path.splitext(new_vid.name)[1] or ".mp4"
+                    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tf_vid:
+                        tf_vid.write(new_vid.getbuffer())
+                        tmp_vid_path = tf_vid.name
+                    try:
+                        with st.spinner("Extracting 1,633-D MediaPipe Holistic landmarks and updating dataset..."):
+                            added = admin_utils.add_labeled_video_sample(
+                                video_path=tmp_vid_path,
+                                original_name=new_vid.name,
+                                gloss_text=in_gloss,
+                                english_text=in_eng,
+                                marathi_text=in_mar,
+                                split_name=target_split,
+                                base_dir=isl.BASE,
+                            )
+                        get_isl_split_rows.clear()
+                        st.success(
+                            f"Added `{added['filename']}` to `{target_split}` "
+                            f"({added['frames']} frames · L:{added['left_hand_detection']:.0%} R:{added['right_hand_detection']:.0%}). "
+                            f"Fine-tune in the **Model Training** tab to learn this sample."
                         )
-                    get_isl_split_rows.clear()
-                    st.success(
-                        f"Added `{added['filename']}` to `{target_split}` "
-                        f"({added['frames']} frames · L:{added['left_hand_detection']:.0%} R:{added['right_hand_detection']:.0%}). "
-                        f"Retrain the model in the **Model Training** tab to learn this sample."
+                    except Exception as exc:
+                        st.error(f"Could not add video clip: {exc}")
+                    finally:
+                        if os.path.exists(tmp_vid_path):
+                            os.remove(tmp_vid_path)
+            else:
+                if not WEBRTC_AVAILABLE:
+                    st.warning("Live webcam recording requires `streamlit-webrtc` and `av` in your Python environment.")
+                else:
+                    rec_c1, rec_c2 = st.columns(2)
+                    with rec_c1:
+                        rec_mirror = st.toggle("Mirror recorder preview", value=True, key="admin_rec_mirror")
+                    with rec_c2:
+                        rec_flip = st.toggle("Camera feed already mirrored", value=False, key="admin_rec_flip")
+
+                    rec_ctx = webrtc_streamer(
+                        key="admin-clip-recorder",
+                        mode=WebRtcMode.SENDRECV,
+                        video_processor_factory=AdminClipRecorder,
+                        media_stream_constraints={
+                            "video": {"width": {"ideal": 640}, "height": {"ideal": 480}, "frameRate": {"ideal": 24}},
+                            "audio": False,
+                        },
+                        async_processing=True,
                     )
-                except Exception as exc:
-                    st.error(f"Could not add video clip: {exc}")
-                finally:
-                    if os.path.exists(tmp_vid_path):
-                        os.remove(tmp_vid_path)
+                    if rec_ctx.video_processor:
+                        rec_ctx.video_processor.mirror_preview = rec_mirror
+                        rec_ctx.video_processor.flip_camera_input = rec_flip
+
+                    r_b1, r_b2, r_b3 = st.columns(3)
+                    with r_b1:
+                        if st.button("Start Recording", use_container_width=True, disabled=not rec_ctx.state.playing):
+                            if rec_ctx.video_processor:
+                                rec_ctx.video_processor.start_recording()
+                    with r_b2:
+                        if st.button("Stop Recording", use_container_width=True, disabled=not rec_ctx.state.playing):
+                            if rec_ctx.video_processor:
+                                rec_ctx.video_processor.stop_recording()
+                    with r_b3:
+                        if st.button("Clear Clip", use_container_width=True, disabled=not rec_ctx.state.playing):
+                            if rec_ctx.video_processor:
+                                rec_ctx.video_processor.clear_recording()
+
+                    @st.fragment(run_every=0.8 if (rec_ctx and rec_ctx.state.playing) else None)
+                    def _render_recorder_status():
+                        if rec_ctx and rec_ctx.video_processor:
+                            fr, ts, is_rec = rec_ctx.video_processor.snapshot()
+                            if is_rec:
+                                dur = (ts[-1] - ts[0]) if len(ts) >= 2 else 0.0
+                                st.info(f"Recording live... {len(fr)} frames ({dur:.1f}s)")
+                            elif fr:
+                                dur = (ts[-1] - ts[0]) if len(ts) >= 2 else 0.0
+                                seq_tmp = np.stack(fr).astype(np.float32)
+                                l_rate = float(seq_tmp[:, 1631].mean())
+                                r_rate = float(seq_tmp[:, 1632].mean())
+                                st.success(
+                                    f"Captured {len(fr)} frames ({dur:.1f}s) · Left hand: {l_rate:.0%} · Right hand: {r_rate:.0%}"
+                                )
+                            else:
+                                st.caption("Click **START** above, then **Start Recording**, perform the sign clearly, and click **Stop Recording**.")
+
+                    _render_recorder_status()
+
+                    if st.button(
+                        "Save Recorded Clip to Dataset",
+                        type="primary",
+                        use_container_width=True,
+                        disabled=not in_gloss.strip(),
+                    ):
+                        if not (rec_ctx and rec_ctx.video_processor):
+                            st.error("Start the webcam recorder first and record a sign clip.")
+                        else:
+                            rec_ctx.video_processor.stop_recording()
+                            fr, ts, _ = rec_ctx.video_processor.snapshot()
+                            if len(fr) < 8:
+                                st.error(f"Recorded clip is too short ({len(fr)} frames). Record at least 1 second of signing.")
+                            else:
+                                try:
+                                    seq_raw = np.stack(fr).astype(np.float32)
+                                    added = admin_utils.add_labeled_raw_sequence(
+                                        seq=seq_raw,
+                                        timestamps=ts,
+                                        source_label=f"rec_{time.strftime('%Y%m%d_%H%M%S')}.npy",
+                                        gloss_text=in_gloss,
+                                        english_text=in_eng,
+                                        marathi_text=in_mar,
+                                        split_name=target_split,
+                                        base_dir=isl.BASE,
+                                    )
+                                    rec_ctx.video_processor.clear_recording()
+                                    get_isl_split_rows.clear()
+                                    st.success(
+                                        f"Saved `{added['filename']}` to `{target_split}` "
+                                        f"({added['frames']} resampled frames · L:{added['left_hand_detection']:.0%} R:{added['right_hand_detection']:.0%}). "
+                                        f"Go to **Model Training** to run a warm-start fine-tune."
+                                    )
+                                except Exception as exc:
+                                    st.error(f"Could not save recorded clip: {exc}")
 
         with col_add_r:
             st.markdown("#### Custom Uploaded Clips")
@@ -561,10 +739,22 @@ if portal_mode == "Admin Studio":
         col_tr_l, col_tr_r = st.columns([0.95, 1.25], gap="large")
         with col_tr_l:
             st.markdown("#### Training Configuration")
-            tr_epochs = st.slider("Epochs", 5, 100, 70, 5)
+            tr_resume = st.toggle(
+                "Warm-start from best checkpoint (fast fine-tune)",
+                value=ckpt_info["exists"],
+                help="Resumes from existing weights and preserves the best checkpoint unless validation accuracy improves.",
+            )
+            tr_epochs = st.slider("Epochs", 5, 100, 15 if tr_resume else 70, 5)
             tr_batch = st.selectbox("Batch Size", [8, 16, 32], index=1)
-            tr_lr = st.number_input("Peak Learning Rate", min_value=0.0002, max_value=0.01, value=0.0025, step=0.0005, format="%.4f")
-            tr_patience = st.slider("Early Stopping Patience", 8, 35, 22, 2)
+            tr_lr = st.number_input(
+                "Peak Learning Rate",
+                min_value=0.0002,
+                max_value=0.01,
+                value=0.0008 if tr_resume else 0.0025,
+                step=0.0002,
+                format="%.4f",
+            )
+            tr_patience = st.slider("Early Stopping Patience", 6, 35, 10 if tr_resume else 22, 2)
 
             b_col1, b_col2 = st.columns(2)
             with b_col1:
@@ -581,6 +771,7 @@ if portal_mode == "Admin Studio":
                             lr=tr_lr,
                             patience=tr_patience,
                             dataset_dir=isl.BASE,
+                            resume_from_best=tr_resume,
                         )
                         st.success(f"Training started in background (PID {pid}).")
                         st.rerun()

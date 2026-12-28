@@ -167,6 +167,49 @@ def extract_view_invariant_features(
     return np.concatenate([core, vel, flags], axis=-1).astype(np.float32)
 
 
+_POSE_MIRROR_PAIRS = (
+    (1, 4), (2, 5), (3, 6), (7, 8), (9, 10),
+    (11, 12), (13, 14), (15, 16), (17, 18), (19, 20), (21, 22),
+    (23, 24), (25, 26), (27, 28), (29, 30), (31, 32),
+)
+
+
+def mirror_raw_sequence(seq: np.ndarray) -> np.ndarray:
+    """Horizontally mirror a (T, 1633) MediaPipe Holistic sequence (x -> 1 - x, swap L/R)."""
+    if len(seq) == 0:
+        return seq.copy()
+    out = np.asarray(seq, dtype=np.float32).copy()
+
+    pose_ok = out[:, 1629] > 0.5
+    if np.any(pose_ok):
+        pose = out[pose_ok, :99].reshape(-1, 33, 3)
+        pose[:, :, 0] = 1.0 - pose[:, :, 0]
+        for l_idx, r_idx in _POSE_MIRROR_PAIRS:
+            tmp = pose[:, l_idx, :].copy()
+            pose[:, l_idx, :] = pose[:, r_idx, :]
+            pose[:, r_idx, :] = tmp
+        out[pose_ok, :99] = pose.reshape(-1, 99)
+
+    face_ok = out[:, 1630] > 0.5
+    if np.any(face_ok):
+        out[face_ok, 99:1503:3] = 1.0 - out[face_ok, 99:1503:3]
+
+    lh = out[:, 1503:1566].copy()
+    rh = out[:, 1566:1629].copy()
+    lh_ok = out[:, 1631] > 0.5
+    rh_ok = out[:, 1632] > 0.5
+    if np.any(lh_ok):
+        lh[lh_ok, 0::3] = 1.0 - lh[lh_ok, 0::3]
+    if np.any(rh_ok):
+        rh[rh_ok, 0::3] = 1.0 - rh[rh_ok, 0::3]
+
+    out[:, 1503:1566] = rh
+    out[:, 1566:1629] = lh
+    out[:, 1631] = rh_ok.astype(np.float32)
+    out[:, 1632] = lh_ok.astype(np.float32)
+    return out
+
+
 def _build_backbone(inputs, reg):
     frame_mask = layers.Lambda(
         lambda x: tf.reduce_any(tf.not_equal(x, 0.0), axis=-1),

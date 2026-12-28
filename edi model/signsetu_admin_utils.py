@@ -187,16 +187,16 @@ def _next_custom_filename(seq_dir: Path) -> str:
     return f"custom_{max_num + 1:04d}.npy"
 
 
-def add_labeled_video_sample(
-    video_path: str,
-    original_name: str,
+def _register_sequence_sample(
+    seq: np.ndarray,
+    video_label: str,
     gloss_text: str,
     english_text: str,
     marathi_text: str = "",
     split_name: str = "train",
     base_dir: str = isl.BASE,
 ) -> dict:
-    """Extract landmarks from an uploaded video, validate, save .npy, and register CSV rows."""
+    """Validate a (T, 1633) sequence, save custom_XXXX.npy, and register CSV + vocab."""
     if split_name not in ("train", "validation", "test"):
         raise ValueError(f"Unsupported split: {split_name}")
 
@@ -206,10 +206,12 @@ def add_labeled_video_sample(
     english_clean = (english_text or gloss_clean).strip()
     marathi_clean = (marathi_text or "").strip()
 
-    seq = isl.extract_landmarks_from_video(video_path, normalize_fps=True)
-    if len(seq) < 8:
-        raise ValueError(f"Video too short ({len(seq)} frames). Need at least 8 frames.")
-    pose_rate = float(seq[:, 1629].mean())
+    seq_arr = np.asarray(seq, dtype=np.float32)
+    if seq_arr.ndim != 2 or seq_arr.shape[1] != 1633:
+        raise ValueError(f"Expected (T, 1633) landmarks, got {seq_arr.shape}.")
+    if len(seq_arr) < 8:
+        raise ValueError(f"Clip too short ({len(seq_arr)} frames). Need at least 8 frames.")
+    pose_rate = float(seq_arr[:, 1629].mean())
     if pose_rate < 0.15:
         raise ValueError(f"Upper-body pose barely detected ({pose_rate:.0%}).")
 
@@ -218,21 +220,21 @@ def add_labeled_video_sample(
     seq_dir.mkdir(parents=True, exist_ok=True)
     dst_name = _next_custom_filename(seq_dir)
     tmp_npy = seq_dir / f".tmp_{dst_name}"
-    np.save(tmp_npy, seq.astype(np.float32))
+    np.save(tmp_npy, seq_arr)
     os.replace(tmp_npy, seq_dir / dst_name)
 
     row = {
         "filename": dst_name,
         "source": "custom",
-        "video": f"custom/{original_name}",
+        "video": video_label,
         "sentence_id": f"custom_{gloss_clean.replace(' ', '_')[:32]}",
         "english": english_clean,
         "marathi": marathi_clean,
         "gloss": gloss_clean,
-        "frames": int(len(seq)),
-        "features": int(seq.shape[1]),
-        "left_hand_detection": round(float(seq[:, 1631].mean()), 4),
-        "right_hand_detection": round(float(seq[:, 1632].mean()), 4),
+        "frames": int(len(seq_arr)),
+        "features": int(seq_arr.shape[1]),
+        "left_hand_detection": round(float(seq_arr[:, 1631].mean()), 4),
+        "right_hand_detection": round(float(seq_arr[:, 1632].mean()), 4),
     }
 
     for target_csv in ("metadata.csv", f"{split_name}.csv"):
@@ -246,6 +248,53 @@ def add_labeled_video_sample(
     vocab_size = rebuild_gloss_vocabulary(base_dir)
     row["vocab_size"] = vocab_size
     return row
+
+
+def add_labeled_video_sample(
+    video_path: str,
+    original_name: str,
+    gloss_text: str,
+    english_text: str,
+    marathi_text: str = "",
+    split_name: str = "train",
+    base_dir: str = isl.BASE,
+) -> dict:
+    """Extract landmarks from an uploaded video, validate, save .npy, and register CSV rows."""
+    seq = isl.extract_landmarks_from_video(video_path, normalize_fps=True)
+    return _register_sequence_sample(
+        seq=seq,
+        video_label=f"custom/{original_name}",
+        gloss_text=gloss_text,
+        english_text=english_text,
+        marathi_text=marathi_text,
+        split_name=split_name,
+        base_dir=base_dir,
+    )
+
+
+def add_labeled_raw_sequence(
+    seq: np.ndarray,
+    timestamps: list[float] | None,
+    source_label: str,
+    gloss_text: str,
+    english_text: str,
+    marathi_text: str = "",
+    split_name: str = "train",
+    base_dir: str = isl.BASE,
+) -> dict:
+    """Resample a live webcam raw (T, 1633) sequence to ~30 FPS and register it for training."""
+    seq_arr = np.asarray(seq, dtype=np.float32)
+    if timestamps is not None and len(timestamps) == len(seq_arr) and len(seq_arr) >= 8:
+        seq_arr = isl.resample_raw_sequence(seq_arr, timestamps=timestamps, target_fps=30.0)
+    return _register_sequence_sample(
+        seq=seq_arr,
+        video_label=f"webcam/{source_label}",
+        gloss_text=gloss_text,
+        english_text=english_text,
+        marathi_text=marathi_text,
+        split_name=split_name,
+        base_dir=base_dir,
+    )
 
 
 def delete_custom_sample(filename: str, base_dir: str = isl.BASE) -> bool:
@@ -314,6 +363,7 @@ def start_training_job(
     lr: float = 0.0025,
     patience: int = 22,
     dataset_dir: str = isl.BASE,
+    resume_from_best: bool = True,
 ) -> int:
     """Launch signsetu_isl_train_v3_cpu.py in the background and return its PID."""
     existing = get_running_train_pid()
@@ -324,7 +374,8 @@ def start_training_job(
     log_f = open(TRAIN_LOG_PATH, "w", encoding="utf-8")
     log_f.write(
         f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Starting training: "
-        f"dataset={dataset_dir}, epochs={epochs}, batch_size={batch_size}, lr={lr}, patience={patience}\n"
+        f"dataset={dataset_dir}, epochs={epochs}, batch_size={batch_size}, lr={lr}, "
+        f"patience={patience}, resume={resume_from_best}\n"
     )
     log_f.flush()
 
@@ -343,6 +394,8 @@ def start_training_job(
         "--patience",
         str(int(patience)),
     ]
+    if resume_from_best:
+        cmd.append("--resume")
     try:
         proc = subprocess.Popen(
             cmd,

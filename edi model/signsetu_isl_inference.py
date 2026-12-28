@@ -14,6 +14,7 @@ from signsetu_isl_model import (
     build_isl_multitask_model,
     extract_view_invariant_features,
     get_output_length,
+    mirror_raw_sequence,
 )
 from signsetu_isl_prepare_v3_splits import normalize_gloss_text
 from signsetu_isl_train_v3_cpu import (
@@ -357,7 +358,14 @@ def _predict_from_raw_1633(
         match_type = "none"
         overlap = 0.0
 
-    low_confidence = (match_type != "exact") and (hybrid_conf < 0.20)
+    ctc_set = set(ctc_tokens)
+    hyb_set = set(hybrid_gloss.split())
+    ctc_overlap = (len(ctc_set & hyb_set) / max(len(ctc_set), 1)) if ctc_set else 0.0
+
+    # Flag uncertain non-exact predictions: either low hybrid posterior (<0.25)
+    # or zero word overlap with a non-empty CTC beam under moderate confidence (<0.45).
+    ctc_disagrees = bool(ctc_set) and (ctc_overlap == 0.0) and (hybrid_conf < 0.45)
+    low_confidence = (match_type != "exact") and (hybrid_conf < 0.25 or ctc_disagrees)
 
     return {
         "gloss": gloss,
@@ -367,6 +375,7 @@ def _predict_from_raw_1633(
         "marathi": match_info["marathi"] if match_info else "",
         "match_type": match_type,
         "match_overlap": float(overlap),
+        "ctc_overlap": float(ctc_overlap),
         "confidence": float(hybrid_conf),
         "low_confidence": bool(low_confidence),
         "top_candidates": top_candidates,
