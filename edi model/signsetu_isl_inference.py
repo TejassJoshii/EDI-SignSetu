@@ -116,6 +116,14 @@ def resample_raw_sequence(
         t_v = t[valid_mask]
         seq_v = seq[valid_mask, s_col:e_col]
         out_valid = out[:, flag_col] > 0.5
+        # Bridge brief interior motion-blur dropouts (<= 5 resampled frames) smoothly.
+        valid_indices = np.where(out_valid)[0]
+        if len(valid_indices) >= 2:
+            for k in range(len(valid_indices) - 1):
+                gap = int(valid_indices[k + 1] - valid_indices[k] - 1)
+                if 0 < gap <= 5:
+                    out_valid[valid_indices[k] + 1:valid_indices[k + 1]] = True
+                    out[valid_indices[k] + 1:valid_indices[k + 1], flag_col] = 1.0
         for d in range(e_col - s_col):
             interp_vals = np.interp(t_grid, t_v, seq_v[:, d]).astype(np.float32)
             out[out_valid, s_col + d] = interp_vals[out_valid]

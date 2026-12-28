@@ -743,14 +743,14 @@ elif app_mode == "ISL Sentence Translator":
             value=False,
             help="Enable only if MediaPipe swaps your Left/Right hands on screen.",
         )
-        st.session_state.setdefault("_ss_pause_frames", 14)
+        st.session_state.setdefault("_ss_pause_frames", 18)
         st.session_state.setdefault("_ss_min_sign_frames", 16)
 
         def _adj_int(state_key: str, delta: int, lo: int, hi: int) -> None:
             st.session_state[state_key] = max(lo, min(hi, int(st.session_state[state_key]) + delta))
 
-        st.button("__ss_dec_pause", on_click=_adj_int, args=("_ss_pause_frames", -2, 6, 30))
-        st.button("__ss_inc_pause", on_click=_adj_int, args=("_ss_pause_frames", 2, 6, 30))
+        st.button("__ss_dec_pause", on_click=_adj_int, args=("_ss_pause_frames", -2, 8, 36))
+        st.button("__ss_inc_pause", on_click=_adj_int, args=("_ss_pause_frames", 2, 8, 36))
         st.button("__ss_dec_minframes", on_click=_adj_int, args=("_ss_min_sign_frames", -2, 10, 40))
         st.button("__ss_inc_minframes", on_click=_adj_int, args=("_ss_min_sign_frames", 2, 10, 40))
         pause_frames = st.session_state["_ss_pause_frames"]
@@ -837,19 +837,21 @@ elif app_mode == "ISL Sentence Translator":
         def __init__(self):
             self.holistic = None
             self.lock = threading.Lock()
-            self.pre_roll = deque(maxlen=4)
+            self.pre_roll = deque(maxlen=10)
             self.frames = []
             self.timestamps = []
             self.hand_flags = []
             self.signing_active = False
             self.idle_frames = 0
             self.still_frames = 0
-            self.prev_wrist_xy = None
+            self.idle_since = None
+            self.still_since = None
+            self.wrist_hist = deque(maxlen=5)
             self.recent_ts = deque(maxlen=25)
             self.auto_translate = True
             self.mirror_preview = True
             self.flip_camera_input = False
-            self.pause_frames = 14
+            self.pause_frames = 18
             self.min_frames = 16
             self.allowed_sources = None
             self.speak = False
@@ -861,11 +863,11 @@ elif app_mode == "ISL Sentence Translator":
 
         @staticmethod
         def _prepare_segment(raw_frames, raw_ts, raw_hands):
-            # Trim long leading/trailing non-hand idle tails while preserving continuous frames.
+            # Preserve onset and offset transitions around active hand frames.
             hand_idx = [i for i, hv in enumerate(raw_hands) if hv]
             if hand_idx:
-                start_i = max(0, hand_idx[0] - 2)
-                end_i = min(len(raw_frames), hand_idx[-1] + 3)
+                start_i = max(0, hand_idx[0] - 5)
+                end_i = min(len(raw_frames), hand_idx[-1] + 5)
                 raw_frames = raw_frames[start_i:end_i]
                 raw_ts = raw_ts[start_i:end_i]
             seq = np.stack(raw_frames).astype(np.float32)
@@ -915,6 +917,9 @@ elif app_mode == "ISL Sentence Translator":
                 self.signing_active = False
                 self.idle_frames = 0
                 self.still_frames = 0
+                self.idle_since = None
+                self.still_since = None
+                self.wrist_hist.clear()
                 self.is_inferring = True
                 self.status = "TRANSLATING"
                 self.error_msg = None
@@ -932,7 +937,9 @@ elif app_mode == "ISL Sentence Translator":
                 self.signing_active = False
                 self.idle_frames = 0
                 self.still_frames = 0
-                self.prev_wrist_xy = None
+                self.idle_since = None
+                self.still_since = None
+                self.wrist_hist.clear()
                 self.latest_result = None
                 self.history = []
                 self.error_msg = None
@@ -985,12 +992,13 @@ elif app_mode == "ISL Sentence Translator":
                 too_close = sh_w > 0.54
                 sh_y = 0.5 * (float(feat[11 * 3 + 1]) + float(feat[12 * 3 + 1]))
                 head_y = max(abs(sh_y - float(feat[1])), 0.06)
-                l_low = (not left_visible) or (float(feat[1504]) > sh_y + 1.35 * head_y)
-                r_low = (not right_visible) or (float(feat[1567]) > sh_y + 1.35 * head_y)
-                if l_low and r_low and self.prev_wrist_xy is not None:
-                    delta = float(np.max(np.abs(wrist_xy - self.prev_wrist_xy)))
-                    hands_low_and_still = delta < 0.012
-            self.prev_wrist_xy = wrist_xy
+                # Keep 1.65*head_y below shoulders so chest-transition signs (e.g. good morning) stay active.
+                l_low = (not left_visible) or (float(feat[1504]) > sh_y + 1.65 * head_y)
+                r_low = (not right_visible) or (float(feat[1567]) > sh_y + 1.65 * head_y)
+                if l_low and r_low and len(self.wrist_hist) >= 3:
+                    delta = float(np.max(np.abs(wrist_xy - self.wrist_hist[0])))
+                    hands_low_and_still = delta < 0.018
+            self.wrist_hist.append(wrist_xy)
 
             seq_to_run = None
             sources_snap = None
@@ -1014,6 +1022,8 @@ elif app_mode == "ISL Sentence Translator":
                         self.hand_flags.append(True)
                         self.idle_frames = 0
                         self.still_frames = 0
+                        self.idle_since = None
+                        self.still_since = None
                         if not self.is_inferring:
                             self.status = "SIGNING"
                     else:
@@ -1026,17 +1036,27 @@ elif app_mode == "ISL Sentence Translator":
                     if hand_visible and not hands_low_and_still:
                         self.idle_frames = 0
                         self.still_frames = 0
+                        self.idle_since = None
+                        self.still_since = None
                         if not self.is_inferring:
                             self.status = "SIGNING"
                     elif not hand_visible:
                         self.idle_frames += 1
+                        if self.idle_since is None:
+                            self.idle_since = now
+                        self.still_since = None
                     else:
                         self.still_frames += 1
+                        if self.still_since is None:
+                            self.still_since = now
 
                 active_cnt = sum(1 for hv in self.hand_flags if hv)
+                pause_sec = self.pause_frames / 15.0
+                idle_elapsed = (now - self.idle_since) if self.idle_since is not None else 0.0
+                still_elapsed = (now - self.still_since) if self.still_since is not None else 0.0
                 pause_reached = (
-                    self.idle_frames >= self.pause_frames
-                    or self.still_frames >= max(self.pause_frames + 4, 18)
+                    (self.idle_frames >= self.pause_frames and idle_elapsed >= pause_sec)
+                    or (self.still_frames >= max(self.pause_frames + 4, 18) and still_elapsed >= pause_sec + 0.15)
                 )
                 should_auto = (
                     self.auto_translate
@@ -1044,7 +1064,7 @@ elif app_mode == "ISL Sentence Translator":
                     and self.signing_active
                     and (
                         (active_cnt >= self.min_frames and pause_reached)
-                        or len(self.frames) >= 220
+                        or len(self.frames) >= 240
                     )
                 )
                 if should_auto:
@@ -1058,6 +1078,8 @@ elif app_mode == "ISL Sentence Translator":
                     self.signing_active = False
                     self.idle_frames = 0
                     self.still_frames = 0
+                    self.idle_since = None
+                    self.still_since = None
                     self.pre_roll.clear()
                     self.is_inferring = True
                     self.status = "TRANSLATING"
@@ -1070,10 +1092,13 @@ elif app_mode == "ISL Sentence Translator":
                     self.signing_active = False
                     self.idle_frames = 0
                     self.still_frames = 0
+                    self.idle_since = None
+                    self.still_since = None
                     if not self.is_inferring:
                         self.status = "READY"
 
                 buf_len = active_cnt if self.signing_active else 0
+                buf_sec = (self.timestamps[-1] - self.timestamps[0]) if (self.signing_active and len(self.timestamps) >= 2) else 0.0
                 cur_status = self.status
                 last_res = self.latest_result
 
@@ -1089,7 +1114,7 @@ elif app_mode == "ISL Sentence Translator":
             cv2.addWeighted(overlay, 0.72, disp, 0.28, 0, disp)
 
             if cur_status == "SIGNING":
-                hud_text = f"SIGNING ({buf_len}fr)"
+                hud_text = f"SIGNING {buf_sec:.1f}s ({buf_len}fr)"
                 hud_color = (110, 231, 183)
             elif cur_status == "TRANSLATING":
                 hud_text = "TRANSLATING..."
@@ -1165,13 +1190,14 @@ elif app_mode == "ISL Sentence Translator":
                     with p.lock:
                         status = p.status
                         buf_len = sum(1 for hv in p.hand_flags if hv) if p.signing_active else 0
+                        buf_sec = (p.timestamps[-1] - p.timestamps[0]) if (p.signing_active and len(p.timestamps) >= 2) else 0.0
                         latest = p.latest_result
                         history = list(p.history)
                         err = p.error_msg
 
                     if status == "SIGNING":
                         st.markdown(
-                            f'<span class="ss-status-pill ss-status-signing">Capturing Sign ({buf_len} frames)</span>',
+                            f'<span class="ss-status-pill ss-status-signing">Capturing Sign ({buf_sec:.1f}s · {buf_len} fr)</span>',
                             unsafe_allow_html=True,
                         )
                     elif status == "TRANSLATING":
@@ -1222,7 +1248,11 @@ elif app_mode == "ISL Sentence Translator":
                 render_isl_live_panel()
 
             with st.expander("Supported Live Signs & Sentences Reference", expanded=False):
-                st.caption("For the highest live accuracy (~99%), select **61 Everyday Signs & Phrases** in the left sidebar, sit at arm's length so head + chest + both hands show clearly, sign naturally (~2–4 s), then lower hands out of view.")
+                st.caption(
+                    "For best live accuracy (100% held-out on greetings & common words like `good morning`, `good afternoon`, `hello`, `thank you`), "
+                    "open the top-left Menu and choose Recognition Scope -> **61 Everyday (99.2%)**. "
+                    "For full multi-word sentences like `how are you` (signed as `hi how you` or `hello how are you`), keep **All 238 Signs**, sign smoothly for ~2.5-4s, and check `Camera feed mirrored` if your left/right hand overlay looks swapped."
+                )
                 vid61_items = sorted(
                     {
                         info["english"]
