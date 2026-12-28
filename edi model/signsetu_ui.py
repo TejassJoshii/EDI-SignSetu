@@ -15,16 +15,16 @@ def get_signsetu_css() -> str:
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
-    --ss-bg: #050814;
-    --ss-surface: rgba(13, 20, 38, 0.70);
-    --ss-surface-strong: rgba(15, 23, 42, 0.88);
-    --ss-border: rgba(148, 163, 184, 0.16);
-    --ss-border-glow: rgba(56, 189, 248, 0.42);
-    --ss-emerald: #34d399;
-    --ss-cyan: #38bdf8;
+    --ss-bg: #070514;
+    --ss-surface: rgba(17, 13, 38, 0.72);
+    --ss-surface-strong: rgba(20, 15, 44, 0.88);
+    --ss-border: rgba(167, 139, 250, 0.18);
+    --ss-border-glow: rgba(192, 132, 252, 0.45);
+    --ss-emerald: #a855f7;
+    --ss-cyan: #c084fc;
     --ss-indigo: #818cf8;
     --ss-text: #f8fafc;
-    --ss-muted: #94a3b8;
+    --ss-muted: #a5b4fc;
 }
 
 @keyframes ssShine {
@@ -55,8 +55,8 @@ def get_signsetu_css() -> str:
 }
 
 @keyframes ssPulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
-    50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.48); }
+    50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
 }
 
 /* Global Obsidian Base - lets fixed WebGL2 DarkVeil shine cleanly beneath cards */
@@ -118,8 +118,8 @@ div:has(> iframe[height="0"]) {
     pointer-events: none !important;
     overflow: hidden !important;
     background:
-        radial-gradient(ellipse 75% 55% at 50% 10%, rgba(16, 185, 129, 0.10), transparent 72%),
-        #050814;
+        radial-gradient(ellipse 75% 55% at 50% 10%, rgba(107, 18, 255, 0.16), transparent 72%),
+        #070514;
 }
 
 #ss-darkveil-root .dark-veil-canvas {
@@ -166,33 +166,33 @@ div:has(> iframe[height="0"]) {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.14), transparent 55%),
-        linear-gradient(135deg, rgba(13, 22, 44, 0.80) 0%, rgba(15, 23, 42, 0.76) 50%, rgba(6, 78, 59, 0.50) 100%);
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.82) 0%, rgba(28, 19, 60, 0.78) 52%, rgba(91, 33, 182, 0.50) 100%);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(52, 211, 153, 0.30);
+    border: 1px solid rgba(168, 85, 247, 0.34);
     border-radius: 22px;
     padding: 1.45rem 1.75rem;
     margin-bottom: 1.3rem;
     color: #f8fafc;
     box-shadow:
-        0 18px 45px rgba(2, 6, 23, 0.45),
+        0 18px 45px rgba(4, 2, 18, 0.50),
         inset 0 1px 0 rgba(255, 255, 255, 0.10);
     animation: ssFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ss-hero-locked {
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(129, 140, 248, 0.18), transparent 55%),
-        linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(49, 46, 129, 0.68) 55%, rgba(15, 23, 42, 0.84) 100%);
-    border-color: rgba(129, 140, 248, 0.36);
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(139, 92, 246, 0.20), transparent 55%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.84) 0%, rgba(55, 34, 118, 0.70) 55%, rgba(16, 12, 42, 0.86) 100%);
+    border-color: rgba(167, 139, 250, 0.40);
 }
 
 .ss-hero-admin {
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.16), transparent 55%),
-        linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(30, 27, 75, 0.72) 55%, rgba(15, 118, 110, 0.58) 100%);
-    border-color: rgba(56, 189, 248, 0.34);
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(192, 132, 252, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.84) 0%, rgba(49, 46, 129, 0.72) 52%, rgba(126, 34, 206, 0.56) 100%);
+    border-color: rgba(192, 132, 252, 0.38);
 }
 
 .ss-hero-title {
@@ -203,7 +203,7 @@ div:has(> iframe[height="0"]) {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    background: linear-gradient(110deg, #ffffff 25%, #6ee7b7 45%, #7dd3fc 60%, #ffffff 80%);
+    background: linear-gradient(110deg, #ffffff 25%, #e9d5ff 45%, #c084fc 60%, #ffffff 80%);
     background-size: 240% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -248,13 +248,13 @@ div:has(> iframe[height="0"]) {
 
 .ss-badge:hover {
     transform: translateY(-2px);
-    border-color: rgba(56, 189, 248, 0.55);
+    border-color: rgba(192, 132, 252, 0.60);
 }
 
 .ss-badge-green {
-    background: rgba(16, 185, 129, 0.14);
-    border-color: rgba(52, 211, 153, 0.48);
-    color: #6ee7b7;
+    background: rgba(139, 92, 246, 0.18);
+    border-color: rgba(192, 132, 252, 0.50);
+    color: #e9d5ff;
 }
 
 /* Segmented Frosted Pill Tabs */
@@ -287,10 +287,10 @@ div:has(> iframe[height="0"]) {
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.20)) !important;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(192, 132, 252, 0.20)) !important;
     color: #ffffff !important;
-    border: 1px solid rgba(52, 211, 153, 0.44) !important;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.16) !important;
+    border: 1px solid rgba(192, 132, 252, 0.48) !important;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.20) !important;
 }
 
 .stTabs [data-baseweb="tab-highlight"],
@@ -303,24 +303,24 @@ div:has(> iframe[height="0"]) {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.13), transparent 58%),
-        linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(10, 16, 32, 0.84));
+        radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.15), transparent 58%),
+        linear-gradient(180deg, rgba(17, 13, 38, 0.80), rgba(10, 7, 24, 0.86));
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(148, 163, 184, 0.20);
+    border: 1px solid rgba(167, 139, 250, 0.22);
     border-radius: 18px;
     padding: 1.35rem 1.45rem;
     color: #f8fafc;
     margin-bottom: 0.95rem;
     box-shadow:
-        0 14px 36px rgba(2, 6, 23, 0.38),
+        0 14px 36px rgba(4, 2, 18, 0.42),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
     animation: ssFadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ss-card:hover {
-    border-color: rgba(56, 189, 248, 0.38);
+    border-color: rgba(192, 132, 252, 0.44);
 }
 
 .ss-card-label {
@@ -344,7 +344,7 @@ div:has(> iframe[height="0"]) {
 .ss-marathi {
     font-size: 1.18rem;
     font-weight: 600;
-    color: #6ee7b7;
+    color: #d8b4fe;
     margin-bottom: 0.85rem;
 }
 
@@ -357,9 +357,9 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-gloss-pill {
-    background: rgba(56, 189, 248, 0.13);
-    border: 1px solid rgba(56, 189, 248, 0.36);
-    color: #7dd3fc;
+    background: rgba(139, 92, 246, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.40);
+    color: #ddd6fe;
     padding: 0.22rem 0.65rem;
     border-radius: 9px;
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -371,7 +371,7 @@ div:has(> iframe[height="0"]) {
 
 .ss-gloss-pill:hover {
     transform: translateY(-2px) scale(1.03);
-    background: rgba(56, 189, 248, 0.22);
+    background: rgba(168, 85, 247, 0.26);
 }
 
 .ss-meta-grid {
@@ -391,7 +391,7 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-meta-box:hover {
-    border-color: rgba(52, 211, 153, 0.42);
+    border-color: rgba(192, 132, 252, 0.48);
     transform: translateY(-2px);
 }
 
@@ -421,9 +421,9 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-status-signing {
-    background: rgba(16, 185, 129, 0.18);
-    border: 1px solid rgba(52, 211, 153, 0.52);
-    color: #6ee7b7;
+    background: rgba(139, 92, 246, 0.22);
+    border: 1px solid rgba(192, 132, 252, 0.55);
+    color: #e9d5ff;
     animation: ssPulseGlow 1.8s infinite;
 }
 
@@ -441,9 +441,9 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-history-item {
-    background: rgba(15, 23, 42, 0.66);
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    border-left: 3px solid #34d399;
+    background: rgba(17, 13, 38, 0.68);
+    border: 1px solid rgba(167, 139, 250, 0.16);
+    border-left: 3px solid #a855f7;
     border-radius: 12px;
     padding: 0.62rem 0.9rem;
     margin-bottom: 0.5rem;
@@ -466,10 +466,10 @@ div:has(> iframe[height="0"]) {
 .stFormSubmitButton > button[kind="primary"],
 button[data-testid="stBaseButton-primary"],
 button[data-testid="stBaseButton-primaryFormSubmit"] {
-    background: linear-gradient(135deg, #059669 0%, #0369a1 100%) !important;
-    border: 1px solid rgba(110, 231, 183, 0.40) !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%) !important;
+    border: 1px solid rgba(192, 132, 252, 0.45) !important;
     color: #ffffff !important;
-    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28) !important;
+    box-shadow: 0 8px 22px rgba(107, 18, 255, 0.30) !important;
 }
 
 .stButton > button[kind="primary"]:hover,
@@ -477,8 +477,8 @@ button[data-testid="stBaseButton-primaryFormSubmit"] {
 button[data-testid="stBaseButton-primary"]:hover,
 button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
     transform: translateY(-2px);
-    background: linear-gradient(135deg, #10b981 0%, #0284c7 100%) !important;
-    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36) !important;
+    background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%) !important;
+    box-shadow: 0 12px 28px rgba(139, 92, 246, 0.42) !important;
 }
 
 .stButton > button[kind="secondary"],
@@ -486,8 +486,8 @@ button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
 button[data-testid="stBaseButton-secondary"],
 button[data-testid="stBaseButton-secondaryFormSubmit"],
 .stDownloadButton > button {
-    background: rgba(15, 23, 42, 0.72) !important;
-    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    background: rgba(17, 13, 38, 0.72) !important;
+    border: 1px solid rgba(167, 139, 250, 0.25) !important;
     color: #e2e8f0 !important;
     backdrop-filter: blur(10px);
 }
@@ -498,16 +498,16 @@ button[data-testid="stBaseButton-secondary"]:hover,
 button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .stDownloadButton > button:hover {
     transform: translateY(-1px);
-    border-color: rgba(56, 189, 248, 0.5) !important;
+    border-color: rgba(192, 132, 252, 0.58) !important;
     color: #ffffff !important;
 }
 
 [data-testid="stMetric"] {
     background:
-        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.12), transparent 60%),
-        rgba(13, 20, 38, 0.74) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
-    border-top: 2px solid rgba(52, 211, 153, 0.55) !important;
+        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.14), transparent 60%),
+        rgba(17, 13, 38, 0.76) !important;
+    border: 1px solid rgba(167, 139, 250, 0.20) !important;
+    border-top: 2px solid rgba(168, 85, 247, 0.65) !important;
     border-radius: 14px !important;
     padding: 0.85rem 1rem !important;
     backdrop-filter: blur(14px);
@@ -747,12 +747,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-panel-item:hover {
-    color: var(--sm-accent, #34d399);
+    color: var(--sm-accent, #a855f7);
     transform: translateX(4px);
 }
 
 .ss-staggered-nav .sm-panel-item[data-active="true"] {
-    color: var(--sm-accent, #34d399);
+    color: var(--sm-accent, #a855f7);
 }
 
 .ss-staggered-nav .sm-panel-item::after {
@@ -764,7 +764,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.82rem;
     font-weight: 600;
-    color: var(--sm-accent, #34d399);
+    color: var(--sm-accent, #a855f7);
     letter-spacing: 0.04em;
     pointer-events: none;
     user-select: none;
@@ -796,7 +796,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--sm-accent, #34d399);
+    color: var(--sm-accent, #a855f7);
 }
 
 .ss-staggered-nav .sm-socials-list {
@@ -817,7 +817,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-socials-link:hover {
-    color: var(--sm-accent, #34d399);
+    color: var(--sm-accent, #a855f7);
 }
 
 @media (max-width: 768px) {
@@ -863,7 +863,7 @@ def _inject_parent_script(script_id: str, script_body: str) -> None:
 
 
 def render_dark_veil(
-    color: str = "#10b981",
+    color: str = "#6b12ff",
     speed: float = 0.55,
     scale: float = 1.05,
     rotation: float = 0.0,
@@ -895,7 +895,7 @@ def render_dark_veil(
         root.id = "ss-darkveil-root";
         root.className = "dark-veil-container";
         root.setAttribute("aria-hidden", "true");
-        root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#050814;";
+        root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#070514;";
         doc.body.insertBefore(root, doc.body.firstChild);
       }
 
@@ -1191,7 +1191,7 @@ void main() {
       };
 
       let s = {
-        color: "#10b981", speed: 0.5, scale: 1.05, rotation: 0, flow: 1.05, warp: 0.1,
+        color: "#6b12ff", speed: 0.5, scale: 1.05, rotation: 0, flow: 1.05, warp: 0.1,
         variation: 2, brightness: 0.82, sheen: 0.35, glow: 0.45, grain: 0.03,
         quality: 0.5, mouseInteraction: true, mouseStrength: 1.0, intro: true,
         fade: 0, opacity: 0.88, lightMode: false, paused: false
@@ -1366,7 +1366,7 @@ void main() {
           const prevQ = s.quality;
           s = Object.assign({}, cfg);
           if (!s.intro || reduce) state.intro = 1;
-          root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#050814;";
+          root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#070514;";
           canvas.style.cssText = "position:absolute;inset:0;display:block;width:100%;height:100%;";
           if (s.quality !== prevQ || view.width !== (window.innerWidth || view.width) || view.height !== (window.innerHeight || view.height)) {
             resize();
@@ -1448,7 +1448,7 @@ def render_staggered_menu(
     active_portal: str,
     active_workspace: str,
     admin_enabled: bool = True,
-    accent_color: str = "#34d399",
+    accent_color: str = "#a855f7",
 ) -> None:
     """
     Mount/sync the React Bits <StaggeredMenu /> (GSAP animated staggered drawer & toggle)
@@ -1512,7 +1512,7 @@ def render_staggered_menu(
         wrapper.id = "ss-staggered-nav";
         wrapper.className = "ss-staggered-nav staggered-menu-wrapper";
         wrapper.setAttribute("data-position", "right");
-        wrapper.style.setProperty("--sm-accent", payload.accentColor || "#34d399");
+        wrapper.style.setProperty("--sm-accent", payload.accentColor || "#a855f7");
 
         const prelayers = doc.createElement("div");
         prelayers.className = "sm-prelayers";
@@ -1759,7 +1759,7 @@ def render_staggered_menu(
       window.__ssStaggeredMenuEngine = {
         update: function (payload) {
           const wrapper = buildShell(payload);
-          wrapper.style.setProperty("--sm-accent", payload.accentColor || "#34d399");
+          wrapper.style.setProperty("--sm-accent", payload.accentColor || "#a855f7");
           const btns = wrapper.querySelectorAll(".sm-panel-item[data-portal]");
           btns.forEach(btn => {
             const p = btn.getAttribute("data-portal");
@@ -1811,7 +1811,7 @@ def render_staggered_menu(
             "activePortal": active_portal,
             "activeWorkspace": active_workspace,
             "accentColor": accent_color,
-            "colors": ["#10b981", "#0ea5e9", "#6366f1"],
+            "colors": ["#c084fc", "#8b5cf6", "#5b21b6"],
         }
     )
     components.html(

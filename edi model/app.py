@@ -82,7 +82,7 @@ def render_speech_button(text: str, key_suffix: str, auto_play: bool = True):
     components.html(
         f"""
         <button id="b_{key_suffix}" style="
-            background:#059669;color:#fff;border:none;border-radius:10px;
+            background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);color:#fff;border:none;border-radius:10px;
             padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;">
             🔊 Speak translation
         </button>
@@ -242,27 +242,27 @@ else:
     speak_on = False
 
 ui.render_dark_veil(
-    color="#6b12ff" if portal_mode == "🔒 Admin Studio" else "#10b981",
+    color="#8b5cf6" if portal_mode == "🔒 Admin Studio" else "#6b12ff",
     speed=0.50,
     scale=1.08,
     flow=1.05,
     warp=0.10,
     variation=3 if portal_mode == "🔒 Admin Studio" else 2,
-    brightness=0.82,
-    sheen=0.35,
-    glow=0.45,
+    brightness=0.86,
+    sheen=0.38,
+    glow=0.48,
     grain=0.03,
     quality=0.5,
     mouse_interaction=True,
     mouse_strength=1.0,
     intro=True,
-    opacity=0.88,
+    opacity=0.90,
 )
 ui.render_staggered_menu(
     active_portal=portal_mode,
     active_workspace=app_mode,
     admin_enabled=os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user",
-    accent_color="#818cf8" if portal_mode == "🔒 Admin Studio" else "#34d399",
+    accent_color="#c084fc" if portal_mode == "🔒 Admin Studio" else "#a855f7",
 )
 
 if portal_mode == "🔒 Admin Studio":
