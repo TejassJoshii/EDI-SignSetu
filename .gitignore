@@ -34,3 +34,8 @@ edi model/unused_archive/old_datasets_and_outputs/
 # Local EDI submission documents
 edi_submission_docs/
 
+# Admin Studio runtime training logs/PID
+edi model/signsetu_isl_checkpoints_v3/admin_train.log
+edi model/signsetu_isl_checkpoints_v3/admin_train.pid
+
+

@@ -35,6 +35,7 @@ except ImportError:
     WEBRTC_AVAILABLE = False
 
 import signsetu as S
+import signsetu_admin_utils as admin_utils
 import signsetu_isl_inference as isl
 
 _DIGIT_MODEL_LOCK = threading.Lock()
@@ -365,17 +366,370 @@ def _draw_holistic_overlay(bgr_img, result):
 
 
 with st.sidebar:
-    st.markdown("### 🤟 SignSetu Controls")
-    app_mode = st.radio(
-        "Workspace",
-        ["ISL Sentence Translator", "Quick Signs (0–10)"],
+    st.markdown("### 🤟 SignSetu Navigation")
+    portal_mode = st.radio(
+        "Interface Mode",
+        ["👤 User Translator", "🛠️ Admin Studio"],
         index=0,
+        help="Switch between the clean User translation interface and the Admin dataset & training studio.",
     )
-    output_mode = st.radio("Output Mode", ["Text on screen", "Text + speech"], horizontal=False)
-    speak_on = output_mode == "Text + speech"
     st.divider()
 
-if app_mode == "ISL Sentence Translator":
+if portal_mode == "👤 User Translator":
+    with st.sidebar:
+        st.markdown("#### Translator Controls")
+        app_mode = st.radio(
+            "Workspace",
+            ["ISL Sentence Translator", "Quick Signs (0–10)"],
+            index=0,
+        )
+        output_mode = st.radio("Output Mode", ["Text on screen", "Text + speech"], horizontal=False)
+        speak_on = output_mode == "Text + speech"
+        st.divider()
+else:
+    app_mode = "Admin Studio"
+    speak_on = False
+
+if portal_mode == "🛠️ Admin Studio":
+    try:
+        with st.spinner("Loading ISL model bundle for Admin Studio..."):
+            bundle = get_isl_bundle()
+    except Exception as e:
+        st.error(f"Could not load ISL model: {e}")
+        st.stop()
+
+    expected_pin = os.environ.get("SIGNSETU_ADMIN_PIN", "").strip()
+    if expected_pin:
+        with st.sidebar:
+            entered_pin = st.text_input("Admin Passcode", type="password")
+        if entered_pin != expected_pin:
+            st.warning("Enter the Admin Passcode in the sidebar to access dataset and training controls.")
+            st.stop()
+
+    meta_df, splits, vocab_map = admin_utils.load_corpus_tables(isl.BASE)
+    ckpt_info = admin_utils.get_checkpoint_info()
+    train_status = admin_utils.read_training_status()
+
+    with st.sidebar:
+        st.markdown("#### Admin Settings")
+        admin_scope = st.radio(
+            "Evaluator Vocabulary Scope",
+            [
+                "All Classes & Sentences",
+                "61 Everyday Signs & Phrases",
+                "177 Sentences Only (ISLVT + CSLRT)",
+            ],
+            index=0,
+        )
+        if admin_scope.startswith("61 "):
+            eval_sources = ("vid61",)
+        elif admin_scope.startswith("177 "):
+            eval_sources = ("islvt", "cslrt")
+        else:
+            eval_sources = None
+        if st.button("♻️ Reload Model & Cache", use_container_width=True):
+            get_isl_bundle.clear()
+            get_isl_split_rows.clear()
+            st.rerun()
+        st.divider()
+        st.caption(f"Dataset dir: `{isl.BASE}`")
+        st.caption(f"Weights: `{os.path.basename(ckpt_info['path'])}` ({ckpt_info['size_mb']} MB)")
+        st.caption(f"Updated: `{ckpt_info['updated']}`")
+
+    st.markdown(
+        f"""
+        <div class="ss-hero" style="background:linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f766e 100%);">
+          <div class="ss-hero-title">🛠️ SignSetu · Admin Studio</div>
+          <div class="ss-hero-sub">Dataset inspection, custom video ingestion, model training &amp; held-out clip evaluation</div>
+          <div class="ss-badges">
+            <span class="ss-badge ss-badge-green">{len(meta_df)} Total Clips</span>
+            <span class="ss-badge">{len(splits['train'])} Train / {len(splits['validation'])} Val / {len(splits['test'])} Test</span>
+            <span class="ss-badge">{int(meta_df['gloss'].nunique()) if not meta_df.empty else 0} Classes &amp; Sentences</span>
+            <span class="ss-badge">{len(vocab_map)} Gloss Tokens</span>
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    tab_ds_stats, tab_add_data, tab_train, tab_ds_eval = st.tabs(
+        ["📊 Dataset Overview", "➕ Add Training Data", "🚀 Model Training", "🧪 Dataset Explorer"]
+    )
+
+    with tab_ds_stats:
+        k1, k2, k3, k4 = st.columns(4)
+        k1.metric("Total Clips", len(meta_df))
+        k2.metric("Train / Val / Test", f"{len(splits['train'])} / {len(splits['validation'])} / {len(splits['test'])}")
+        k3.metric("Unique Signs & Sentences", int(meta_df["gloss"].nunique()) if not meta_df.empty else 0)
+        k4.metric("CTC Vocabulary Tokens", len(vocab_map))
+
+        st.markdown("#### Corpus Source Breakdown")
+        src_rows = admin_utils.compute_source_summary(meta_df, splits)
+        if src_rows:
+            st.dataframe(src_rows, use_container_width=True, hide_index=True)
+
+        st.markdown("#### Class & Sentence Catalog")
+        class_df = admin_utils.compute_class_summary(meta_df, splits)
+        if not class_df.empty:
+            fc1, fc2 = st.columns([2.0, 1.0])
+            with fc1:
+                search_q = st.text_input("Search gloss, English, or Marathi", placeholder="e.g. hello, fever, thank you")
+            with fc2:
+                src_filter = st.selectbox("Filter by source", ["All"] + sorted(meta_df["source"].astype(str).unique().tolist()))
+
+            view_df = class_df.copy()
+            if search_q.strip():
+                q_low = search_q.strip().lower()
+                mask = (
+                    view_df["Gloss"].str.lower().str.contains(q_low, na=False)
+                    | view_df["English"].str.lower().str.contains(q_low, na=False)
+                    | view_df["Marathi"].str.lower().str.contains(q_low, na=False)
+                )
+                view_df = view_df[mask]
+            if src_filter != "All":
+                view_df = view_df[view_df["Sources"].str.contains(src_filter, na=False)]
+
+            st.caption(f"Showing {len(view_df)} of {len(class_df)} classes/sentences")
+            st.dataframe(view_df, use_container_width=True, hide_index=True)
+
+        meta_csv_path = os.path.join(isl.BASE, "metadata.csv")
+        if os.path.exists(meta_csv_path):
+            with open(meta_csv_path, "rb") as mf:
+                st.download_button(
+                    "⬇️ Download metadata.csv",
+                    data=mf.read(),
+                    file_name="metadata.csv",
+                    mime="text/csv",
+                )
+
+    with tab_add_data:
+        col_add_l, col_add_r = st.columns([1.1, 1.0], gap="large")
+        with col_add_l:
+            st.markdown("#### Upload New Labeled ISL Video Clip")
+            existing_glosses = sorted(meta_df["gloss"].dropna().astype(str).unique().tolist()) if not meta_df.empty else []
+            label_mode = st.radio(
+                "Target Sign / Sentence",
+                ["Add clip to existing class", "Create a new sign / sentence"],
+                horizontal=True,
+            )
+
+            if label_mode == "Add clip to existing class" and existing_glosses:
+                sel_gloss = st.selectbox("Select Existing Gloss", existing_glosses)
+                info = bundle["lookup"].get(sel_gloss, {})
+                in_gloss = sel_gloss
+                in_eng = st.text_input("English Translation", value=info.get("english", sel_gloss))
+                in_mar = st.text_input("Marathi Translation (optional)", value=info.get("marathi", ""))
+            else:
+                in_gloss = st.text_input("Gloss Words (lowercase space-separated)", placeholder="e.g. help me please")
+                in_eng = st.text_input("English Translation", placeholder="e.g. please help me")
+                in_mar = st.text_input("Marathi Translation (optional)", placeholder="e.g. कृपया मला मदत करा")
+
+            target_split = st.radio("Assign to Split", ["train", "validation", "test"], horizontal=True, index=0)
+            new_vid = st.file_uploader(
+                "Upload Training Video",
+                type=["mp4", "mov", "avi", "mkv", "webm"],
+                key="admin_add_vid",
+            )
+            add_btn = st.button(
+                "➕ Extract Landmarks & Add Clip",
+                type="primary",
+                use_container_width=True,
+                disabled=(new_vid is None or not in_gloss.strip()),
+            )
+            if add_btn and new_vid is not None:
+                suffix = os.path.splitext(new_vid.name)[1] or ".mp4"
+                with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tf_vid:
+                    tf_vid.write(new_vid.getbuffer())
+                    tmp_vid_path = tf_vid.name
+                try:
+                    with st.spinner("Extracting 1,633-D MediaPipe Holistic landmarks and updating dataset..."):
+                        added = admin_utils.add_labeled_video_sample(
+                            video_path=tmp_vid_path,
+                            original_name=new_vid.name,
+                            gloss_text=in_gloss,
+                            english_text=in_eng,
+                            marathi_text=in_mar,
+                            split_name=target_split,
+                            base_dir=isl.BASE,
+                        )
+                    get_isl_split_rows.clear()
+                    st.success(
+                        f"Added `{added['filename']}` to `{target_split}` "
+                        f"({added['frames']} frames · L:{added['left_hand_detection']:.0%} R:{added['right_hand_detection']:.0%}). "
+                        f"Retrain the model in the **Model Training** tab to learn this sample."
+                    )
+                except Exception as exc:
+                    st.error(f"Could not add video clip: {exc}")
+                finally:
+                    if os.path.exists(tmp_vid_path):
+                        os.remove(tmp_vid_path)
+
+        with col_add_r:
+            st.markdown("#### Custom Uploaded Clips")
+            custom_df = meta_df[meta_df["source"] == "custom"] if not meta_df.empty else pd.DataFrame()
+            if custom_df.empty:
+                st.info("No custom clips added via Admin Studio yet. Upload a clip on the left to expand your dataset.")
+            else:
+                st.dataframe(
+                    custom_df[["filename", "gloss", "english", "frames", "left_hand_detection", "right_hand_detection"]],
+                    use_container_width=True,
+                    hide_index=True,
+                )
+                del_target = st.selectbox("Select custom clip to remove", custom_df["filename"].tolist())
+                if st.button("🗑️ Remove Selected Custom Clip", use_container_width=True):
+                    if admin_utils.delete_custom_sample(del_target, isl.BASE):
+                        get_isl_split_rows.clear()
+                        st.success(f"Removed `{del_target}`.")
+                        st.rerun()
+
+    with tab_train:
+        col_tr_l, col_tr_r = st.columns([0.95, 1.25], gap="large")
+        with col_tr_l:
+            st.markdown("#### Training Configuration")
+            tr_epochs = st.slider("Epochs", 5, 100, 70, 5)
+            tr_batch = st.selectbox("Batch Size", [8, 16, 32], index=1)
+            tr_lr = st.number_input("Peak Learning Rate", min_value=0.0002, max_value=0.01, value=0.0025, step=0.0005, format="%.4f")
+            tr_patience = st.slider("Early Stopping Patience", 8, 35, 22, 2)
+
+            b_col1, b_col2 = st.columns(2)
+            with b_col1:
+                if st.button(
+                    "🚀 Start Training",
+                    type="primary",
+                    use_container_width=True,
+                    disabled=train_status["running"],
+                ):
+                    try:
+                        pid = admin_utils.start_training_job(
+                            epochs=tr_epochs,
+                            batch_size=tr_batch,
+                            lr=tr_lr,
+                            patience=tr_patience,
+                            dataset_dir=isl.BASE,
+                        )
+                        st.success(f"Training started in background (PID {pid}).")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(f"Could not start training: {exc}")
+            with b_col2:
+                if st.button(
+                    "⏹️ Stop Training",
+                    use_container_width=True,
+                    disabled=not train_status["running"],
+                ):
+                    admin_utils.stop_training_job()
+                    st.warning("Stopped active training process.")
+                    st.rerun()
+
+            if st.button("♻️ Reload Latest Checkpoint into App", use_container_width=True):
+                get_isl_bundle.clear()
+                st.success("Cleared cached weights; translator will use the latest checkpoint.")
+
+            st.caption(
+                f"Active checkpoint: `{ckpt_info['path']}`  \n"
+                f"Size: `{ckpt_info['size_mb']} MB` · Saved: `{ckpt_info['updated']}`"
+            )
+
+        with col_tr_r:
+            st.markdown("#### Live Training Monitor")
+
+            @st.fragment(run_every=3.0 if train_status["running"] else None)
+            def render_train_monitor():
+                st_now = admin_utils.read_training_status()
+                if st_now["running"]:
+                    st.markdown(
+                        f'<span class="ss-status-pill ss-status-busy">● Training Running (PID {st_now["pid"]})</span>',
+                        unsafe_allow_html=True,
+                    )
+                    if st_now["max_epochs"] > 0:
+                        st.progress(min(1.0, st_now["latest_epoch"] / st_now["max_epochs"]), text=f"Epoch {st_now['latest_epoch']} / {st_now['max_epochs']}")
+                else:
+                    st.markdown(
+                        '<span class="ss-status-pill ss-status-idle">● Trainer Idle</span>',
+                        unsafe_allow_html=True,
+                    )
+
+                if st_now["epochs"]:
+                    ep_df = pd.DataFrame(st_now["epochs"])
+                    st.line_chart(ep_df.set_index("Epoch")[["Hybrid Acc (%)", "Val WER (%)"]])
+                    st.dataframe(ep_df.tail(10), use_container_width=True, hide_index=True)
+
+                if st_now["tail"]:
+                    st.code(st_now["tail"], language="text")
+                else:
+                    st.info("No Admin training log yet. Click **Start Training** to train on the active dataset.")
+
+            render_train_monitor()
+
+    with tab_ds_eval:
+        col_ds_l, col_ds_r = st.columns([1.0, 1.05], gap="large")
+        with col_ds_l:
+            split_choice = st.radio(
+                "Dataset split",
+                ["validation", "test", "train"],
+                horizontal=True,
+            )
+            rows = get_isl_split_rows(split_choice)
+            src_opts = ["all"] + sorted({r.get("source", "islvt") for r in rows})
+            eval_src_filter = st.selectbox("Filter clips by source", src_opts)
+            if eval_src_filter != "all":
+                rows = [r for r in rows if r.get("source", "islvt") == eval_src_filter]
+
+            if not rows:
+                st.warning(f"No matching rows found in {split_choice}.csv")
+                row = None
+                run_ds = False
+            else:
+                idx = st.selectbox(
+                    "Choose an ISL clip",
+                    range(len(rows)),
+                    format_func=lambda i: f"{rows[i]['filename']} — {rows[i]['english']} ({rows[i]['video']})",
+                )
+                row = rows[idx]
+                st.caption(f"Source: `{row.get('source', 'islvt')}` · Video: `{row['video']}` · Frames: `{row['frames']}`")
+                run_ds = st.button("Translate ISL Clip", type="primary", use_container_width=True, key="isl_dataset_btn")
+
+        with col_ds_r:
+            if row and run_ds:
+                seq_path = os.path.join(isl.BASE, "sequences", row["filename"])
+                if not os.path.exists(seq_path):
+                    st.error(f"Sequence file missing: {seq_path}")
+                else:
+                    seq = np.load(seq_path).astype(np.float32)
+                    st.session_state["isl_ds_result"] = isl.predict_from_v3_sequence(
+                        bundle, seq, allowed_sources=eval_sources
+                    )
+                    st.session_state["isl_ds_ref"] = row
+
+            if st.session_state.get("isl_ds_result"):
+                render_isl_prediction_card(st.session_state["isl_ds_result"], False, "dataset")
+                ref = st.session_state.get("isl_ds_ref", {})
+                if ref:
+                    mar_ref = f" · Marathi: {html.escape(ref['marathi'])}" if ref.get("marathi") else ""
+                    st.markdown(
+                        f"""
+                        <div class="ss-history-item" style="border-left-color:#38bdf8;">
+                          <div class="ss-card-label">Ground-Truth Reference</div>
+                          <div><b>English:</b> {html.escape(str(ref.get('english', '')))}{mar_ref}</div>
+                          <div style="font-size:0.82rem;color:#94a3b8;"><b>Gloss:</b> <code>{html.escape(str(ref.get('gloss', '')))}</code></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+            else:
+                st.markdown(
+                    """
+                    <div class="ss-card">
+                      <div class="ss-card-label">Dataset Explorer</div>
+                      <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
+                        Pick any clip on the left and click Translate ISL Clip to compare prediction vs reference.
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+elif app_mode == "ISL Sentence Translator":
     try:
         with st.spinner("Loading ISL Multi-Task CTC model..."):
             bundle = get_isl_bundle()
@@ -436,8 +790,8 @@ if app_mode == "ISL Sentence Translator":
         unsafe_allow_html=True,
     )
 
-    tab_live, tab_upload, tab_dataset = st.tabs(
-        ["📹 Live ISL Translation", "📁 Upload ISL Video", "🧪 Dataset Explorer"]
+    tab_live, tab_upload = st.tabs(
+        ["📹 Live ISL Translation", "📁 Upload ISL Video"]
     )
 
     class ISLLiveProcessor(VideoProcessorBase):
@@ -889,69 +1243,6 @@ if app_mode == "ISL Sentence Translator":
                       <div class="ss-card-label">Video Translation</div>
                       <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
                         Upload a signing video on the left and click Translate Uploaded Video.
-                      </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-
-    with tab_dataset:
-        col_ds_l, col_ds_r = st.columns([1.0, 1.05], gap="large")
-        with col_ds_l:
-            split_choice = st.radio(
-                "Dataset split",
-                ["validation", "test", "train"],
-                horizontal=True,
-            )
-            rows = get_isl_split_rows(split_choice)
-            if not rows:
-                st.warning(f"No rows found in {split_choice}.csv")
-                row = None
-                run_ds = False
-            else:
-                idx = st.selectbox(
-                    "Choose an ISL clip",
-                    range(len(rows)),
-                    format_func=lambda i: f"{rows[i]['filename']} — {rows[i]['english']} ({rows[i]['video']})",
-                )
-                row = rows[idx]
-                st.caption(f"Source: `{row.get('source', 'islvt')}` · Video: `{row['video']}` · Frames: `{row['frames']}`")
-                run_ds = st.button("Translate ISL Clip", type="primary", use_container_width=True, key="isl_dataset_btn")
-
-        with col_ds_r:
-            if row and run_ds:
-                seq_path = os.path.join(isl.BASE, "sequences", row["filename"])
-                if not os.path.exists(seq_path):
-                    st.error(f"Sequence file missing: {seq_path}")
-                else:
-                    seq = np.load(seq_path).astype(np.float32)
-                    st.session_state["isl_ds_result"] = isl.predict_from_v3_sequence(
-                        bundle, seq, allowed_sources=allowed_sources
-                    )
-                    st.session_state["isl_ds_ref"] = row
-
-            if st.session_state.get("isl_ds_result"):
-                render_isl_prediction_card(st.session_state["isl_ds_result"], speak_on, "dataset")
-                ref = st.session_state.get("isl_ds_ref", {})
-                if ref:
-                    mar_ref = f" · Marathi: {html.escape(ref['marathi'])}" if ref.get("marathi") else ""
-                    st.markdown(
-                        f"""
-                        <div class="ss-history-item" style="border-left-color:#38bdf8;">
-                          <div class="ss-card-label">Ground-Truth Reference</div>
-                          <div><b>English:</b> {html.escape(str(ref.get('english', '')))}{mar_ref}</div>
-                          <div style="font-size:0.82rem;color:#94a3b8;"><b>Gloss:</b> <code>{html.escape(str(ref.get('gloss', '')))}</code></div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
-                    )
-            else:
-                st.markdown(
-                    """
-                    <div class="ss-card">
-                      <div class="ss-card-label">Dataset Explorer</div>
-                      <div class="ss-english" style="font-size:1.15rem;color:#94a3b8;">
-                        Pick any clip on the left and click Translate ISL Clip to compare prediction vs reference.
                       </div>
                     </div>
                     """,
