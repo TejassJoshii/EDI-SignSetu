@@ -46,7 +46,7 @@ st.set_page_config(
     page_title="SignSetu — AI Sign Language Translator",
     page_icon="🤟",
     layout="wide",
-    initial_sidebar_state="collapsed",
+    initial_sidebar_state="expanded",
 )
 
 st.markdown(ui.get_signsetu_css(), unsafe_allow_html=True)
@@ -242,6 +242,7 @@ if portal_mode == "User Translator":
         st.divider()
 else:
     app_mode = "Admin Studio"
+    output_mode = "Text on screen"
     speak_on = False
 
 ui.render_dark_veil(
@@ -261,15 +262,22 @@ ui.render_dark_veil(
     intro=True,
     opacity=0.90,
 )
-ui.render_staggered_menu(
-    active_portal=portal_mode,
-    active_workspace=app_mode,
-    admin_enabled=os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user",
-    accent_color="#fbbf24" if portal_mode == "Admin Studio" else "#f59e0b",
-)
+
+
+def _sync_left_menu(settings_config: dict | None = None) -> None:
+    """Sync unified left StaggeredMenu with active portal, workspace, and settings."""
+    ui.render_staggered_menu(
+        active_portal=portal_mode,
+        active_workspace=app_mode,
+        admin_enabled=os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user",
+        accent_color="#fbbf24" if portal_mode == "Admin Studio" else "#f59e0b",
+        settings_config=settings_config,
+    )
+
 
 if portal_mode == "Admin Studio":
     if not st.session_state.get("admin_authenticated", False):
+        _sync_left_menu(None)
         st.markdown(
             """
             <div class="ss-hero ss-hero-locked">
@@ -346,21 +354,39 @@ if portal_mode == "Admin Studio":
             get_isl_bundle.clear()
             get_isl_split_rows.clear()
             st.rerun()
-        with st.expander("Change Admin Password", expanded=False):
-            with st.form("change_admin_pw_form", clear_on_submit=True):
-                new_u = st.text_input("New Username", value=st.session_state.get("admin_user", "admin"))
-                new_p = st.text_input("New Password (min 6 chars)", type="password")
-                if st.form_submit_button("Save Credentials", use_container_width=True):
-                    try:
-                        admin_utils.set_admin_credentials(new_u, new_p)
-                        st.session_state["admin_user"] = new_u.strip()
-                        st.success("Admin credentials updated.")
-                    except Exception as exc:
-                        st.error(str(exc))
-        st.divider()
-        st.caption(f"Dataset dir: `{isl.BASE}`")
-        st.caption(f"Weights: `{os.path.basename(ckpt_info['path'])}` ({ckpt_info['size_mb']} MB)")
-        st.caption(f"Updated: `{ckpt_info['updated']}`")
+
+    _sync_left_menu(
+        {
+            "title": "Admin Controls",
+            "subtitle": f"Signed in as {st.session_state.get('admin_user', 'admin')} · {os.path.basename(ckpt_info['path'])} ({ckpt_info['size_mb']} MB)",
+            "groups": [
+                {
+                    "label": "Evaluator Vocabulary Scope",
+                    "options": [
+                        {
+                            "display": "All 238 Classes",
+                            "match": "All Classes & Sentences",
+                            "active": admin_scope == "All Classes & Sentences",
+                        },
+                        {
+                            "display": "61 Everyday Signs",
+                            "match": "61 Everyday Signs & Phrases",
+                            "active": admin_scope.startswith("61 "),
+                        },
+                        {
+                            "display": "177 Sentences",
+                            "match": "177 Sentences Only (ISLVT + CSLRT)",
+                            "active": admin_scope.startswith("177 "),
+                        },
+                    ],
+                }
+            ],
+            "actions": [
+                {"label": "Reload Cache", "match": "Reload Model & Cache"},
+                {"label": "Lock Admin", "match": "Lock / Log Out Admin"},
+            ],
+        }
+    )
 
     st.markdown(
         f"""
@@ -438,6 +464,18 @@ if portal_mode == "Admin Studio":
                     file_name="metadata.csv",
                     mime="text/csv",
                 )
+
+        with st.expander("Security · Change Admin Password", expanded=False):
+            with st.form("change_admin_pw_form", clear_on_submit=True):
+                new_u = st.text_input("New Username", value=st.session_state.get("admin_user", "admin"))
+                new_p = st.text_input("New Password (min 6 chars)", type="password")
+                if st.form_submit_button("Save Credentials", use_container_width=True):
+                    try:
+                        admin_utils.set_admin_credentials(new_u, new_p)
+                        st.session_state["admin_user"] = new_u.strip()
+                        st.success("Admin credentials updated.")
+                    except Exception as exc:
+                        st.error(str(exc))
 
     with tab_add_data:
         col_add_l, col_add_r = st.columns([1.1, 1.0], gap="large")
@@ -705,11 +743,64 @@ elif app_mode == "ISL Sentence Translator":
             value=False,
             help="Enable only if MediaPipe swaps your Left/Right hands on screen.",
         )
-        pause_frames = st.slider("Pause threshold (frames)", 6, 30, 14, 2)
-        min_sign_frames = st.slider("Minimum active hand frames", 10, 40, 16, 2)
+        st.session_state.setdefault("_ss_pause_frames", 14)
+        st.session_state.setdefault("_ss_min_sign_frames", 16)
+
+        def _adj_int(state_key: str, delta: int, lo: int, hi: int) -> None:
+            st.session_state[state_key] = max(lo, min(hi, int(st.session_state[state_key]) + delta))
+
+        st.button("__ss_dec_pause", on_click=_adj_int, args=("_ss_pause_frames", -2, 6, 30))
+        st.button("__ss_inc_pause", on_click=_adj_int, args=("_ss_pause_frames", 2, 6, 30))
+        st.button("__ss_dec_minframes", on_click=_adj_int, args=("_ss_min_sign_frames", -2, 10, 40))
+        st.button("__ss_inc_minframes", on_click=_adj_int, args=("_ss_min_sign_frames", 2, 10, 40))
+        pause_frames = st.session_state["_ss_pause_frames"]
+        min_sign_frames = st.session_state["_ss_min_sign_frames"]
         st.divider()
         st.caption(f"Dataset: `{bundle['base_dir']}`")
         st.caption(f"Checkpoint: `{os.path.basename(bundle['checkpoint'])}`")
+
+    _sync_left_menu(
+        {
+            "title": "Translator & Camera Settings",
+            "subtitle": f"Checkpoint: {os.path.basename(bundle['checkpoint'])}",
+            "groups": [
+                {
+                    "label": "Output Mode",
+                    "options": [
+                        {"display": "Text on screen", "match": "Text on screen", "active": output_mode == "Text on screen"},
+                        {"display": "Text + speech", "match": "Text + speech", "active": output_mode == "Text + speech"},
+                    ],
+                },
+                {
+                    "label": "Recognition Scope",
+                    "options": [
+                        {"display": "All 238 Signs", "match": "All 238 Signs & Sentences", "active": scope_choice.startswith("All ")},
+                        {"display": "61 Everyday (99.2%)", "match": "61 Everyday Signs & Phrases", "active": scope_choice.startswith("61 ")},
+                        {"display": "177 Sentences", "match": "177 Sentences Only (ISLVT + CSLRT)", "active": scope_choice.startswith("177 ")},
+                    ],
+                },
+            ],
+            "toggles": [
+                {"label": "Auto-translate on pause", "match": "Auto-translate on pause", "value": bool(auto_translate)},
+                {"label": "Mirror selfie preview", "match": "Mirror selfie preview", "value": bool(mirror_preview)},
+                {"label": "Camera feed mirrored", "match": "Camera feed already mirrored", "value": bool(flip_camera_input)},
+            ],
+            "sliders": [
+                {
+                    "label": "Pause threshold (frames)",
+                    "decMatch": "__ss_dec_pause",
+                    "incMatch": "__ss_inc_pause",
+                    "value": int(pause_frames),
+                },
+                {
+                    "label": "Min active hand frames",
+                    "decMatch": "__ss_dec_minframes",
+                    "incMatch": "__ss_inc_minframes",
+                    "value": int(min_sign_frames),
+                },
+            ],
+        }
+    )
 
     st.markdown(
         f"""
@@ -1206,15 +1297,39 @@ else:
     speaker = get_speaker()
 
     with st.sidebar:
-        gap = st.slider(
-            "Pause that ends a sentence (seconds)",
-            1.0,
-            5.0,
-            S.SENT_GAP,
-            0.5,
-            help="After this long with no new sign, the words so far become one sentence.",
-        )
+        st.session_state.setdefault("_ss_qs_gap", float(S.SENT_GAP))
+
+        def _adj_gap(delta: float) -> None:
+            st.session_state["_ss_qs_gap"] = round(max(1.0, min(5.0, float(st.session_state["_ss_qs_gap"]) + delta)), 1)
+
+        st.button("__ss_dec_gap", on_click=_adj_gap, args=(-0.5,))
+        st.button("__ss_inc_gap", on_click=_adj_gap, args=(0.5,))
+        gap = st.session_state["_ss_qs_gap"]
         st.caption(f"Trained labels: `{', '.join(S.LABELS)}`")
+
+    _sync_left_menu(
+        {
+            "title": "Quick Signs Settings",
+            "subtitle": f"Digit classes: {', '.join(S.LABELS)}",
+            "groups": [
+                {
+                    "label": "Output Mode",
+                    "options": [
+                        {"display": "Text on screen", "match": "Text on screen", "active": output_mode == "Text on screen"},
+                        {"display": "Text + speech", "match": "Text + speech", "active": output_mode == "Text + speech"},
+                    ],
+                }
+            ],
+            "sliders": [
+                {
+                    "label": "Sentence pause (sec)",
+                    "decMatch": "__ss_dec_gap",
+                    "incMatch": "__ss_inc_gap",
+                    "value": f"{gap:.1f}s",
+                },
+            ],
+        }
+    )
 
     st.markdown(
         """

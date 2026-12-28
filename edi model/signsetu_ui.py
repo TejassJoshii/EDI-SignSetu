@@ -131,18 +131,25 @@ html, body {
     z-index: 10 !important;
 }
 
-/* Completely remove top-right built-in Streamlit menu / toolbar */
+/* Completely remove top-right toolbar AND hide native Streamlit sidebar visually (controlled from unified left StaggeredMenu) */
 [data-testid="stToolbar"],
 [data-testid="stAppDeployButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="stSidebarCollapseButton"],
 #MainMenu {
     display: none !important;
     visibility: hidden !important;
 }
 
-/* Reposition collapsed sidebar chevron neatly beside left Menu pill */
-[data-testid="stSidebarCollapsedControl"] {
-    left: 132px !important;
-    top: 13px !important;
+[data-testid="stSidebar"] {
+    position: fixed !important;
+    left: -9999px !important;
+    top: 0 !important;
+    width: 320px !important;
+    height: 100vh !important;
+    opacity: 0 !important;
+    z-index: -10 !important;
+    overflow: hidden !important;
 }
 
 .main .block-container {
@@ -898,7 +905,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     -webkit-backdrop-filter: blur(28px);
     display: flex;
     flex-direction: column;
-    padding: 4.8rem 2rem 2rem 2rem;
+    padding: 3.85rem 1.55rem 1.25rem 1.55rem;
     overflow-y: auto;
     z-index: 20;
     pointer-events: auto;
@@ -912,12 +919,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 
 .ss-staggered-nav .sm-panel-brand {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--ss-gold);
-    margin-bottom: 1.35rem;
+    margin-bottom: 0.65rem;
     display: flex;
     align-items: center;
     gap: 0.55rem;
@@ -936,7 +943,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 0.72rem;
 }
 
 .ss-staggered-nav .sm-panel-list {
@@ -945,7 +952,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 0.52rem;
     counter-reset: smItem;
 }
 
@@ -961,12 +968,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     text-align: left;
     background: transparent;
     border: none;
-    padding: 0.42rem 2.3rem 0.42rem 0.85rem;
+    padding: 0.32rem 2.2rem 0.32rem 0.80rem;
     border-radius: 12px;
     color: #f8fafc;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: clamp(1.38rem, 2.0vw, 1.92rem);
+    font-size: clamp(1.22rem, 1.8vw, 1.62rem);
     cursor: pointer;
     line-height: 1.12;
     letter-spacing: -0.025em;
@@ -1038,12 +1045,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-socials {
-    margin-top: auto;
-    padding-top: 1.65rem;
+    margin-top: 0.4rem;
+    padding-top: 0.95rem;
     border-top: 1px solid rgba(251, 191, 36, 0.18);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.45rem;
 }
 
 .ss-staggered-nav .sm-socials-title {
@@ -1075,6 +1082,199 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 
 .ss-staggered-nav .sm-socials-link:hover {
     color: var(--sm-accent, #fbbf24);
+}
+
+/* Embedded Settings Controls inside Left StaggeredMenu Drawer */
+.ss-staggered-nav .sm-settings-box {
+    margin-top: 0.75rem;
+    padding: 1.05rem 1.05rem 0.95rem 1.05rem;
+    background: rgba(17, 13, 38, 0.72);
+    border: 1px solid rgba(251, 191, 36, 0.24);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.ss-staggered-nav .sm-settings-heading {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ss-gold);
+    margin: 0;
+}
+
+.ss-staggered-nav .sm-setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.ss-staggered-nav .sm-setting-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: 0.01em;
+}
+
+.ss-staggered-nav .sm-pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+}
+
+.ss-staggered-nav .sm-pill-btn {
+    background: rgba(24, 18, 52, 0.85);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    border-radius: 9px;
+    padding: 0.32rem 0.62rem;
+    color: #cbd5e1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.ss-staggered-nav .sm-pill-btn:hover {
+    border-color: rgba(251, 191, 36, 0.58);
+    color: #fde68a;
+    transform: translateY(-1px);
+}
+
+.ss-staggered-nav .sm-pill-btn[data-active="true"] {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(251, 191, 36, 0.18));
+    border-color: rgba(251, 191, 36, 0.65);
+    color: #fde68a;
+}
+
+.ss-staggered-nav .sm-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    background: rgba(24, 18, 52, 0.72);
+    border: 1px solid rgba(167, 139, 250, 0.20);
+    border-radius: 10px;
+    padding: 0.42rem 0.65rem;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease;
+}
+
+.ss-staggered-nav .sm-switch-row:hover {
+    border-color: rgba(251, 191, 36, 0.48);
+}
+
+.ss-staggered-nav .sm-switch-track {
+    width: 32px;
+    height: 18px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.28);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.ss-staggered-nav .sm-switch-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #f8fafc;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.ss-staggered-nav .sm-switch-row[data-on="true"] .sm-switch-track {
+    background: rgba(251, 191, 36, 0.42);
+}
+
+.ss-staggered-nav .sm-switch-row[data-on="true"] .sm-switch-thumb {
+    transform: translateX(14px);
+    background: #fbbf24;
+}
+
+.ss-staggered-nav .sm-stepper-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    background: rgba(24, 18, 52, 0.72);
+    border: 1px solid rgba(167, 139, 250, 0.20);
+    border-radius: 10px;
+    padding: 0.36rem 0.58rem;
+}
+
+.ss-staggered-nav .sm-stepper-title {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.ss-staggered-nav .sm-stepper-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.ss-staggered-nav .sm-step-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    background: rgba(139, 92, 246, 0.22);
+    color: #fde68a;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.ss-staggered-nav .sm-step-btn:hover {
+    background: rgba(251, 191, 36, 0.24);
+}
+
+.ss-staggered-nav .sm-step-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fde68a;
+    min-width: 2.3rem;
+    text-align: center;
+}
+
+.ss-staggered-nav .sm-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+}
+
+.ss-staggered-nav .sm-action-btn {
+    flex: 1 1 auto;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.75), rgba(76, 29, 149, 0.85));
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 9px;
+    padding: 0.40rem 0.65rem;
+    color: #fef3c7;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.ss-staggered-nav .sm-action-btn:hover {
+    border-color: rgba(251, 191, 36, 0.85);
 }
 
 @media (max-width: 768px) {
@@ -1766,78 +1966,66 @@ def render_staggered_menu(
     active_workspace: str,
     admin_enabled: bool = True,
     accent_color: str = "#fbbf24",
+    settings_config: dict | None = None,
 ) -> None:
     """
-    Mount/sync the React Bits <StaggeredMenu position="left" /> (GSAP staggered drawer
-    from the left edge; right menu removed cleanly) in window.parent's persistent realm.
+    Mount/sync the unified React Bits <StaggeredMenu position="left" /> drawer
+    (containing navigation AND all active portal/camera/vocabulary settings) in parent DOM.
     """
     menu_engine_js = r"""
     (function () {
-      if (window.__ssStaggeredMenuEngineLeftV4) return;
+      if (window.__ssStaggeredMenuEngineLeftV6) return;
 
       const doc = document;
       const win = window;
 
-      const ensureSidebarExpandedIfNeeded = () => {
-        const sidebar = doc.querySelector('[data-testid="stSidebar"]');
-        if (sidebar && sidebar.querySelectorAll("label").length > 0) return false;
-        const expandBtn = doc.querySelector(
-          '[data-testid="stSidebarCollapsedControl"] button, button[aria-label*="Expand sidebar" i], button[aria-label*="Open sidebar" i]'
-        );
-        if (expandBtn) {
-          expandBtn.click();
-          return true;
-        }
-        return false;
-      };
-
-      const clickRadioMatch = matchText => {
+      const clickSidebarMatch = (selector, matchText) => {
         if (!matchText) return false;
         const sidebar = doc.querySelector('[data-testid="stSidebar"]');
         if (!sidebar) return false;
-        const labels = Array.from(sidebar.querySelectorAll("label"));
-        for (let i = 0; i < labels.length; i++) {
-          const txt = (labels[i].innerText || "").trim();
+        const els = Array.from(sidebar.querySelectorAll(selector));
+        for (let i = 0; i < els.length; i++) {
+          const txt = (els[i].innerText || els[i].textContent || "").trim();
           if (txt.includes(matchText)) {
-            labels[i].click();
+            els[i].click();
             return true;
           }
         }
         return false;
       };
 
+      const clickSidebarToggle = matchText => {
+        if (!matchText) return false;
+        const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+        if (!sidebar) return false;
+        const blocks = Array.from(sidebar.querySelectorAll('[data-testid="stCheckbox"]'));
+        for (let i = 0; i < blocks.length; i++) {
+          const txt = (blocks[i].innerText || blocks[i].textContent || "").trim();
+          if (!txt.includes(matchText)) continue;
+          const inp = blocks[i].querySelector('input[type="checkbox"]');
+          if (inp) {
+            inp.click();
+            return true;
+          }
+          const lbl = blocks[i].querySelector("label");
+          if (lbl) {
+            lbl.click();
+            return true;
+          }
+        }
+        return clickSidebarMatch("label", matchText);
+      };
+
       const flushPendingNav = () => {
         const pending = win.__ssPendingNav;
         if (!pending) return;
-        if (pending.action === "toggle_sidebar") {
-          const btn = doc.querySelector(
-            '[data-testid="stSidebarCollapsedControl"] button, [data-testid="stSidebarCollapseButton"] button, button[aria-label*="sidebar" i]'
-          );
-          if (btn) btn.click();
-          win.__ssPendingNav = null;
-          return;
-        }
-        if (pending.portal && clickRadioMatch(pending.portal)) {
+        if (pending.portal && clickSidebarMatch("label", pending.portal)) {
           pending.portal = null;
         }
-        if (!pending.portal && pending.workspace && clickRadioMatch(pending.workspace)) {
-          const shouldCollapse = !!pending.collapseAfter;
+        if (!pending.portal && pending.workspace && clickSidebarMatch("label", pending.workspace)) {
           win.__ssPendingNav = null;
-          if (shouldCollapse) {
-            setTimeout(() => {
-              const cbtn = doc.querySelector('[data-testid="stSidebarCollapseButton"] button, button[aria-label*="Collapse sidebar" i]');
-              if (cbtn) cbtn.click();
-            }, 180);
-          }
         } else if (!pending.portal && !pending.workspace) {
-          const shouldCollapse = !!pending.collapseAfter;
           win.__ssPendingNav = null;
-          if (shouldCollapse) {
-            setTimeout(() => {
-              const cbtn = doc.querySelector('[data-testid="stSidebarCollapseButton"] button, button[aria-label*="Collapse sidebar" i]');
-              if (cbtn) cbtn.click();
-            }, 180);
-          }
         }
       };
 
@@ -1861,9 +2049,125 @@ def render_staggered_menu(
         }
       };
 
+      const renderSettingsBox = (box, settings) => {
+        if (!settings || (!settings.groups?.length && !settings.toggles?.length && !settings.sliders?.length && !settings.actions?.length)) {
+          box.style.display = "none";
+          box.innerHTML = "";
+          return;
+        }
+        box.style.display = "flex";
+        box.innerHTML = "";
+
+        const heading = doc.createElement("div");
+        heading.className = "sm-settings-heading";
+        heading.textContent = settings.title || "Settings & Controls";
+        box.appendChild(heading);
+
+        if (settings.subtitle) {
+          const sub = doc.createElement("div");
+          sub.style.cssText = "font-size:0.74rem;color:#cbd5e1;margin-top:-0.35rem;";
+          sub.textContent = settings.subtitle;
+          box.appendChild(sub);
+        }
+
+        (settings.groups || []).forEach(grp => {
+          const wrap = doc.createElement("div");
+          wrap.className = "sm-setting-group";
+          const lbl = doc.createElement("div");
+          lbl.className = "sm-setting-label";
+          lbl.textContent = grp.label;
+          wrap.appendChild(lbl);
+
+          const list = doc.createElement("div");
+          list.className = "sm-pill-list";
+          (grp.options || []).forEach(opt => {
+            const b = doc.createElement("button");
+            b.type = "button";
+            b.className = "sm-pill-btn";
+            b.textContent = opt.display || opt.match;
+            if (opt.active) b.setAttribute("data-active", "true");
+            b.addEventListener("click", () => {
+              clickSidebarMatch("label", opt.match);
+            });
+            list.appendChild(b);
+          });
+          wrap.appendChild(list);
+          box.appendChild(wrap);
+        });
+
+        (settings.toggles || []).forEach(tog => {
+          const btn = doc.createElement("button");
+          btn.type = "button";
+          btn.className = "sm-switch-row";
+          btn.setAttribute("data-on", tog.value ? "true" : "false");
+          const txt = doc.createElement("span");
+          txt.textContent = tog.label;
+          const track = doc.createElement("span");
+          track.className = "sm-switch-track";
+          const thumb = doc.createElement("span");
+          thumb.className = "sm-switch-thumb";
+          track.appendChild(thumb);
+          btn.appendChild(txt);
+          btn.appendChild(track);
+          btn.addEventListener("click", () => {
+            clickSidebarToggle(tog.match || tog.label);
+          });
+          box.appendChild(btn);
+        });
+
+        (settings.sliders || []).forEach(sl => {
+          const row = doc.createElement("div");
+          row.className = "sm-stepper-row";
+          const title = doc.createElement("span");
+          title.className = "sm-stepper-title";
+          title.textContent = sl.label;
+
+          const ctrls = doc.createElement("div");
+          ctrls.className = "sm-stepper-controls";
+          const dec = doc.createElement("button");
+          dec.type = "button";
+          dec.className = "sm-step-btn";
+          dec.textContent = "-";
+          dec.addEventListener("click", () => clickSidebarMatch("button", sl.decMatch));
+
+          const val = doc.createElement("span");
+          val.className = "sm-step-val";
+          val.textContent = String(sl.value);
+
+          const inc = doc.createElement("button");
+          inc.type = "button";
+          inc.className = "sm-step-btn";
+          inc.textContent = "+";
+          inc.addEventListener("click", () => clickSidebarMatch("button", sl.incMatch));
+
+          ctrls.appendChild(dec);
+          ctrls.appendChild(val);
+          ctrls.appendChild(inc);
+          row.appendChild(title);
+          row.appendChild(ctrls);
+          box.appendChild(row);
+        });
+
+        if (settings.actions && settings.actions.length) {
+          const row = doc.createElement("div");
+          row.className = "sm-action-row";
+          settings.actions.forEach(act => {
+            const ab = doc.createElement("button");
+            ab.type = "button";
+            ab.className = "sm-action-btn";
+            ab.textContent = act.label;
+            ab.addEventListener("click", () => {
+              clickSidebarMatch("button", act.match || act.label);
+            });
+            row.appendChild(ab);
+          });
+          box.appendChild(row);
+        }
+      };
+
       const buildShell = payload => {
         const existing = doc.getElementById("ss-staggered-nav");
-        if (existing && existing.getAttribute("data-position") === "left" && existing.getAttribute("data-sm-ver") === "v4") {
+        if (existing && existing.getAttribute("data-position") === "left" && existing.getAttribute("data-sm-ver") === "v6") {
           return existing;
         }
         if (existing) existing.remove();
@@ -1872,7 +2176,7 @@ def render_staggered_menu(
         wrapper.id = "ss-staggered-nav";
         wrapper.className = "ss-staggered-nav staggered-menu-wrapper";
         wrapper.setAttribute("data-position", "left");
-        wrapper.setAttribute("data-sm-ver", "v4");
+        wrapper.setAttribute("data-sm-ver", "v6");
         wrapper.style.setProperty("--sm-accent", payload.accentColor || "#fbbf24");
 
         const prelayers = doc.createElement("div");
@@ -1944,7 +2248,6 @@ def render_staggered_menu(
           btn.setAttribute("data-index", String(idx + 1));
           btn.setAttribute("data-portal", it.portal || "");
           if (it.workspace) btn.setAttribute("data-workspace", it.workspace);
-          if (it.action) btn.setAttribute("data-action", it.action);
 
           const lbl = doc.createElement("span");
           lbl.className = "sm-panel-itemLabel";
@@ -1959,6 +2262,10 @@ def render_staggered_menu(
           li.appendChild(btn);
           list.appendChild(li);
         });
+
+        const settingsBox = doc.createElement("div");
+        settingsBox.id = "ss-menu-settings-box";
+        settingsBox.className = "sm-settings-box";
 
         const socials = doc.createElement("div");
         socials.className = "sm-socials";
@@ -1976,6 +2283,7 @@ def render_staggered_menu(
 
         inner.appendChild(brand);
         inner.appendChild(list);
+        inner.appendChild(settingsBox);
         inner.appendChild(socials);
         panel.appendChild(inner);
 
@@ -2031,6 +2339,7 @@ def render_staggered_menu(
             g.set(itemEls, { yPercent: 140, rotate: 10 });
             g.set(subEls, { y: 12, opacity: 0 });
             g.set(itemBtns, { "--sm-num-opacity": 0 });
+            g.set(settingsBox, { y: 16, opacity: 0 });
             if (socialTitle) g.set(socialTitle, { opacity: 0 });
             if (socialLinks.length) g.set(socialLinks, { y: 24, opacity: 0 });
 
@@ -2060,7 +2369,8 @@ def render_staggered_menu(
               ease: "power2.out",
               stagger: { each: 0.08, from: "start" }
             }, panelAt + 0.22);
-            if (socialTitle) tl.to(socialTitle, { opacity: 1, duration: 0.42, ease: "power2.out" }, panelAt + 0.28);
+            tl.to(settingsBox, { y: 0, opacity: 1, duration: 0.52, ease: "power3.out" }, panelAt + 0.26);
+            if (socialTitle) tl.to(socialTitle, { opacity: 1, duration: 0.42, ease: "power2.out" }, panelAt + 0.30);
             if (socialLinks.length) {
               tl.to(socialLinks, {
                 y: 0,
@@ -2068,7 +2378,7 @@ def render_staggered_menu(
                 duration: 0.48,
                 ease: "power3.out",
                 stagger: { each: 0.07, from: "start" }
-              }, panelAt + 0.32);
+              }, panelAt + 0.34);
             }
           } else {
             const seq = ["Close", "Menu", "Close", "Menu"];
@@ -2101,26 +2411,17 @@ def render_staggered_menu(
         list.addEventListener("click", ev => {
           const btn = ev.target.closest(".sm-panel-item");
           if (!btn) return;
-          const action = btn.getAttribute("data-action") || "";
           const targetPortal = btn.getAttribute("data-portal") || "";
           const targetWorkspace = btn.getAttribute("data-workspace") || "";
           setOpen(false);
 
-          if (action) {
-            win.__ssPendingNav = { action: action };
-            flushPendingNav();
-            return;
-          }
-
-          const openedSidebar = ensureSidebarExpandedIfNeeded();
           win.__ssPendingNav = {
             portal: targetPortal || null,
-            workspace: targetWorkspace || null,
-            collapseAfter: openedSidebar
+            workspace: targetWorkspace || null
           };
-          setTimeout(flushPendingNav, openedSidebar ? 120 : 0);
-          setTimeout(flushPendingNav, 280);
-          setTimeout(flushPendingNav, 550);
+          flushPendingNav();
+          setTimeout(flushPendingNav, 180);
+          setTimeout(flushPendingNav, 420);
         });
 
         ensureGsap(g => {
@@ -2139,7 +2440,7 @@ def render_staggered_menu(
         return wrapper;
       };
 
-      window.__ssStaggeredMenuEngineLeftV4 = {
+      window.__ssStaggeredMenuEngineLeftV6 = {
         update: function (payload) {
           const wrapper = buildShell(payload);
           wrapper.style.setProperty("--sm-accent", payload.accentColor || "#fbbf24");
@@ -2154,16 +2455,18 @@ def render_staggered_menu(
             if (active) btn.setAttribute("data-active", "true");
             else btn.removeAttribute("data-active");
           });
+          const settingsBox = doc.getElementById("ss-menu-settings-box");
+          if (settingsBox) renderSettingsBox(settingsBox, payload.settings || null);
           flushPendingNav();
         }
       };
 
       if (window.__ssMenuPending) {
-        window.__ssStaggeredMenuEngineLeftV4.update(window.__ssMenuPending);
+        window.__ssStaggeredMenuEngineLeftV6.update(window.__ssMenuPending);
       }
     })();
     """
-    _inject_parent_script("ss-staggered-menu-left-v4-js", menu_engine_js)
+    _inject_parent_script("ss-staggered-menu-left-v6-js", menu_engine_js)
 
     items = [
         {
@@ -2188,15 +2491,6 @@ def render_staggered_menu(
                 "workspace": "",
             }
         )
-    items.append(
-        {
-            "label": "Settings Sidebar",
-            "sub": "Toggle live camera sliders, vocabulary & voice mode",
-            "portal": "",
-            "workspace": "",
-            "action": "toggle_sidebar",
-        }
-    )
 
     state_payload = json.dumps(
         {
@@ -2205,6 +2499,7 @@ def render_staggered_menu(
             "activeWorkspace": active_workspace,
             "accentColor": accent_color,
             "colors": ["#fde68a", "#a855f7", "#4c1d95"],
+            "settings": settings_config,
         }
     )
     components.html(
@@ -2214,7 +2509,7 @@ def render_staggered_menu(
             const win = window.parent || window;
             const p = {state_payload};
             win.__ssMenuPending = p;
-            if (win.__ssStaggeredMenuEngineLeftV4) win.__ssStaggeredMenuEngineLeftV4.update(p);
+            if (win.__ssStaggeredMenuEngineLeftV6) win.__ssStaggeredMenuEngineLeftV6.update(p);
           }})();
         </script>
         """,
