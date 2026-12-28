@@ -367,11 +367,14 @@ def _draw_holistic_overlay(bgr_img, result):
 
 with st.sidebar:
     st.markdown("### 🤟 SignSetu Navigation")
+    portal_options = ["👤 User Translator"]
+    if os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user":
+        portal_options.append("🔒 Admin Studio")
     portal_mode = st.radio(
         "Interface Mode",
-        ["👤 User Translator", "🛠️ Admin Studio"],
+        portal_options,
         index=0,
-        help="Switch between the clean User translation interface and the Admin dataset & training studio.",
+        help="User Translator is open to all users. Admin Studio requires administrator login.",
     )
     st.divider()
 
@@ -390,7 +393,40 @@ else:
     app_mode = "Admin Studio"
     speak_on = False
 
-if portal_mode == "🛠️ Admin Studio":
+if portal_mode == "🔒 Admin Studio":
+    if not st.session_state.get("admin_authenticated", False):
+        st.markdown(
+            """
+            <div class="ss-hero" style="background:linear-gradient(135deg, #0f172a 0%, #312e81 60%, #0f172a 100%);">
+              <div class="ss-hero-title">🔒 Admin Studio Locked</div>
+              <div class="ss-hero-sub">Restricted area — dataset management and model retraining require administrator credentials.</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        if not admin_utils.is_admin_configured():
+            st.error(
+                "Admin credentials are not configured on this machine. "
+                "Set `SIGNSETU_ADMIN_PIN` or initialize local credentials via `signsetu_admin_utils.set_admin_credentials`."
+            )
+            st.stop()
+
+        _, col_login, _ = st.columns([0.8, 1.2, 0.8])
+        with col_login:
+            with st.form("admin_login_form", clear_on_submit=False):
+                st.markdown("#### Administrator Sign In")
+                in_user = st.text_input("Username", placeholder="Enter admin username")
+                in_pass = st.text_input("Password", type="password", placeholder="Enter admin password")
+                submitted = st.form_submit_button("🔓 Unlock Admin Studio", type="primary", use_container_width=True)
+            if submitted:
+                if admin_utils.verify_admin_credentials(in_user, in_pass):
+                    st.session_state["admin_authenticated"] = True
+                    st.session_state["admin_user"] = in_user.strip()
+                    st.rerun()
+                else:
+                    st.error("Invalid admin username or password. Access denied.")
+        st.stop()
+
     try:
         with st.spinner("Loading ISL model bundle for Admin Studio..."):
             bundle = get_isl_bundle()
@@ -398,19 +434,17 @@ if portal_mode == "🛠️ Admin Studio":
         st.error(f"Could not load ISL model: {e}")
         st.stop()
 
-    expected_pin = os.environ.get("SIGNSETU_ADMIN_PIN", "").strip()
-    if expected_pin:
-        with st.sidebar:
-            entered_pin = st.text_input("Admin Passcode", type="password")
-        if entered_pin != expected_pin:
-            st.warning("Enter the Admin Passcode in the sidebar to access dataset and training controls.")
-            st.stop()
-
     meta_df, splits, vocab_map = admin_utils.load_corpus_tables(isl.BASE)
     ckpt_info = admin_utils.get_checkpoint_info()
     train_status = admin_utils.read_training_status()
 
     with st.sidebar:
+        st.success(f"🔓 Signed in as `{st.session_state.get('admin_user', 'admin')}`")
+        if st.button("🔒 Lock / Log Out Admin", use_container_width=True):
+            st.session_state["admin_authenticated"] = False
+            st.session_state.pop("admin_user", None)
+            st.rerun()
+        st.divider()
         st.markdown("#### Admin Settings")
         admin_scope = st.radio(
             "Evaluator Vocabulary Scope",
@@ -431,6 +465,17 @@ if portal_mode == "🛠️ Admin Studio":
             get_isl_bundle.clear()
             get_isl_split_rows.clear()
             st.rerun()
+        with st.expander("🔑 Change Admin Password", expanded=False):
+            with st.form("change_admin_pw_form", clear_on_submit=True):
+                new_u = st.text_input("New Username", value=st.session_state.get("admin_user", "admin"))
+                new_p = st.text_input("New Password (min 6 chars)", type="password")
+                if st.form_submit_button("Save Credentials", use_container_width=True):
+                    try:
+                        admin_utils.set_admin_credentials(new_u, new_p)
+                        st.session_state["admin_user"] = new_u.strip()
+                        st.success("Admin credentials updated.")
+                    except Exception as exc:
+                        st.error(str(exc))
         st.divider()
         st.caption(f"Dataset dir: `{isl.BASE}`")
         st.caption(f"Weights: `{os.path.basename(ckpt_info['path'])}` ({ckpt_info['size_mb']} MB)")

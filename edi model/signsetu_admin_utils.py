@@ -3,9 +3,12 @@ Admin utilities for dataset analytics, adding labeled ISL video clips,
 and managing background model training from the SignSetu Streamlit Admin Studio.
 """
 import csv
+import hashlib
+import hmac
 import json
 import os
 import re
+import secrets
 import signal
 import subprocess
 import sys
@@ -21,6 +24,64 @@ from signsetu_isl_train_v3_cpu import CHECKPOINT_DIR
 
 TRAIN_LOG_PATH = os.path.join(CHECKPOINT_DIR, "admin_train.log")
 TRAIN_PID_PATH = os.path.join(CHECKPOINT_DIR, "admin_train.pid")
+ADMIN_CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".admin_config.json")
+
+
+def _hash_password(password: str, salt_hex: str) -> str:
+    dk = hashlib.pbkdf2_hmac(
+        "sha256",
+        password.encode("utf-8"),
+        bytes.fromhex(salt_hex),
+        120_000,
+    )
+    return dk.hex()
+
+
+def set_admin_credentials(username: str, new_password: str, config_path: str = ADMIN_CONFIG_PATH):
+    """Store admin username and a salted PBKDF2-HMAC-SHA256 password hash locally."""
+    user = (username or "").strip()
+    pw = (new_password or "").strip()
+    if not user:
+        raise ValueError("Admin username cannot be empty.")
+    if len(pw) < 6:
+        raise ValueError("Admin password must be at least 6 characters.")
+    salt_hex = secrets.token_hex(16)
+    payload = {"username": user, "salt": salt_hex, "hash": _hash_password(pw, salt_hex)}
+    tmp = f"{config_path}.tmp"
+    with open(tmp, "w") as f:
+        json.dump(payload, f, indent=2)
+    os.replace(tmp, config_path)
+
+
+def is_admin_configured(config_path: str = ADMIN_CONFIG_PATH) -> bool:
+    """Return True if either SIGNSETU_ADMIN_PIN env var or local .admin_config.json exists."""
+    if os.environ.get("SIGNSETU_ADMIN_PIN", "").strip():
+        return True
+    return os.path.exists(config_path)
+
+
+def verify_admin_credentials(username: str, password: str, config_path: str = ADMIN_CONFIG_PATH) -> bool:
+    """Verify admin username and password in constant time against env override or local hash config."""
+    u_in = (username or "").strip()
+    p_in = password or ""
+    env_pin = os.environ.get("SIGNSETU_ADMIN_PIN", "").strip()
+    env_user = os.environ.get("SIGNSETU_ADMIN_USER", "admin").strip()
+    if env_pin:
+        return hmac.compare_digest(u_in, env_user) and hmac.compare_digest(p_in, env_pin)
+    if not os.path.exists(config_path):
+        return False
+    try:
+        with open(config_path, "r") as f:
+            data = json.load(f)
+        expected_user = str(data.get("username", "admin")).strip()
+        salt_hex = data.get("salt", "")
+        expected_hash = data.get("hash", "")
+        if not expected_user or not salt_hex or not expected_hash:
+            return False
+        cand_hash = _hash_password(p_in, salt_hex)
+        return hmac.compare_digest(u_in, expected_user) and hmac.compare_digest(cand_hash, expected_hash)
+    except Exception:
+        return False
 
 
 def load_corpus_tables(base_dir: str = isl.BASE):
