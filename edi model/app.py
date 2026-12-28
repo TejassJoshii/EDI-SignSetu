@@ -50,160 +50,567 @@ st.set_page_config(
 
 CUSTOM_CSS = """
 <style>
-.block-container {
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+    --ss-bg: #050814;
+    --ss-surface: rgba(13, 20, 38, 0.72);
+    --ss-surface-strong: rgba(15, 23, 42, 0.88);
+    --ss-border: rgba(148, 163, 184, 0.16);
+    --ss-border-glow: rgba(56, 189, 248, 0.42);
+    --ss-emerald: #34d399;
+    --ss-cyan: #38bdf8;
+    --ss-indigo: #818cf8;
+    --ss-text: #f8fafc;
+    --ss-muted: #94a3b8;
+}
+
+@keyframes ssAuroraShift {
+    0% {
+        transform: translate3d(-3%, -2%, 0) scale(1.0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(3%, 2%, 0) scale(1.07) rotate(6deg);
+    }
+    100% {
+        transform: translate3d(-2%, 3%, 0) scale(1.03) rotate(-4deg);
+    }
+}
+
+@keyframes ssShine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+@keyframes ssFadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ssPopIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ssPulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+
+/* Global Dark Obsidian Canvas + React Bits Aurora & Dot Matrix */
+html, body, [data-testid="stAppViewContainer"] {
+    background-color: var(--ss-bg) !important;
+    color: var(--ss-text) !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-testid="stAppViewContainer"] {
+    position: relative;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(16, 185, 129, 0.14), transparent 70%),
+        #050814 !important;
+}
+
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(38% 35% at 18% 22%, rgba(16, 185, 129, 0.22), transparent 70%),
+        radial-gradient(42% 38% at 84% 18%, rgba(56, 189, 248, 0.19), transparent 72%),
+        radial-gradient(40% 36% at 62% 82%, rgba(99, 102, 241, 0.18), transparent 72%);
+    filter: blur(55px);
+    animation: ssAuroraShift 18s ease-in-out infinite alternate;
+}
+
+[data-testid="stAppViewContainer"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+[data-testid="stHeader"] {
+    background: rgba(5, 8, 20, 0.55) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.main .block-container {
+    position: relative;
+    z-index: 1;
     padding-top: 1.4rem;
-    padding-bottom: 2.5rem;
-    max-width: 1220px;
+    padding-bottom: 2.8rem;
+    max-width: 1240px;
 }
+
+/* Frosted Glass Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(8, 13, 28, 0.94) 0%, rgba(5, 8, 20, 0.97) 100%) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: #e2e8f0;
+}
+
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
+    color: #f8fafc !important;
+    letter-spacing: -0.01em;
+}
+
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4 {
+    color: #f1f5f9;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #94a3b8 !important;
+}
+
+/* Hero Glass Banner + Shiny Gradient Text */
 .ss-hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #064e3b 100%);
-    border: 1px solid rgba(52, 211, 153, 0.28);
-    border-radius: 18px;
-    padding: 1.35rem 1.6rem;
-    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(13, 22, 44, 0.86) 0%, rgba(15, 23, 42, 0.82) 50%, rgba(6, 78, 59, 0.55) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(52, 211, 153, 0.30);
+    border-radius: 22px;
+    padding: 1.45rem 1.75rem;
+    margin-bottom: 1.3rem;
     color: #f8fafc;
-    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.22);
+    box-shadow:
+        0 18px 45px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    animation: ssFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.ss-hero-locked {
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(129, 140, 248, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(49, 46, 129, 0.72) 55%, rgba(15, 23, 42, 0.88) 100%);
+    border-color: rgba(129, 140, 248, 0.36);
+}
+
+.ss-hero-admin {
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 27, 75, 0.75) 55%, rgba(15, 118, 110, 0.62) 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+}
+
 .ss-hero-title {
-    font-size: 1.95rem;
+    font-size: 2.05rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0 0 0.25rem 0;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.3rem 0;
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.6rem;
+    background: linear-gradient(110deg, #ffffff 25%, #6ee7b7 45%, #7dd3fc 60%, #ffffff 80%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ssShine 6.5s linear infinite;
 }
+
+.ss-hero-icon {
+    -webkit-text-fill-color: initial;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
 .ss-hero-sub {
-    color: #cbd5e1;
+    color: #cbd5e1 !important;
     font-size: 0.98rem;
-    margin: 0 0 0.9rem 0;
+    margin: 0 0 0.95rem 0;
 }
+
 .ss-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.52rem;
 }
+
 .ss-badge {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
     color: #e2e8f0;
-    padding: 0.26rem 0.7rem;
+    padding: 0.3rem 0.82rem;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    animation: ssPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.ss-badge:nth-child(1) { animation-delay: 0.05s; }
+.ss-badge:nth-child(2) { animation-delay: 0.11s; }
+.ss-badge:nth-child(3) { animation-delay: 0.17s; }
+.ss-badge:nth-child(4) { animation-delay: 0.23s; }
+
+.ss-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.55);
+}
+
 .ss-badge-green {
-    border-color: rgba(52, 211, 153, 0.45);
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.48);
     color: #6ee7b7;
 }
-.ss-card {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(15, 23, 42, 0.86));
+
+/* Segmented Frosted Pill Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: rgba(15, 23, 42, 0.86);
     border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 16px;
-    padding: 1.25rem 1.35rem;
-    color: #f8fafc;
+    border-radius: 14px;
+    padding: 0.32rem;
+    backdrop-filter: blur(12px);
     margin-bottom: 0.9rem;
-    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.16);
 }
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px !important;
+    padding: 0.48rem 1.05rem !important;
+    color: #94a3b8 !important;
+    font-weight: 600 !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: #f8fafc !important;
+    background: rgba(148, 163, 184, 0.12) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.20)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(52, 211, 153, 0.44) !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.16) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* Spotlight Glass Cards */
+.ss-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.13), transparent 58%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.84), rgba(10, 16, 32, 0.88));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    border-radius: 18px;
+    padding: 1.35rem 1.45rem;
+    color: #f8fafc;
+    margin-bottom: 0.95rem;
+    box-shadow:
+        0 14px 36px rgba(2, 6, 23, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    animation: ssFadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-card:hover {
+    border-color: rgba(56, 189, 248, 0.38);
+}
+
 .ss-card-label {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.10em;
     color: #94a3b8;
     font-weight: 700;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
 }
+
 .ss-english {
-    font-size: 1.55rem;
-    font-weight: 700;
+    font-size: 1.62rem;
+    font-weight: 800;
     color: #ffffff;
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    margin-bottom: 0.48rem;
 }
+
 .ss-marathi {
-    font-size: 1.15rem;
-    font-weight: 500;
+    font-size: 1.18rem;
+    font-weight: 600;
     color: #6ee7b7;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.85rem;
 }
+
 .ss-gloss-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
+    gap: 0.4rem;
     margin-top: 0.4rem;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.85rem;
 }
+
 .ss-gloss-pill {
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.13);
+    border: 1px solid rgba(56, 189, 248, 0.36);
     color: #7dd3fc;
-    padding: 0.18rem 0.58rem;
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 0.22rem 0.65rem;
+    border-radius: 9px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.82rem;
     font-weight: 600;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+    animation: ssPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+.ss-gloss-pill:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: rgba(56, 189, 248, 0.22);
+}
+
 .ss-meta-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: 0.75rem;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
 }
+
 .ss-meta-box {
-    background: rgba(30, 41, 59, 0.7);
+    background: rgba(30, 41, 59, 0.58);
     border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 10px;
-    padding: 0.45rem 0.6rem;
+    border-radius: 12px;
+    padding: 0.52rem 0.6rem;
     text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
+
+.ss-meta-box:hover {
+    border-color: rgba(52, 211, 153, 0.42);
+    transform: translateY(-2px);
+}
+
 .ss-meta-val {
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     font-weight: 700;
-    color: #f1f5f9;
+    color: #f8fafc;
 }
+
 .ss-meta-key {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     color: #94a3b8;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
 }
+
 .ss-status-pill {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
+    gap: 0.45rem;
+    padding: 0.34rem 0.85rem;
     border-radius: 999px;
     font-size: 0.82rem;
     font-weight: 700;
     margin-bottom: 0.75rem;
+    backdrop-filter: blur(8px);
 }
+
 .ss-status-signing {
-    background: rgba(16, 185, 129, 0.16);
-    border: 1px solid rgba(52, 211, 153, 0.45);
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.52);
     color: #6ee7b7;
+    animation: ssPulseGlow 1.8s infinite;
 }
+
 .ss-status-busy {
-    background: rgba(245, 158, 11, 0.16);
-    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.50);
     color: #fcd34d;
+    animation: ssPulseGlow 1.6s infinite;
 }
+
 .ss-status-idle {
     background: rgba(148, 163, 184, 0.14);
-    border: 1px solid rgba(148, 163, 184, 0.3);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     color: #cbd5e1;
 }
+
 .ss-history-item {
-    background: rgba(30, 41, 59, 0.55);
+    background: rgba(15, 23, 42, 0.66);
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-left: 3px solid #34d399;
-    border-radius: 8px;
-    padding: 0.55rem 0.8rem;
-    margin-bottom: 0.45rem;
+    border-radius: 12px;
+    padding: 0.62rem 0.9rem;
+    margin-bottom: 0.5rem;
     color: #e2e8f0;
+    backdrop-filter: blur(10px);
+    animation: ssFadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Native Streamlit Widget Glass Polishing */
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: linear-gradient(135deg, #059669 0%, #0369a1 100%) !important;
+    border: 1px solid rgba(110, 231, 183, 0.40) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #10b981 0%, #0284c7 100%) !important;
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36) !important;
+}
+
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"],
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-secondaryFormSubmit"],
+.stDownloadButton > button {
+    background: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(10px);
+}
+
+.stButton > button[kind="secondary"]:hover,
+.stFormSubmitButton > button[kind="secondary"]:hover,
+button[data-testid="stBaseButton-secondary"]:hover,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
+.stDownloadButton > button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stMetric"] {
+    background:
+        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.12), transparent 60%),
+        rgba(13, 20, 38, 0.74) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-top: 2px solid rgba(52, 211, 153, 0.55) !important;
+    border-radius: 14px !important;
+    padding: 0.85rem 1rem !important;
+    backdrop-filter: blur(14px);
+    animation: ssFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-testid="stMetricValue"] {
+    color: #f8fafc !important;
+    font-weight: 800 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94a3b8 !important;
+}
+
+[data-testid="stForm"],
+[data-testid="stExpander"],
+[data-testid="stFileUploader"] > section {
+    background: rgba(13, 20, 38, 0.68) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(14px);
+}
+
+.stTextInput input,
+.stNumberInput input,
+[data-baseweb="select"] > div {
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    overflow: hidden;
 }
 </style>
 """
 
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+# Progressive-enhancement cursor spotlight tracker (React Bits SpotlightCard effect)
+components.html(
+    """
+    <script>
+      (function () {
+        const doc = window.parent && window.parent.document;
+        if (!doc || doc.__ssSpotlightAttached) return;
+        doc.__ssSpotlightAttached = true;
+        doc.addEventListener("mousemove", function (e) {
+          const cards = doc.querySelectorAll(".ss-card, .ss-hero, [data-testid='stMetric']");
+          for (let i = 0; i < cards.length; i++) {
+            const rect = cards[i].getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+            const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+            cards[i].style.setProperty("--spot-x", x.toFixed(1) + "%");
+            cards[i].style.setProperty("--spot-y", y.toFixed(1) + "%");
+          }
+        }, { passive: true });
+      })();
+    </script>
+    """,
+    height=0,
+)
 
 
 @st.cache_resource
@@ -398,8 +805,8 @@ if portal_mode == "🔒 Admin Studio":
     if not st.session_state.get("admin_authenticated", False):
         st.markdown(
             """
-            <div class="ss-hero" style="background:linear-gradient(135deg, #0f172a 0%, #312e81 60%, #0f172a 100%);">
-              <div class="ss-hero-title">🔒 Admin Studio Locked</div>
+            <div class="ss-hero ss-hero-locked">
+              <div class="ss-hero-title"><span class="ss-hero-icon">🔒</span><span>Admin Studio Locked</span></div>
               <div class="ss-hero-sub">Restricted area — dataset management and model retraining require administrator credentials.</div>
             </div>
             """,
@@ -484,8 +891,8 @@ if portal_mode == "🔒 Admin Studio":
 
     st.markdown(
         f"""
-        <div class="ss-hero" style="background:linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f766e 100%);">
-          <div class="ss-hero-title">🛠️ SignSetu · Admin Studio</div>
+        <div class="ss-hero ss-hero-admin">
+          <div class="ss-hero-title"><span class="ss-hero-icon">🛠️</span><span>SignSetu · Admin Studio</span></div>
           <div class="ss-hero-sub">Dataset inspection, custom video ingestion, model training &amp; held-out clip evaluation</div>
           <div class="ss-badges">
             <span class="ss-badge ss-badge-green">{len(meta_df)} Total Clips</span>
@@ -823,7 +1230,7 @@ elif app_mode == "ISL Sentence Translator":
     st.markdown(
         f"""
         <div class="ss-hero">
-          <div class="ss-hero-title">🤟 SignSetu</div>
+          <div class="ss-hero-title"><span class="ss-hero-icon">🤟</span><span>SignSetu</span></div>
           <div class="ss-hero-sub">Real-time Indian Sign Language to English &amp; Marathi translation</div>
           <div class="ss-badges">
             <span class="ss-badge ss-badge-green">{num_sentences} ISL Classes &amp; Sentences</span>
@@ -1317,7 +1724,7 @@ else:
     st.markdown(
         """
         <div class="ss-hero">
-          <div class="ss-hero-title">🤟 SignSetu · Quick Signs (0–10)</div>
+          <div class="ss-hero-title"><span class="ss-hero-icon">🤟</span><span>SignSetu · Quick Signs (0–10)</span></div>
           <div class="ss-hero-sub">Fast sliding-window hand classifier for digits 0–10 via video upload or live webcam</div>
         </div>
         """,
