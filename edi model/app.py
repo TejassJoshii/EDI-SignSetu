@@ -46,7 +46,7 @@ st.set_page_config(
     page_title="SignSetu — AI Sign Language Translator",
     page_icon="🤟",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 st.markdown(ui.get_signsetu_css(), unsafe_allow_html=True)
@@ -262,7 +262,7 @@ ui.render_staggered_menu(
     active_portal=portal_mode,
     active_workspace=app_mode,
     admin_enabled=os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user",
-    accent_color="#c084fc" if portal_mode == "🔒 Admin Studio" else "#a855f7",
+    accent_color="#fbbf24" if portal_mode == "🔒 Admin Studio" else "#f59e0b",
 )
 
 if portal_mode == "🔒 Admin Studio":
@@ -555,14 +555,14 @@ if portal_mode == "🔒 Admin Studio":
                 st_now = admin_utils.read_training_status()
                 if st_now["running"]:
                     st.markdown(
-                        f'<span class="ss-status-pill ss-status-busy">● Training Running (PID {st_now["pid"]})</span>',
+                        f'<span class="ss-status-pill ss-status-busy">Training Running (PID {st_now["pid"]})</span>',
                         unsafe_allow_html=True,
                     )
                     if st_now["max_epochs"] > 0:
                         st.progress(min(1.0, st_now["latest_epoch"] / st_now["max_epochs"]), text=f"Epoch {st_now['latest_epoch']} / {st_now['max_epochs']}")
                 else:
                     st.markdown(
-                        '<span class="ss-status-pill ss-status-idle">● Trainer Idle</span>',
+                        '<span class="ss-status-pill ss-status-idle">Trainer Idle</span>',
                         unsafe_allow_html=True,
                     )
 
@@ -1022,7 +1022,7 @@ elif app_mode == "ISL Sentence Translator":
                 def render_isl_live_panel():
                     if not ctx.state.playing:
                         st.markdown(
-                            '<span class="ss-status-pill ss-status-idle">● Camera Standby</span>',
+                            '<span class="ss-status-pill ss-status-idle">Camera Standby</span>',
                             unsafe_allow_html=True,
                         )
                         st.info("Press **START** on the camera panel to begin real-time ISL sentence translation.")
@@ -1049,17 +1049,17 @@ elif app_mode == "ISL Sentence Translator":
 
                     if status == "SIGNING":
                         st.markdown(
-                            f'<span class="ss-status-pill ss-status-signing">● Capturing Sign ({buf_len} frames)</span>',
+                            f'<span class="ss-status-pill ss-status-signing">Capturing Sign ({buf_len} frames)</span>',
                             unsafe_allow_html=True,
                         )
                     elif status == "TRANSLATING":
                         st.markdown(
-                            '<span class="ss-status-pill ss-status-busy">● Translating Phrase...</span>',
+                            '<span class="ss-status-pill ss-status-busy">Translating Phrase...</span>',
                             unsafe_allow_html=True,
                         )
                     else:
                         st.markdown(
-                            f'<span class="ss-status-pill ss-status-idle">● Ready · Raise Hands to Sign</span>',
+                            f'<span class="ss-status-pill ss-status-idle">Ready · Raise Hands to Sign</span>',
                             unsafe_allow_html=True,
                         )
 

@@ -1,7 +1,9 @@
 """
 signsetu_ui.py
 UI theme CSS and React Bits-inspired interactive visual modules (<DarkVeil /> WebGL2 background
-and <StaggeredMenu /> GSAP navigation drawer) adapted cleanly for SignSetu's Streamlit runtime.
+and left-docked <StaggeredMenu /> GSAP navigation drawer) adapted cleanly for SignSetu's
+Streamlit runtime with luxury typography, purple DarkVeil shades, golden highlights,
+and spring-staggered animated components.
 """
 
 import json
@@ -9,44 +11,52 @@ import streamlit.components.v1 as components
 
 
 def get_signsetu_css() -> str:
-    """Return global glassmorphic dark-mode CSS designed to sit above the WebGL2 DarkVeil canvas."""
+    """Return global glassmorphic dark-purple + royal-gold CSS above WebGL2 DarkVeil canvas."""
     return """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
     --ss-bg: #070514;
-    --ss-surface: rgba(17, 13, 38, 0.72);
-    --ss-surface-strong: rgba(20, 15, 44, 0.88);
-    --ss-border: rgba(167, 139, 250, 0.18);
-    --ss-border-glow: rgba(192, 132, 252, 0.45);
-    --ss-emerald: #a855f7;
-    --ss-cyan: #c084fc;
-    --ss-indigo: #818cf8;
+    --ss-surface: rgba(17, 13, 38, 0.74);
+    --ss-surface-strong: rgba(20, 15, 44, 0.90);
+    --ss-border: rgba(167, 139, 250, 0.20);
+    --ss-border-gold: rgba(251, 191, 36, 0.36);
+    --ss-purple: #a855f7;
+    --ss-lavender: #c084fc;
+    --ss-gold: #fbbf24;
+    --ss-gold-soft: #fde68a;
+    --ss-gold-deep: #f59e0b;
     --ss-text: #f8fafc;
-    --ss-muted: #a5b4fc;
+    --ss-muted: #cbd5e1;
 }
 
 @keyframes ssShine {
-    0% { background-position: 200% center; }
-    100% { background-position: -200% center; }
+    0% { background-position: 220% center; }
+    100% { background-position: -220% center; }
 }
 
-@keyframes ssFadeSlideUp {
+@keyframes ssBlurSlideUp {
     0% {
         opacity: 0;
-        transform: translate3d(0, 14px, 0) scale(0.985);
+        filter: blur(8px);
+        transform: translate3d(0, 18px, 0) scale(0.98);
     }
     100% {
         opacity: 1;
+        filter: blur(0px);
         transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
-@keyframes ssPopIn {
+@keyframes ssPopSpring {
     0% {
         opacity: 0;
-        transform: translate3d(0, 8px, 0) scale(0.9);
+        transform: translate3d(0, 10px, 0) scale(0.86);
+    }
+    70% {
+        opacity: 1;
+        transform: translate3d(0, -2px, 0) scale(1.03);
     }
     100% {
         opacity: 1;
@@ -55,15 +65,27 @@ def get_signsetu_css() -> str:
 }
 
 @keyframes ssPulseGlow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.48); }
-    50% { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
 }
 
-/* Global Obsidian Base - lets fixed WebGL2 DarkVeil shine cleanly beneath cards */
+@keyframes ssOrbPulse {
+    0%, 100% { transform: scale(1); opacity: 0.95; }
+    50% { transform: scale(1.38); opacity: 0.45; }
+}
+
+@keyframes ssBorderSweep {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Global Obsidian-Purple Base */
 html, body {
     background-color: var(--ss-bg) !important;
     color: var(--ss-text) !important;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    -webkit-font-smoothing: antialiased;
 }
 
 [data-testid="stAppViewContainer"],
@@ -80,17 +102,17 @@ html, body {
 }
 
 [data-testid="stHeader"] {
-    background: rgba(5, 8, 20, 0.42) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    background: rgba(7, 5, 20, 0.48) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(251, 191, 36, 0.10);
     z-index: 10 !important;
 }
 
 .main .block-container {
     position: relative;
     z-index: 2;
-    padding-top: 1.4rem;
+    padding-top: 1.5rem;
     padding-bottom: 2.8rem;
     max-width: 1240px;
 }
@@ -118,7 +140,7 @@ div:has(> iframe[height="0"]) {
     pointer-events: none !important;
     overflow: hidden !important;
     background:
-        radial-gradient(ellipse 75% 55% at 50% 10%, rgba(107, 18, 255, 0.16), transparent 72%),
+        radial-gradient(ellipse 75% 55% at 50% 10%, rgba(107, 18, 255, 0.18), transparent 72%),
         #070514;
 }
 
@@ -130,12 +152,12 @@ div:has(> iframe[height="0"]) {
     height: 100% !important;
 }
 
-/* Frosted Glass Sidebar */
+/* Frosted Glass Sidebar (available on demand via top-left control or Menu -> Camera Settings) */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, rgba(8, 13, 28, 0.90) 0%, rgba(5, 8, 20, 0.94) 100%) !important;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-right: 1px solid rgba(148, 163, 184, 0.14) !important;
+    background: linear-gradient(180deg, rgba(11, 8, 28, 0.94) 0%, rgba(7, 5, 20, 0.97) 100%) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-right: 1px solid rgba(251, 191, 36, 0.18) !important;
     z-index: 20 !important;
 }
 
@@ -144,70 +166,94 @@ div:has(> iframe[height="0"]) {
 }
 
 [data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
-    color: #f8fafc !important;
+    font-family: 'Outfit', sans-serif !important;
+    color: var(--ss-gold-soft) !important;
     letter-spacing: -0.01em;
 }
 
 [data-testid="stAppViewContainer"] p,
-[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] label {
+    color: #f1f5f9;
+}
+
 [data-testid="stAppViewContainer"] h1,
 [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3,
 [data-testid="stAppViewContainer"] h4 {
-    color: #f1f5f9;
+    font-family: 'Outfit', sans-serif !important;
+    color: var(--ss-gold-soft) !important;
+    letter-spacing: -0.015em;
 }
 
 [data-testid="stCaptionContainer"] p {
-    color: #94a3b8 !important;
+    color: #a5b4fc !important;
 }
 
-/* Hero Glass Banner + Shiny Gradient Text */
+/* Hero Glass Banner + Golden Shiny Outfit Display Title + Animated Border Sheen */
 .ss-hero {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.18), transparent 55%),
-        linear-gradient(135deg, rgba(16, 12, 42, 0.82) 0%, rgba(28, 19, 60, 0.78) 52%, rgba(91, 33, 182, 0.50) 100%);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(168, 85, 247, 0.34);
+        radial-gradient(620px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(251, 191, 36, 0.14), transparent 55%),
+        radial-gradient(560px circle at 85% 85%, rgba(139, 92, 246, 0.22), transparent 60%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.84) 0%, rgba(29, 19, 64, 0.80) 52%, rgba(91, 33, 182, 0.52) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: 22px;
-    padding: 1.45rem 1.75rem;
-    margin-bottom: 1.3rem;
+    padding: 1.55rem 1.85rem;
+    margin-bottom: 1.35rem;
     color: #f8fafc;
     box-shadow:
-        0 18px 45px rgba(4, 2, 18, 0.50),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10);
-    animation: ssFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        0 20px 50px rgba(4, 2, 18, 0.55),
+        inset 0 1px 0 rgba(253, 230, 138, 0.14);
+    animation: ssBlurSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, rgba(251, 191, 36, 0.55), rgba(168, 85, 247, 0.22), rgba(253, 230, 138, 0.45), rgba(139, 92, 246, 0.25));
+    background-size: 250% 250%;
+    animation: ssBorderSweep 8s ease infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
 }
 
 .ss-hero-locked {
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(139, 92, 246, 0.20), transparent 55%),
-        linear-gradient(135deg, rgba(16, 12, 42, 0.84) 0%, rgba(55, 34, 118, 0.70) 55%, rgba(16, 12, 42, 0.86) 100%);
-    border-color: rgba(167, 139, 250, 0.40);
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(251, 191, 36, 0.15), transparent 55%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.86) 0%, rgba(55, 34, 118, 0.72) 55%, rgba(16, 12, 42, 0.88) 100%);
+    border-color: rgba(251, 191, 36, 0.34);
 }
 
 .ss-hero-admin {
     background:
-        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(192, 132, 252, 0.18), transparent 55%),
-        linear-gradient(135deg, rgba(16, 12, 42, 0.84) 0%, rgba(49, 46, 129, 0.72) 52%, rgba(126, 34, 206, 0.56) 100%);
-    border-color: rgba(192, 132, 252, 0.38);
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(251, 191, 36, 0.15), transparent 55%),
+        linear-gradient(135deg, rgba(16, 12, 42, 0.86) 0%, rgba(49, 46, 129, 0.74) 52%, rgba(126, 34, 206, 0.58) 100%);
+    border-color: rgba(251, 191, 36, 0.34);
 }
 
 .ss-hero-title {
-    font-size: 2.05rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.25rem;
     font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0 0 0.3rem 0;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    margin: 0 0 0.38rem 0;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    background: linear-gradient(110deg, #ffffff 25%, #e9d5ff 45%, #c084fc 60%, #ffffff 80%);
-    background-size: 240% auto;
+    gap: 0.65rem;
+    background: linear-gradient(110deg, #fffbeb 18%, #fde68a 36%, #f59e0b 52%, #e9d5ff 68%, #fffbeb 86%);
+    background-size: 260% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: ssShine 6.5s linear infinite;
+    animation: ssShine 6.2s linear infinite;
 }
 
 .ss-hero-icon {
@@ -217,44 +263,50 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-hero-sub {
-    color: #cbd5e1 !important;
-    font-size: 0.98rem;
-    margin: 0 0 0.95rem 0;
+    color: #e2e8f0 !important;
+    font-size: 1.01rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    margin: 0 0 1.05rem 0;
+    animation: ssBlurSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .ss-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.52rem;
+    gap: 0.56rem;
 }
 
 .ss-badge {
-    background: rgba(15, 23, 42, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    color: #e2e8f0;
-    padding: 0.3rem 0.82rem;
+    background: rgba(17, 13, 38, 0.76);
+    border: 1px solid rgba(167, 139, 250, 0.28);
+    color: #f1f5f9;
+    padding: 0.34rem 0.88rem;
     border-radius: 999px;
-    font-size: 0.79rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.81rem;
     font-weight: 600;
+    letter-spacing: 0.01em;
     backdrop-filter: blur(8px);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
-    animation: ssPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    animation: ssPopSpring 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.ss-badge:nth-child(1) { animation-delay: 0.05s; }
-.ss-badge:nth-child(2) { animation-delay: 0.11s; }
-.ss-badge:nth-child(3) { animation-delay: 0.17s; }
-.ss-badge:nth-child(4) { animation-delay: 0.23s; }
+.ss-badge:nth-child(1) { animation-delay: 0.08s; }
+.ss-badge:nth-child(2) { animation-delay: 0.15s; }
+.ss-badge:nth-child(3) { animation-delay: 0.22s; }
+.ss-badge:nth-child(4) { animation-delay: 0.29s; }
 
 .ss-badge:hover {
-    transform: translateY(-2px);
-    border-color: rgba(192, 132, 252, 0.60);
+    transform: translateY(-3px) scale(1.03);
+    border-color: rgba(251, 191, 36, 0.62);
+    box-shadow: 0 6px 18px rgba(251, 191, 36, 0.14);
 }
 
 .ss-badge-green {
-    background: rgba(139, 92, 246, 0.18);
-    border-color: rgba(192, 132, 252, 0.50);
-    color: #e9d5ff;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(139, 92, 246, 0.24));
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fde68a;
 }
 
 /* Segmented Frosted Pill Tabs */
@@ -262,35 +314,39 @@ div:has(> iframe[height="0"]) {
     width: fit-content;
     max-width: 100%;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    background: rgba(15, 23, 42, 0.82);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    gap: 0.42rem;
+    background: rgba(17, 13, 38, 0.84);
+    border: 1px solid rgba(167, 139, 250, 0.25);
     border-radius: 14px;
-    padding: 0.32rem;
+    padding: 0.34rem;
     backdrop-filter: blur(12px);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.95rem;
+    animation: ssBlurSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both;
 }
 
 .stTabs [data-baseweb="tab"] {
+    font-family: 'Outfit', sans-serif !important;
     border-radius: 10px !important;
-    padding: 0.48rem 1.05rem !important;
-    color: #94a3b8 !important;
+    padding: 0.50rem 1.12rem !important;
+    color: #cbd5e1 !important;
     font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
     border: 1px solid transparent !important;
     outline: none !important;
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
 
 .stTabs [data-baseweb="tab"]:hover {
-    color: #f8fafc !important;
-    background: rgba(148, 163, 184, 0.12) !important;
+    color: #fde68a !important;
+    background: rgba(139, 92, 246, 0.16) !important;
+    transform: translateY(-1px);
 }
 
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(192, 132, 252, 0.20)) !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(192, 132, 252, 0.48) !important;
-    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.20) !important;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.32), rgba(251, 191, 36, 0.16)) !important;
+    color: #fde68a !important;
+    border: 1px solid rgba(251, 191, 36, 0.50) !important;
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.15) !important;
 }
 
 .stTabs [data-baseweb="tab-highlight"],
@@ -298,177 +354,219 @@ div:has(> iframe[height="0"]) {
     display: none !important;
 }
 
-/* Spotlight Glass Cards */
+/* Spotlight Glass Cards + Subtle Rotating Border Sheen */
 .ss-card {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.15), transparent 58%),
-        linear-gradient(180deg, rgba(17, 13, 38, 0.80), rgba(10, 7, 24, 0.86));
+        radial-gradient(480px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(251, 191, 36, 0.13), transparent 58%),
+        linear-gradient(180deg, rgba(17, 13, 38, 0.82), rgba(10, 7, 24, 0.88));
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(167, 139, 250, 0.22);
+    border: 1px solid rgba(167, 139, 250, 0.24);
     border-radius: 18px;
-    padding: 1.35rem 1.45rem;
+    padding: 1.40rem 1.50rem;
     color: #f8fafc;
-    margin-bottom: 0.95rem;
+    margin-bottom: 1rem;
     box-shadow:
-        0 14px 36px rgba(4, 2, 18, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-    animation: ssFadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+        0 14px 36px rgba(4, 2, 18, 0.45),
+        inset 0 1px 0 rgba(253, 230, 138, 0.08);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    animation: ssBlurSlideUp 0.50s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .ss-card:hover {
-    border-color: rgba(192, 132, 252, 0.44);
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.45);
+    box-shadow:
+        0 18px 42px rgba(4, 2, 18, 0.55),
+        0 0 24px rgba(139, 92, 246, 0.16);
 }
 
 .ss-card-label {
-    font-size: 0.74rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.10em;
-    color: #94a3b8;
+    letter-spacing: 0.12em;
+    color: var(--ss-gold);
     font-weight: 700;
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.42rem;
 }
 
 .ss-english {
-    font-size: 1.62rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.72rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #fffbeb;
     letter-spacing: -0.02em;
-    line-height: 1.28;
-    margin-bottom: 0.48rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
 }
 
 .ss-marathi {
-    font-size: 1.18rem;
+    font-size: 1.20rem;
     font-weight: 600;
-    color: #d8b4fe;
-    margin-bottom: 0.85rem;
+    color: #fde68a;
+    margin-bottom: 0.88rem;
 }
 
 .ss-gloss-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-top: 0.4rem;
-    margin-bottom: 0.85rem;
+    gap: 0.45rem;
+    margin-top: 0.42rem;
+    margin-bottom: 0.90rem;
 }
 
 .ss-gloss-pill {
-    background: rgba(139, 92, 246, 0.16);
-    border: 1px solid rgba(167, 139, 250, 0.40);
-    color: #ddd6fe;
-    padding: 0.22rem 0.65rem;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fde68a;
+    padding: 0.24rem 0.68rem;
     border-radius: 9px;
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.82rem;
     font-weight: 600;
-    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
-    animation: ssPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, border-color 0.18s ease;
+    animation: ssPopSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.ss-gloss-pill:nth-child(1) { animation-delay: 0.04s; }
+.ss-gloss-pill:nth-child(2) { animation-delay: 0.09s; }
+.ss-gloss-pill:nth-child(3) { animation-delay: 0.14s; }
+.ss-gloss-pill:nth-child(4) { animation-delay: 0.19s; }
+.ss-gloss-pill:nth-child(5) { animation-delay: 0.24s; }
+.ss-gloss-pill:nth-child(6) { animation-delay: 0.29s; }
+
 .ss-gloss-pill:hover {
-    transform: translateY(-2px) scale(1.03);
-    background: rgba(168, 85, 247, 0.26);
+    transform: translateY(-2px) scale(1.05);
+    background: rgba(251, 191, 36, 0.18);
+    border-color: rgba(251, 191, 36, 0.68);
 }
 
 .ss-meta-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.55rem;
-    margin-top: 0.85rem;
+    gap: 0.58rem;
+    margin-top: 0.88rem;
 }
 
 .ss-meta-box {
-    background: rgba(30, 41, 59, 0.58);
-    border: 1px solid rgba(148, 163, 184, 0.16);
+    background: rgba(30, 24, 62, 0.64);
+    border: 1px solid rgba(167, 139, 250, 0.20);
     border-radius: 12px;
-    padding: 0.52rem 0.6rem;
+    padding: 0.55rem 0.62rem;
     text-align: center;
-    transition: border-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.22s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: ssPopSpring 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.ss-meta-box:nth-child(1) { animation-delay: 0.05s; }
+.ss-meta-box:nth-child(2) { animation-delay: 0.10s; }
+.ss-meta-box:nth-child(3) { animation-delay: 0.15s; }
+.ss-meta-box:nth-child(4) { animation-delay: 0.20s; }
+
 .ss-meta-box:hover {
-    border-color: rgba(192, 132, 252, 0.48);
-    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.56);
+    transform: translateY(-3px);
 }
 
 .ss-meta-val {
-    font-size: 1.02rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.08rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #fde68a;
 }
 
 .ss-meta-key {
     font-size: 0.69rem;
-    color: #94a3b8;
+    color: #cbd5e1;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
 }
 
 .ss-status-pill {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.34rem 0.85rem;
+    gap: 0.52rem;
+    padding: 0.38rem 0.92rem;
     border-radius: 999px;
-    font-size: 0.82rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.84rem;
     font-weight: 700;
-    margin-bottom: 0.75rem;
-    backdrop-filter: blur(8px);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.78rem;
+    backdrop-filter: blur(10px);
+    animation: ssPopSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-status-pill::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+    animation: ssOrbPulse 1.6s ease-in-out infinite;
 }
 
 .ss-status-signing {
-    background: rgba(139, 92, 246, 0.22);
-    border: 1px solid rgba(192, 132, 252, 0.55);
-    color: #e9d5ff;
+    background: rgba(139, 92, 246, 0.24);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
     animation: ssPulseGlow 1.8s infinite;
 }
 
 .ss-status-busy {
-    background: rgba(245, 158, 11, 0.18);
-    border: 1px solid rgba(251, 191, 36, 0.50);
+    background: rgba(245, 158, 11, 0.20);
+    border: 1px solid rgba(251, 191, 36, 0.58);
     color: #fcd34d;
     animation: ssPulseGlow 1.6s infinite;
 }
 
 .ss-status-idle {
-    background: rgba(148, 163, 184, 0.14);
-    border: 1px solid rgba(148, 163, 184, 0.28);
-    color: #cbd5e1;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    color: #fde68a;
 }
 
 .ss-history-item {
-    background: rgba(17, 13, 38, 0.68);
-    border: 1px solid rgba(167, 139, 250, 0.16);
-    border-left: 3px solid #a855f7;
+    background: rgba(17, 13, 38, 0.70);
+    border: 1px solid rgba(167, 139, 250, 0.18);
+    border-left: 3px solid var(--ss-gold);
     border-radius: 12px;
-    padding: 0.62rem 0.9rem;
-    margin-bottom: 0.5rem;
-    color: #e2e8f0;
+    padding: 0.65rem 0.92rem;
+    margin-bottom: 0.52rem;
+    color: #f1f5f9;
     backdrop-filter: blur(10px);
-    animation: ssFadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    animation: ssBlurSlideUp 0.40s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-history-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(251, 191, 36, 0.42);
 }
 
 /* Native Streamlit Widget Glass Polishing */
 .stButton > button,
 .stFormSubmitButton > button,
 .stDownloadButton > button {
+    font-family: 'Outfit', sans-serif !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.01em !important;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+    letter-spacing: 0.015em !important;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
 }
 
 .stButton > button[kind="primary"],
 .stFormSubmitButton > button[kind="primary"],
 button[data-testid="stBaseButton-primary"],
 button[data-testid="stBaseButton-primaryFormSubmit"] {
-    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%) !important;
-    border: 1px solid rgba(192, 132, 252, 0.45) !important;
-    color: #ffffff !important;
+    background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%) !important;
+    border: 1px solid rgba(251, 191, 36, 0.48) !important;
+    color: #fef3c7 !important;
     box-shadow: 0 8px 22px rgba(107, 18, 255, 0.30) !important;
 }
 
@@ -476,9 +574,11 @@ button[data-testid="stBaseButton-primaryFormSubmit"] {
 .stFormSubmitButton > button[kind="primary"]:hover,
 button[data-testid="stBaseButton-primary"]:hover,
 button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, #9333ea 0%, #6366f1 100%) !important;
-    box-shadow: 0 12px 28px rgba(139, 92, 246, 0.42) !important;
+    transform: translateY(-2px) scale(1.015);
+    background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%) !important;
+    border-color: rgba(251, 191, 36, 0.80) !important;
+    color: #ffffff !important;
+    box-shadow: 0 12px 30px rgba(251, 191, 36, 0.22) !important;
 }
 
 .stButton > button[kind="secondary"],
@@ -486,9 +586,9 @@ button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
 button[data-testid="stBaseButton-secondary"],
 button[data-testid="stBaseButton-secondaryFormSubmit"],
 .stDownloadButton > button {
-    background: rgba(17, 13, 38, 0.72) !important;
-    border: 1px solid rgba(167, 139, 250, 0.25) !important;
-    color: #e2e8f0 !important;
+    background: rgba(17, 13, 38, 0.74) !important;
+    border: 1px solid rgba(167, 139, 250, 0.28) !important;
+    color: #f1f5f9 !important;
     backdrop-filter: blur(10px);
 }
 
@@ -497,57 +597,65 @@ button[data-testid="stBaseButton-secondaryFormSubmit"],
 button[data-testid="stBaseButton-secondary"]:hover,
 button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .stDownloadButton > button:hover {
-    transform: translateY(-1px);
-    border-color: rgba(192, 132, 252, 0.58) !important;
-    color: #ffffff !important;
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.58) !important;
+    color: #fde68a !important;
 }
 
 [data-testid="stMetric"] {
     background:
-        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(168, 85, 247, 0.14), transparent 60%),
-        rgba(17, 13, 38, 0.76) !important;
-    border: 1px solid rgba(167, 139, 250, 0.20) !important;
-    border-top: 2px solid rgba(168, 85, 247, 0.65) !important;
+        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(251, 191, 36, 0.13), transparent 60%),
+        rgba(17, 13, 38, 0.78) !important;
+    border: 1px solid rgba(167, 139, 250, 0.22) !important;
+    border-top: 2px solid rgba(251, 191, 36, 0.70) !important;
     border-radius: 14px !important;
-    padding: 0.85rem 1rem !important;
+    padding: 0.90rem 1.05rem !important;
     backdrop-filter: blur(14px);
-    animation: ssFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease;
+    animation: ssBlurSlideUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    border-color: rgba(251, 191, 36, 0.52) !important;
 }
 
 [data-testid="stMetricValue"] {
-    color: #f8fafc !important;
+    font-family: 'Outfit', sans-serif !important;
+    color: #fde68a !important;
     font-weight: 800 !important;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #94a3b8 !important;
+    color: #cbd5e1 !important;
 }
 
 [data-testid="stForm"],
 [data-testid="stExpander"],
 [data-testid="stFileUploader"] > section {
-    background: rgba(13, 20, 38, 0.68) !important;
-    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    background: rgba(17, 13, 38, 0.72) !important;
+    border: 1px solid rgba(167, 139, 250, 0.22) !important;
     border-radius: 16px !important;
     backdrop-filter: blur(14px);
+    animation: ssBlurSlideUp 0.50s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .stTextInput input,
 .stNumberInput input,
 [data-baseweb="select"] > div {
-    background-color: rgba(15, 23, 42, 0.82) !important;
-    border-color: rgba(148, 163, 184, 0.24) !important;
+    background-color: rgba(15, 11, 34, 0.84) !important;
+    border-color: rgba(167, 139, 250, 0.28) !important;
     color: #f8fafc !important;
     border-radius: 10px !important;
 }
 
 [data-testid="stDataFrame"] {
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.20);
     border-radius: 14px;
     overflow: hidden;
 }
 
-/* React Bits <StaggeredMenu /> Docked Floating Navigation Drawer */
+/* React Bits <StaggeredMenu position="left" /> Floating Drawer (Left Side Only) */
 .ss-staggered-nav.staggered-menu-wrapper {
     position: fixed;
     inset: 0;
@@ -560,16 +668,21 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .ss-staggered-nav .staggered-menu-header {
     position: fixed;
     top: 10px;
-    right: 138px;
+    left: 56px;
+    right: auto;
     width: auto;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 0.75rem;
     padding: 0;
     background: transparent;
     pointer-events: none;
     z-index: 30;
+}
+
+.ss-staggered-nav[data-open="true"] .staggered-menu-header {
+    left: 24px;
 }
 
 .ss-staggered-nav .staggered-menu-header > * {
@@ -581,26 +694,27 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.44rem 0.92rem;
-    background: rgba(15, 23, 42, 0.78);
-    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 0.45rem 0.98rem;
+    background: rgba(17, 13, 38, 0.82);
+    border: 1px solid rgba(251, 191, 36, 0.42);
     border-radius: 999px;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     cursor: pointer;
-    color: #f8fafc;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 0.86rem;
+    color: #fde68a;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
     line-height: 1;
-    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
-    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    box-shadow: 0 8px 22px rgba(4, 2, 18, 0.45);
+    transition: border-color 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
 }
 
 .ss-staggered-nav .sm-toggle:hover {
-    border-color: rgba(56, 189, 248, 0.55);
-    background: rgba(15, 23, 42, 0.92);
-    transform: translateY(-1px);
+    border-color: rgba(251, 191, 36, 0.78);
+    background: rgba(30, 22, 66, 0.94);
+    transform: translateY(-1px) scale(1.03);
 }
 
 .ss-staggered-nav .sm-toggle-textWrap {
@@ -650,7 +764,8 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .ss-staggered-nav .sm-prelayers {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
+    right: auto;
     bottom: 0;
     width: clamp(290px, 34vw, 420px);
     pointer-events: none;
@@ -660,7 +775,8 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .ss-staggered-nav .sm-prelayer {
     position: absolute;
     top: 0;
-    right: 0;
+    left: 0;
+    right: auto;
     height: 100%;
     width: 100%;
 }
@@ -668,20 +784,21 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .ss-staggered-nav .staggered-menu-panel {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
+    right: auto;
     width: clamp(290px, 34vw, 420px);
     height: 100vh;
-    background: rgba(8, 13, 28, 0.95);
-    border-left: 1px solid rgba(148, 163, 184, 0.22);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    background: rgba(9, 6, 26, 0.96);
+    border-right: 1px solid rgba(251, 191, 36, 0.26);
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
     display: flex;
     flex-direction: column;
-    padding: 4.5rem 2rem 2rem 2rem;
+    padding: 4.6rem 2rem 2rem 2rem;
     overflow-y: auto;
     z-index: 20;
     pointer-events: auto;
-    box-shadow: -18px 0 48px rgba(2, 6, 23, 0.65);
+    box-shadow: 18px 0 48px rgba(4, 2, 18, 0.72);
 }
 
 .ss-staggered-nav:not([data-open]) .staggered-menu-panel,
@@ -690,11 +807,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-panel-brand {
+    font-family: 'Outfit', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #94a3b8;
+    color: var(--ss-gold);
     margin-bottom: 1.15rem;
 }
 
@@ -711,7 +829,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
+    gap: 0.9rem;
     counter-reset: smItem;
 }
 
@@ -727,16 +845,16 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     text-align: left;
     background: transparent;
     border: none;
-    padding: 0.28rem 2.2rem 0.28rem 0;
+    padding: 0.30rem 2.3rem 0.30rem 0;
     color: #f8fafc;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Outfit', sans-serif;
     font-weight: 800;
-    font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+    font-size: clamp(1.42rem, 2.1vw, 1.98rem);
     cursor: pointer;
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
-    transition: color 0.22s ease, transform 0.22s ease;
+    transition: color 0.22s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: inline-block;
 }
 
@@ -747,12 +865,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-panel-item:hover {
-    color: var(--sm-accent, #a855f7);
-    transform: translateX(4px);
+    color: var(--sm-accent, #fbbf24);
+    transform: translateX(6px);
 }
 
 .ss-staggered-nav .sm-panel-item[data-active="true"] {
-    color: var(--sm-accent, #a855f7);
+    color: var(--sm-accent, #fbbf24);
 }
 
 .ss-staggered-nav .sm-panel-item::after {
@@ -762,10 +880,10 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     top: 0.35em;
     right: 0.15rem;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--sm-accent, #a855f7);
-    letter-spacing: 0.04em;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--sm-accent, #fbbf24);
+    letter-spacing: 0.05em;
     pointer-events: none;
     user-select: none;
     opacity: var(--sm-num-opacity, 1);
@@ -773,18 +891,19 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 
 .ss-staggered-nav .sm-panel-sub {
     display: block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.78rem;
     font-weight: 500;
     text-transform: none;
     letter-spacing: 0.01em;
-    color: #94a3b8;
-    margin-top: 0.18rem;
+    color: #a5b4fc;
+    margin-top: 0.20rem;
 }
 
 .ss-staggered-nav .sm-socials {
     margin-top: auto;
     padding-top: 1.8rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    border-top: 1px solid rgba(251, 191, 36, 0.16);
     display: flex;
     flex-direction: column;
     gap: 0.65rem;
@@ -792,11 +911,12 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 
 .ss-staggered-nav .sm-socials-title {
     margin: 0;
+    font-family: 'Outfit', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--sm-accent, #a855f7);
+    color: var(--sm-accent, #fbbf24);
 }
 
 .ss-staggered-nav .sm-socials-list {
@@ -811,18 +931,18 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 .ss-staggered-nav .sm-socials-link {
     font-size: 0.92rem;
     font-weight: 600;
-    color: #cbd5e1;
+    color: #e2e8f0;
     text-decoration: none;
     transition: color 0.25s ease, opacity 0.25s ease;
 }
 
 .ss-staggered-nav .sm-socials-link:hover {
-    color: var(--sm-accent, #a855f7);
+    color: var(--sm-accent, #fbbf24);
 }
 
 @media (max-width: 768px) {
     .ss-staggered-nav .staggered-menu-header {
-        right: 68px;
+        left: 52px;
     }
     .ss-staggered-nav .staggered-menu-panel,
     .ss-staggered-nav .sm-prelayers {
@@ -836,8 +956,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 def _inject_parent_script(script_id: str, script_body: str) -> None:
     """
     Execute script_body once directly inside window.parent.document.head's realm
-    (not inside the ephemeral Streamlit iframe), so listeners/RAF loops never die
-    when Streamlit replaces or unmounts components.html iframes on reruns.
+    so listeners and animation loops survive Streamlit iframe replacements across reruns.
     """
     body_json = json.dumps(script_body)
     id_json = json.dumps(script_id)
@@ -870,9 +989,9 @@ def render_dark_veil(
     flow: float = 1.05,
     warp: float = 0.10,
     variation: int = 2,
-    brightness: float = 1.05,
-    sheen: float = 0.45,
-    glow: float = 0.45,
+    brightness: float = 0.86,
+    sheen: float = 0.38,
+    glow: float = 0.48,
     grain: float = 0.03,
     quality: float = 0.5,
     mouse_interaction: bool = True,
@@ -1192,9 +1311,9 @@ void main() {
 
       let s = {
         color: "#6b12ff", speed: 0.5, scale: 1.05, rotation: 0, flow: 1.05, warp: 0.1,
-        variation: 2, brightness: 0.82, sheen: 0.35, glow: 0.45, grain: 0.03,
+        variation: 2, brightness: 0.86, sheen: 0.38, glow: 0.48, grain: 0.03,
         quality: 0.5, mouseInteraction: true, mouseStrength: 1.0, intro: true,
-        fade: 0, opacity: 0.88, lightMode: false, paused: false
+        fade: 0, opacity: 0.90, lightMode: false, paused: false
       };
       const view = { width: 1, height: 1, fieldWidth: 1, fieldHeight: 1 };
       const pointer = { x: 0, y: 0, inside: false };
@@ -1424,11 +1543,12 @@ void main() {
 
 
 def render_spotlight_tracker() -> None:
-    """Attach cursor-tracking radial spotlight variables (--spot-x, --spot-y) to cards & metrics."""
+    """Attach cursor-tracking radial spotlight + React Bits CountUp number animation to cards & metrics."""
     spotlight_js = r"""
     (function () {
       if (window.__ssSpotlightAttached) return;
       window.__ssSpotlightAttached = true;
+
       document.addEventListener("mousemove", function (e) {
         const cards = document.querySelectorAll(".ss-card, .ss-hero, [data-testid='stMetric']");
         for (let i = 0; i < cards.length; i++) {
@@ -1439,27 +1559,69 @@ def render_spotlight_tracker() -> None:
           cards[i].style.setProperty("--spot-y", y.toFixed(1) + "%");
         }
       }, { passive: true });
+
+      // Smooth React Bits / anime.js style CountUp for pure numeric telemetry values
+      const runCountUps = () => {
+        const vals = document.querySelectorAll("[data-testid='stMetricValue'] div, .ss-meta-val");
+        vals.forEach(el => {
+          if (el.getAttribute("data-ss-counted")) return;
+          const raw = (el.textContent || "").trim();
+          const match = raw.match(/^([\d,]+)$/);
+          if (!match) return;
+          const target = parseInt(raw.replace(/,/g, ""), 10);
+          if (!Number.isFinite(target) || target <= 0) return;
+          el.setAttribute("data-ss-counted", "1");
+          const dur = 580;
+          const t0 = performance.now();
+          const step = now => {
+            const p = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const cur = Math.round(target * eased);
+            el.textContent = cur.toLocaleString();
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = raw;
+          };
+          requestAnimationFrame(step);
+        });
+      };
+
+      const countObs = new MutationObserver(runCountUps);
+      countObs.observe(document.body, { childList: true, subtree: true });
+      runCountUps();
     })();
     """
-    _inject_parent_script("ss-spotlight-js", spotlight_js)
+    _inject_parent_script("ss-spotlight-v2-js", spotlight_js)
 
 
 def render_staggered_menu(
     active_portal: str,
     active_workspace: str,
     admin_enabled: bool = True,
-    accent_color: str = "#a855f7",
+    accent_color: str = "#fbbf24",
 ) -> None:
     """
-    Mount/sync the React Bits <StaggeredMenu /> (GSAP animated staggered drawer & toggle)
-    in window.parent's persistent realm, wired to SignSetu's sidebar portals and workspaces.
+    Mount/sync the React Bits <StaggeredMenu position="left" /> (GSAP staggered drawer
+    from the left edge; right menu removed) in window.parent's persistent realm.
     """
     menu_engine_js = r"""
     (function () {
-      if (window.__ssStaggeredMenuEngine) return;
+      if (window.__ssStaggeredMenuEngineLeft) return;
 
       const doc = document;
       const win = window;
+
+      const ensureSidebarExpandedIfNeeded = () => {
+        const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+        if (sidebar && sidebar.querySelectorAll("label").length > 0) return false;
+        const expandBtn = doc.querySelector(
+          '[data-testid="stSidebarCollapsedControl"] button, button[aria-label*="Expand sidebar" i], button[aria-label*="Open sidebar" i]'
+        );
+        if (expandBtn) {
+          expandBtn.click();
+          return true;
+        }
+        return false;
+      };
 
       const clickRadioMatch = matchText => {
         if (!matchText) return false;
@@ -1479,8 +1641,35 @@ def render_staggered_menu(
       const flushPendingNav = () => {
         const pending = win.__ssPendingNav;
         if (!pending) return;
-        if (pending.workspace && clickRadioMatch(pending.workspace)) {
+        if (pending.action === "toggle_sidebar") {
+          const btn = doc.querySelector(
+            '[data-testid="stSidebarCollapsedControl"] button, [data-testid="stSidebarCollapseButton"] button, button[aria-label*="sidebar" i]'
+          );
+          if (btn) btn.click();
           win.__ssPendingNav = null;
+          return;
+        }
+        if (pending.portal && clickRadioMatch(pending.portal)) {
+          pending.portal = null;
+        }
+        if (!pending.portal && pending.workspace && clickRadioMatch(pending.workspace)) {
+          const shouldCollapse = !!pending.collapseAfter;
+          win.__ssPendingNav = null;
+          if (shouldCollapse) {
+            setTimeout(() => {
+              const cbtn = doc.querySelector('[data-testid="stSidebarCollapseButton"] button, button[aria-label*="Collapse sidebar" i]');
+              if (cbtn) cbtn.click();
+            }, 180);
+          }
+        } else if (!pending.portal && !pending.workspace) {
+          const shouldCollapse = !!pending.collapseAfter;
+          win.__ssPendingNav = null;
+          if (shouldCollapse) {
+            setTimeout(() => {
+              const cbtn = doc.querySelector('[data-testid="stSidebarCollapseButton"] button, button[aria-label*="Collapse sidebar" i]');
+              if (cbtn) cbtn.click();
+            }, 180);
+          }
         }
       };
 
@@ -1505,14 +1694,17 @@ def render_staggered_menu(
       };
 
       const buildShell = payload => {
-        let wrapper = doc.getElementById("ss-staggered-nav");
-        if (wrapper) return wrapper;
+        const existing = doc.getElementById("ss-staggered-nav");
+        if (existing && existing.getAttribute("data-position") === "left") {
+          return existing;
+        }
+        if (existing) existing.remove();
 
-        wrapper = doc.createElement("div");
+        const wrapper = doc.createElement("div");
         wrapper.id = "ss-staggered-nav";
         wrapper.className = "ss-staggered-nav staggered-menu-wrapper";
-        wrapper.setAttribute("data-position", "right");
-        wrapper.style.setProperty("--sm-accent", payload.accentColor || "#a855f7");
+        wrapper.setAttribute("data-position", "left");
+        wrapper.style.setProperty("--sm-accent", payload.accentColor || "#fbbf24");
 
         const prelayers = doc.createElement("div");
         prelayers.className = "sm-prelayers";
@@ -1581,8 +1773,9 @@ def render_staggered_menu(
           btn.type = "button";
           btn.className = "sm-panel-item";
           btn.setAttribute("data-index", String(idx + 1));
-          btn.setAttribute("data-portal", it.portal);
+          btn.setAttribute("data-portal", it.portal || "");
           if (it.workspace) btn.setAttribute("data-workspace", it.workspace);
+          if (it.action) btn.setAttribute("data-action", it.action);
 
           const lbl = doc.createElement("span");
           lbl.className = "sm-panel-itemLabel";
@@ -1607,7 +1800,7 @@ def render_staggered_menu(
               <a class="sm-socials-link" href="https://github.com/TejassJoshii/EDI-SignSetu" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
             </li>
             <li class="sm-socials-item">
-              <span class="sm-socials-link" style="opacity:0.7;cursor:default;">ISLVT + CSLRT + 61-Class</span>
+              <span class="sm-socials-link" style="opacity:0.78;cursor:default;">ISLVT + CSLRT + 61-Class</span>
             </li>
           </ul>
         `;
@@ -1622,9 +1815,10 @@ def render_staggered_menu(
         wrapper.appendChild(panel);
         doc.body.appendChild(wrapper);
 
+        // Left-side drawer starts offscreen at -100%
         const preLayerEls = Array.from(prelayers.querySelectorAll(".sm-prelayer"));
-        panel.style.transform = "translateX(100%)";
-        preLayerEls.forEach(el => (el.style.transform = "translateX(100%)"));
+        panel.style.transform = "translateX(-100%)";
+        preLayerEls.forEach(el => (el.style.transform = "translateX(-100%)"));
         lineV.style.transform = "translate(-50%, -50%) rotate(90deg)";
 
         let isOpen = false;
@@ -1640,11 +1834,11 @@ def render_staggered_menu(
 
           const g = gsapRef;
           if (!g) {
-            panel.style.transition = "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)";
-            panel.style.transform = isOpen ? "translateX(0%)" : "translateX(100%)";
+            panel.style.transition = "transform 0.44s cubic-bezier(0.22, 1, 0.36, 1)";
+            panel.style.transform = isOpen ? "translateX(0%)" : "translateX(-100%)";
             preLayerEls.forEach((el, i) => {
               el.style.transition = `transform ${0.34 + i * 0.06}s cubic-bezier(0.22, 1, 0.36, 1)`;
-              el.style.transform = isOpen ? "translateX(0%)" : "translateX(100%)";
+              el.style.transform = isOpen ? "translateX(0%)" : "translateX(-100%)";
             });
             icon.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
             icon.style.transform = isOpen ? "rotate(225deg)" : "rotate(0deg)";
@@ -1665,21 +1859,21 @@ def render_staggered_menu(
             g.to(textInner, { yPercent: -75, duration: 0.65, ease: "power4.out" });
             g.to(icon, { rotate: 225, duration: 0.75, ease: "power4.out", overwrite: "auto" });
 
-            g.set(itemEls, { yPercent: 130, rotate: 8 });
+            g.set(itemEls, { yPercent: 140, rotate: 10 });
             g.set(itemBtns, { "--sm-num-opacity": 0 });
             if (socialTitle) g.set(socialTitle, { opacity: 0 });
-            if (socialLinks.length) g.set(socialLinks, { y: 20, opacity: 0 });
+            if (socialLinks.length) g.set(socialLinks, { y: 24, opacity: 0 });
 
             const tl = g.timeline();
             preLayerEls.forEach((el, i) => {
-              tl.fromTo(el, { xPercent: 100, x: 0 }, { xPercent: 0, x: 0, duration: 0.48, ease: "power4.out" }, i * 0.065);
+              tl.fromTo(el, { xPercent: -100, x: 0 }, { xPercent: 0, x: 0, duration: 0.48, ease: "power4.out" }, i * 0.07);
             });
-            const panelAt = preLayerEls.length * 0.065 + 0.06;
-            tl.fromTo(panel, { xPercent: 100, x: 0 }, { xPercent: 0, x: 0, duration: 0.62, ease: "power4.out" }, panelAt);
+            const panelAt = preLayerEls.length * 0.07 + 0.06;
+            tl.fromTo(panel, { xPercent: -100, x: 0 }, { xPercent: 0, x: 0, duration: 0.64, ease: "power4.out" }, panelAt);
             tl.to(itemEls, {
               yPercent: 0,
               rotate: 0,
-              duration: 0.85,
+              duration: 0.88,
               ease: "power4.out",
               stagger: { each: 0.09, from: "start" }
             }, panelAt + 0.12);
@@ -1689,7 +1883,7 @@ def render_staggered_menu(
               ease: "power2.out",
               stagger: { each: 0.08, from: "start" }
             }, panelAt + 0.22);
-            if (socialTitle) tl.to(socialTitle, { opacity: 1, duration: 0.4, ease: "power2.out" }, panelAt + 0.28);
+            if (socialTitle) tl.to(socialTitle, { opacity: 1, duration: 0.42, ease: "power2.out" }, panelAt + 0.28);
             if (socialLinks.length) {
               tl.to(socialLinks, {
                 y: 0,
@@ -1706,7 +1900,7 @@ def render_staggered_menu(
             g.to(textInner, { yPercent: -75, duration: 0.52, ease: "power4.out" });
             g.to(icon, { rotate: 0, duration: 0.35, ease: "power3.inOut", overwrite: "auto" });
             g.to([...preLayerEls, panel], {
-              xPercent: 100,
+              xPercent: -100,
               x: 0,
               duration: 0.34,
               ease: "power3.in",
@@ -1730,21 +1924,33 @@ def render_staggered_menu(
         list.addEventListener("click", ev => {
           const btn = ev.target.closest(".sm-panel-item");
           if (!btn) return;
-          const targetPortal = btn.getAttribute("data-portal");
+          const action = btn.getAttribute("data-action") || "";
+          const targetPortal = btn.getAttribute("data-portal") || "";
           const targetWorkspace = btn.getAttribute("data-workspace") || "";
           setOpen(false);
 
-          win.__ssPendingNav = targetWorkspace ? { workspace: targetWorkspace } : null;
-          clickRadioMatch(targetPortal);
-          setTimeout(flushPendingNav, 180);
-          setTimeout(flushPendingNav, 450);
+          if (action) {
+            win.__ssPendingNav = { action: action };
+            flushPendingNav();
+            return;
+          }
+
+          const openedSidebar = ensureSidebarExpandedIfNeeded();
+          win.__ssPendingNav = {
+            portal: targetPortal || null,
+            workspace: targetWorkspace || null,
+            collapseAfter: openedSidebar
+          };
+          setTimeout(flushPendingNav, openedSidebar ? 120 : 0);
+          setTimeout(flushPendingNav, 280);
+          setTimeout(flushPendingNav, 550);
         });
 
         ensureGsap(g => {
           gsapRef = g;
           if (g) {
             g.set([panel, ...preLayerEls], { clearProps: "transform" });
-            g.set([panel, ...preLayerEls], { xPercent: 100, x: 0, opacity: 1 });
+            g.set([panel, ...preLayerEls], { xPercent: -100, x: 0, opacity: 1 });
             g.set(lineH, { transformOrigin: "50% 50%", rotate: 0 });
             g.set(lineV, { transformOrigin: "50% 50%", rotate: 90 });
             g.set(icon, { transformOrigin: "50% 50%", rotate: 0 });
@@ -1756,14 +1962,15 @@ def render_staggered_menu(
         return wrapper;
       };
 
-      window.__ssStaggeredMenuEngine = {
+      window.__ssStaggeredMenuEngineLeft = {
         update: function (payload) {
           const wrapper = buildShell(payload);
-          wrapper.style.setProperty("--sm-accent", payload.accentColor || "#a855f7");
+          wrapper.style.setProperty("--sm-accent", payload.accentColor || "#fbbf24");
           const btns = wrapper.querySelectorAll(".sm-panel-item[data-portal]");
           btns.forEach(btn => {
             const p = btn.getAttribute("data-portal");
             const w = btn.getAttribute("data-workspace") || "";
+            if (!p) return;
             const active =
               (payload.activePortal.includes(p)) &&
               (!w || payload.activeWorkspace.includes(w.slice(0, 10)));
@@ -1775,11 +1982,11 @@ def render_staggered_menu(
       };
 
       if (window.__ssMenuPending) {
-        window.__ssStaggeredMenuEngine.update(window.__ssMenuPending);
+        window.__ssStaggeredMenuEngineLeft.update(window.__ssMenuPending);
       }
     })();
     """
-    _inject_parent_script("ss-staggered-menu-engine-js", menu_engine_js)
+    _inject_parent_script("ss-staggered-menu-left-js", menu_engine_js)
 
     items = [
         {
@@ -1804,6 +2011,15 @@ def render_staggered_menu(
                 "workspace": "",
             }
         )
+    items.append(
+        {
+            "label": "Settings Sidebar",
+            "sub": "Toggle live camera sliders, vocabulary & voice mode",
+            "portal": "",
+            "workspace": "",
+            "action": "toggle_sidebar",
+        }
+    )
 
     state_payload = json.dumps(
         {
@@ -1811,7 +2027,7 @@ def render_staggered_menu(
             "activePortal": active_portal,
             "activeWorkspace": active_workspace,
             "accentColor": accent_color,
-            "colors": ["#c084fc", "#8b5cf6", "#5b21b6"],
+            "colors": ["#fde68a", "#a855f7", "#5b21b6"],
         }
     )
     components.html(
@@ -1821,7 +2037,7 @@ def render_staggered_menu(
             const win = window.parent || window;
             const p = {state_payload};
             win.__ssMenuPending = p;
-            if (win.__ssStaggeredMenuEngine) win.__ssStaggeredMenuEngine.update(p);
+            if (win.__ssStaggeredMenuEngineLeft) win.__ssStaggeredMenuEngineLeft.update(p);
           }})();
         </script>
         """,
