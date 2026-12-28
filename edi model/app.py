@@ -82,9 +82,12 @@ def render_speech_button(text: str, key_suffix: str, auto_play: bool = True):
     components.html(
         f"""
         <button id="b_{key_suffix}" style="
-            background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);color:#fff;border:none;border-radius:10px;
-            padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;">
-            🔊 Speak translation
+            display:inline-flex;align-items:center;gap:8px;
+            background:linear-gradient(135deg,#7c3aed 0%,#4c1d95 100%);
+            color:#fef3c7;border:1px solid rgba(251,191,36,0.45);border-radius:10px;
+            padding:8px 16px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;cursor:pointer;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+            <span>Speak Translation</span>
         </button>
         <script>
           const text = {json.dumps(text)};
@@ -215,9 +218,9 @@ def _draw_holistic_overlay(bgr_img, result):
 
 with st.sidebar:
     st.markdown("### 🤟 SignSetu Navigation")
-    portal_options = ["👤 User Translator"]
+    portal_options = ["User Translator"]
     if os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user":
-        portal_options.append("🔒 Admin Studio")
+        portal_options.append("Admin Studio")
     portal_mode = st.radio(
         "Interface Mode",
         portal_options,
@@ -226,7 +229,7 @@ with st.sidebar:
     )
     st.divider()
 
-if portal_mode == "👤 User Translator":
+if portal_mode == "User Translator":
     with st.sidebar:
         st.markdown("#### Translator Controls")
         app_mode = st.radio(
@@ -242,12 +245,12 @@ else:
     speak_on = False
 
 ui.render_dark_veil(
-    color="#8b5cf6" if portal_mode == "🔒 Admin Studio" else "#6b12ff",
+    color="#8b5cf6" if portal_mode == "Admin Studio" else "#6b12ff",
     speed=0.50,
     scale=1.08,
     flow=1.05,
     warp=0.10,
-    variation=3 if portal_mode == "🔒 Admin Studio" else 2,
+    variation=3 if portal_mode == "Admin Studio" else 2,
     brightness=0.86,
     sheen=0.38,
     glow=0.48,
@@ -262,15 +265,21 @@ ui.render_staggered_menu(
     active_portal=portal_mode,
     active_workspace=app_mode,
     admin_enabled=os.environ.get("SIGNSETU_PORTAL", "").strip().lower() != "user",
-    accent_color="#fbbf24" if portal_mode == "🔒 Admin Studio" else "#f59e0b",
+    accent_color="#fbbf24" if portal_mode == "Admin Studio" else "#f59e0b",
 )
 
-if portal_mode == "🔒 Admin Studio":
+if portal_mode == "Admin Studio":
     if not st.session_state.get("admin_authenticated", False):
         st.markdown(
             """
             <div class="ss-hero ss-hero-locked">
-              <div class="ss-hero-title"><span class="ss-hero-icon">🔒</span><span>Admin Studio Locked</span></div>
+              <div class="ss-hero-eyebrow">RESTRICTED WORKSPACE · PBKDF2 GUARD</div>
+              <div class="ss-hero-title">
+                <span class="ss-hero-icon ss-svg-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                </span>
+                <span>Admin Studio Locked</span>
+              </div>
               <div class="ss-hero-sub">Restricted area — dataset management and model retraining require administrator credentials.</div>
             </div>
             """,
@@ -289,7 +298,7 @@ if portal_mode == "🔒 Admin Studio":
                 st.markdown("#### Administrator Sign In")
                 in_user = st.text_input("Username", placeholder="Enter admin username")
                 in_pass = st.text_input("Password", type="password", placeholder="Enter admin password")
-                submitted = st.form_submit_button("🔓 Unlock Admin Studio", type="primary", use_container_width=True)
+                submitted = st.form_submit_button("Unlock Admin Studio", type="primary", use_container_width=True)
             if submitted:
                 if admin_utils.verify_admin_credentials(in_user, in_pass):
                     st.session_state["admin_authenticated"] = True
@@ -311,8 +320,8 @@ if portal_mode == "🔒 Admin Studio":
     train_status = admin_utils.read_training_status()
 
     with st.sidebar:
-        st.success(f"🔓 Signed in as `{st.session_state.get('admin_user', 'admin')}`")
-        if st.button("🔒 Lock / Log Out Admin", use_container_width=True):
+        st.success(f"Signed in as `{st.session_state.get('admin_user', 'admin')}`")
+        if st.button("Lock / Log Out Admin", use_container_width=True):
             st.session_state["admin_authenticated"] = False
             st.session_state.pop("admin_user", None)
             st.rerun()
@@ -333,11 +342,11 @@ if portal_mode == "🔒 Admin Studio":
             eval_sources = ("islvt", "cslrt")
         else:
             eval_sources = None
-        if st.button("♻️ Reload Model & Cache", use_container_width=True):
+        if st.button("Reload Model & Cache", use_container_width=True):
             get_isl_bundle.clear()
             get_isl_split_rows.clear()
             st.rerun()
-        with st.expander("🔑 Change Admin Password", expanded=False):
+        with st.expander("Change Admin Password", expanded=False):
             with st.form("change_admin_pw_form", clear_on_submit=True):
                 new_u = st.text_input("New Username", value=st.session_state.get("admin_user", "admin"))
                 new_p = st.text_input("New Password (min 6 chars)", type="password")
@@ -356,7 +365,8 @@ if portal_mode == "🔒 Admin Studio":
     st.markdown(
         f"""
         <div class="ss-hero ss-hero-admin">
-          <div class="ss-hero-title"><span class="ss-hero-icon">🛠️</span><span>SignSetu · Admin Studio</span></div>
+          <div class="ss-hero-eyebrow">ADMINISTRATOR CONSOLE · CORPUS &amp; TRAINING</div>
+          <div class="ss-hero-title"><span class="ss-hero-icon">🤟</span><span>SignSetu · Admin Studio</span></div>
           <div class="ss-hero-sub">Dataset inspection, custom video ingestion, model training &amp; held-out clip evaluation</div>
           <div class="ss-badges">
             <span class="ss-badge ss-badge-green">{len(meta_df)} Total Clips</span>
@@ -364,13 +374,23 @@ if portal_mode == "🔒 Admin Studio":
             <span class="ss-badge">{int(meta_df['gloss'].nunique()) if not meta_df.empty else 0} Classes &amp; Sentences</span>
             <span class="ss-badge">{len(vocab_map)} Gloss Tokens</span>
           </div>
+          <div class="ss-marquee-wrap"><div class="ss-marquee-track">
+            <span>CORPUS MANAGEMENT</span><span class="ss-dot"></span>
+            <span>1,633-D HOLISTIC EXTRACTION</span><span class="ss-dot"></span>
+            <span>BI-LSTM + CTC BEAM TRAINING</span><span class="ss-dot"></span>
+            <span>HELD-OUT CHECKPOINT EVALUATION</span><span class="ss-dot"></span>
+            <span>CORPUS MANAGEMENT</span><span class="ss-dot"></span>
+            <span>1,633-D HOLISTIC EXTRACTION</span><span class="ss-dot"></span>
+            <span>BI-LSTM + CTC BEAM TRAINING</span><span class="ss-dot"></span>
+            <span>HELD-OUT CHECKPOINT EVALUATION</span>
+          </div></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
     tab_ds_stats, tab_add_data, tab_train, tab_ds_eval = st.tabs(
-        ["📊 Dataset Overview", "➕ Add Training Data", "🚀 Model Training", "🧪 Dataset Explorer"]
+        ["Dataset Overview", "Add Training Data", "Model Training", "Dataset Explorer"]
     )
 
     with tab_ds_stats:
@@ -413,7 +433,7 @@ if portal_mode == "🔒 Admin Studio":
         if os.path.exists(meta_csv_path):
             with open(meta_csv_path, "rb") as mf:
                 st.download_button(
-                    "⬇️ Download metadata.csv",
+                    "Download metadata.csv",
                     data=mf.read(),
                     file_name="metadata.csv",
                     mime="text/csv",
@@ -448,7 +468,7 @@ if portal_mode == "🔒 Admin Studio":
                 key="admin_add_vid",
             )
             add_btn = st.button(
-                "➕ Extract Landmarks & Add Clip",
+                "Extract Landmarks & Add Clip",
                 type="primary",
                 use_container_width=True,
                 disabled=(new_vid is None or not in_gloss.strip()),
@@ -493,7 +513,7 @@ if portal_mode == "🔒 Admin Studio":
                     hide_index=True,
                 )
                 del_target = st.selectbox("Select custom clip to remove", custom_df["filename"].tolist())
-                if st.button("🗑️ Remove Selected Custom Clip", use_container_width=True):
+                if st.button("Remove Selected Custom Clip", use_container_width=True):
                     if admin_utils.delete_custom_sample(del_target, isl.BASE):
                         get_isl_split_rows.clear()
                         st.success(f"Removed `{del_target}`.")
@@ -511,7 +531,7 @@ if portal_mode == "🔒 Admin Studio":
             b_col1, b_col2 = st.columns(2)
             with b_col1:
                 if st.button(
-                    "🚀 Start Training",
+                    "Start Training",
                     type="primary",
                     use_container_width=True,
                     disabled=train_status["running"],
@@ -530,7 +550,7 @@ if portal_mode == "🔒 Admin Studio":
                         st.error(f"Could not start training: {exc}")
             with b_col2:
                 if st.button(
-                    "⏹️ Stop Training",
+                    "Stop Training",
                     use_container_width=True,
                     disabled=not train_status["running"],
                 ):
@@ -538,7 +558,7 @@ if portal_mode == "🔒 Admin Studio":
                     st.warning("Stopped active training process.")
                     st.rerun()
 
-            if st.button("♻️ Reload Latest Checkpoint into App", use_container_width=True):
+            if st.button("Reload Latest Checkpoint into App", use_container_width=True):
                 get_isl_bundle.clear()
                 st.success("Cleared cached weights; translator will use the latest checkpoint.")
 
@@ -694,6 +714,7 @@ elif app_mode == "ISL Sentence Translator":
     st.markdown(
         f"""
         <div class="ss-hero">
+          <div class="ss-hero-eyebrow">INDIAN SIGN LANGUAGE · REAL-TIME TRANSLATION</div>
           <div class="ss-hero-title"><span class="ss-hero-icon">🤟</span><span>SignSetu</span></div>
           <div class="ss-hero-sub">Real-time Indian Sign Language to English &amp; Marathi translation</div>
           <div class="ss-badges">
@@ -702,13 +723,23 @@ elif app_mode == "ISL Sentence Translator":
             <span class="ss-badge">272-Dim View-Invariant Features</span>
             <span class="ss-badge">ISLVT + CSLRT + 61-Class ISL</span>
           </div>
+          <div class="ss-marquee-wrap"><div class="ss-marquee-track">
+            <span>REAL-TIME WEBRTC HOLISTIC TRACKING</span><span class="ss-dot"></span>
+            <span>272-DIM VIEW-INVARIANT POSE + HANDS</span><span class="ss-dot"></span>
+            <span>CTC BEAM SEARCH + BILINGUAL PHRASE DECODING</span><span class="ss-dot"></span>
+            <span>ENGLISH &amp; MARATHI VOICE SYNTHESIS</span><span class="ss-dot"></span>
+            <span>REAL-TIME WEBRTC HOLISTIC TRACKING</span><span class="ss-dot"></span>
+            <span>272-DIM VIEW-INVARIANT POSE + HANDS</span><span class="ss-dot"></span>
+            <span>CTC BEAM SEARCH + BILINGUAL PHRASE DECODING</span><span class="ss-dot"></span>
+            <span>ENGLISH &amp; MARATHI VOICE SYNTHESIS</span>
+          </div></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
     tab_live, tab_upload = st.tabs(
-        ["📹 Live ISL Translation", "📁 Upload ISL Video"]
+        ["Live ISL Translation", "Upload ISL Video"]
     )
 
     class ISLLiveProcessor(VideoProcessorBase):
@@ -1008,12 +1039,12 @@ elif app_mode == "ISL Sentence Translator":
                 )
                 btn_c1, btn_c2 = st.columns(2)
                 with btn_c1:
-                    if st.button("⚡ Translate Buffer Now", type="primary", use_container_width=True):
+                    if st.button("Translate Buffer Now", type="primary", use_container_width=True):
                         if ctx.video_processor:
                             if not ctx.video_processor.trigger_manual_translate():
                                 st.toast("Hold your hands up to capture at least 10 frames first.")
                 with btn_c2:
-                    if st.button("🗑️ Clear Live Transcript", use_container_width=True):
+                    if st.button("Clear Live Transcript", use_container_width=True):
                         if ctx.video_processor:
                             ctx.video_processor.clear_all()
 
@@ -1099,7 +1130,7 @@ elif app_mode == "ISL Sentence Translator":
 
                 render_isl_live_panel()
 
-            with st.expander("📖 Supported Live Signs & Sentences Reference", expanded=False):
+            with st.expander("Supported Live Signs & Sentences Reference", expanded=False):
                 st.caption("For the highest live accuracy (~99%), select **61 Everyday Signs & Phrases** in the left sidebar, sit at arm's length so head + chest + both hands show clearly, sign naturally (~2–4 s), then lower hands out of view.")
                 vid61_items = sorted(
                     {
@@ -1188,6 +1219,7 @@ else:
     st.markdown(
         """
         <div class="ss-hero">
+          <div class="ss-hero-eyebrow">FAST DIGIT CLASSIFIER · 0 TO 10</div>
           <div class="ss-hero-title"><span class="ss-hero-icon">🤟</span><span>SignSetu · Quick Signs (0–10)</span></div>
           <div class="ss-hero-sub">Fast sliding-window hand classifier for digits 0–10 via video upload or live webcam</div>
         </div>
@@ -1195,7 +1227,7 @@ else:
         unsafe_allow_html=True,
     )
 
-    tab_live, tab_video = st.tabs(["📷 Live Camera", "📁 Upload Video"])
+    tab_live, tab_video = st.tabs(["Live Camera", "Upload Video"])
 
     class LiveProcessor(VideoProcessorBase):
         def __init__(self):
@@ -1245,7 +1277,7 @@ else:
                     rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
                     async_processing=True,
                 )
-                if st.button("🗑️ Clear Live Text", use_container_width=True) and ctx.video_processor:
+                if st.button("Clear Live Text", use_container_width=True) and ctx.video_processor:
                     ctx.video_processor.builder.sentences.clear()
                     ctx.video_processor.builder.words.clear()
             with col_q_r:
