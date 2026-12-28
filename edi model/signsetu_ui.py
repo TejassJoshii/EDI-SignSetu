@@ -1,0 +1,1829 @@
+"""
+signsetu_ui.py
+UI theme CSS and React Bits-inspired interactive visual modules (<DarkVeil /> WebGL2 background
+and <StaggeredMenu /> GSAP navigation drawer) adapted cleanly for SignSetu's Streamlit runtime.
+"""
+
+import json
+import streamlit.components.v1 as components
+
+
+def get_signsetu_css() -> str:
+    """Return global glassmorphic dark-mode CSS designed to sit above the WebGL2 DarkVeil canvas."""
+    return """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+    --ss-bg: #050814;
+    --ss-surface: rgba(13, 20, 38, 0.70);
+    --ss-surface-strong: rgba(15, 23, 42, 0.88);
+    --ss-border: rgba(148, 163, 184, 0.16);
+    --ss-border-glow: rgba(56, 189, 248, 0.42);
+    --ss-emerald: #34d399;
+    --ss-cyan: #38bdf8;
+    --ss-indigo: #818cf8;
+    --ss-text: #f8fafc;
+    --ss-muted: #94a3b8;
+}
+
+@keyframes ssShine {
+    0% { background-position: 200% center; }
+    100% { background-position: -200% center; }
+}
+
+@keyframes ssFadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ssPopIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ssPulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+    50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+
+/* Global Obsidian Base - lets fixed WebGL2 DarkVeil shine cleanly beneath cards */
+html, body {
+    background-color: var(--ss-bg) !important;
+    color: var(--ss-text) !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stApp"] {
+    background: transparent !important;
+    color: var(--ss-text) !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+[data-testid="stMain"] {
+    position: relative;
+    z-index: 2;
+    background: transparent !important;
+}
+
+[data-testid="stHeader"] {
+    background: rgba(5, 8, 20, 0.42) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    z-index: 10 !important;
+}
+
+.main .block-container {
+    position: relative;
+    z-index: 2;
+    padding-top: 1.4rem;
+    padding-bottom: 2.8rem;
+    max-width: 1240px;
+}
+
+/* Collapse zero-height helper iframes cleanly */
+[data-testid="stElementContainer"]:has(iframe[height="0"]),
+div:has(> iframe[height="0"]) {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Ambient fallback layer beneath WebGL2 canvas */
+#ss-darkveil-root {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+    background:
+        radial-gradient(ellipse 75% 55% at 50% 10%, rgba(16, 185, 129, 0.10), transparent 72%),
+        #050814;
+}
+
+#ss-darkveil-root .dark-veil-canvas {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Frosted Glass Sidebar */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, rgba(8, 13, 28, 0.90) 0%, rgba(5, 8, 20, 0.94) 100%) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(148, 163, 184, 0.14) !important;
+    z-index: 20 !important;
+}
+
+[data-testid="stSidebar"] * {
+    color: #e2e8f0;
+}
+
+[data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
+    color: #f8fafc !important;
+    letter-spacing: -0.01em;
+}
+
+[data-testid="stAppViewContainer"] p,
+[data-testid="stAppViewContainer"] label,
+[data-testid="stAppViewContainer"] h1,
+[data-testid="stAppViewContainer"] h2,
+[data-testid="stAppViewContainer"] h3,
+[data-testid="stAppViewContainer"] h4 {
+    color: #f1f5f9;
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: #94a3b8 !important;
+}
+
+/* Hero Glass Banner + Shiny Gradient Text */
+.ss-hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(13, 22, 44, 0.80) 0%, rgba(15, 23, 42, 0.76) 50%, rgba(6, 78, 59, 0.50) 100%);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(52, 211, 153, 0.30);
+    border-radius: 22px;
+    padding: 1.45rem 1.75rem;
+    margin-bottom: 1.3rem;
+    color: #f8fafc;
+    box-shadow:
+        0 18px 45px rgba(2, 6, 23, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    animation: ssFadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-hero-locked {
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(129, 140, 248, 0.18), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(49, 46, 129, 0.68) 55%, rgba(15, 23, 42, 0.84) 100%);
+    border-color: rgba(129, 140, 248, 0.36);
+}
+
+.ss-hero-admin {
+    background:
+        radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.82) 0%, rgba(30, 27, 75, 0.72) 55%, rgba(15, 118, 110, 0.58) 100%);
+    border-color: rgba(56, 189, 248, 0.34);
+}
+
+.ss-hero-title {
+    font-size: 2.05rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: linear-gradient(110deg, #ffffff 25%, #6ee7b7 45%, #7dd3fc 60%, #ffffff 80%);
+    background-size: 240% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ssShine 6.5s linear infinite;
+}
+
+.ss-hero-icon {
+    -webkit-text-fill-color: initial;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.ss-hero-sub {
+    color: #cbd5e1 !important;
+    font-size: 0.98rem;
+    margin: 0 0 0.95rem 0;
+}
+
+.ss-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.52rem;
+}
+
+.ss-badge {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: #e2e8f0;
+    padding: 0.3rem 0.82rem;
+    border-radius: 999px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    animation: ssPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-badge:nth-child(1) { animation-delay: 0.05s; }
+.ss-badge:nth-child(2) { animation-delay: 0.11s; }
+.ss-badge:nth-child(3) { animation-delay: 0.17s; }
+.ss-badge:nth-child(4) { animation-delay: 0.23s; }
+
+.ss-badge:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.55);
+}
+
+.ss-badge-green {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(52, 211, 153, 0.48);
+    color: #6ee7b7;
+}
+
+/* Segmented Frosted Pill Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    width: fit-content;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 14px;
+    padding: 0.32rem;
+    backdrop-filter: blur(12px);
+    margin-bottom: 0.9rem;
+}
+
+.stTabs [data-baseweb="tab"] {
+    border-radius: 10px !important;
+    padding: 0.48rem 1.05rem !important;
+    color: #94a3b8 !important;
+    font-weight: 600 !important;
+    border: 1px solid transparent !important;
+    outline: none !important;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: #f8fafc !important;
+    background: rgba(148, 163, 184, 0.12) !important;
+}
+
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(56, 189, 248, 0.20)) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(52, 211, 153, 0.44) !important;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.16) !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] {
+    display: none !important;
+}
+
+/* Spotlight Glass Cards */
+.ss-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(460px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.13), transparent 58%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.78), rgba(10, 16, 32, 0.84));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    border-radius: 18px;
+    padding: 1.35rem 1.45rem;
+    color: #f8fafc;
+    margin-bottom: 0.95rem;
+    box-shadow:
+        0 14px 36px rgba(2, 6, 23, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    animation: ssFadeSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-card:hover {
+    border-color: rgba(56, 189, 248, 0.38);
+}
+
+.ss-card-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.ss-english {
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
+    margin-bottom: 0.48rem;
+}
+
+.ss-marathi {
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: #6ee7b7;
+    margin-bottom: 0.85rem;
+}
+
+.ss-gloss-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.ss-gloss-pill {
+    background: rgba(56, 189, 248, 0.13);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #7dd3fc;
+    padding: 0.22rem 0.65rem;
+    border-radius: 9px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+    animation: ssPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ss-gloss-pill:hover {
+    transform: translateY(-2px) scale(1.03);
+    background: rgba(56, 189, 248, 0.22);
+}
+
+.ss-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+}
+
+.ss-meta-box {
+    background: rgba(30, 41, 59, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    padding: 0.52rem 0.6rem;
+    text-align: center;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ss-meta-box:hover {
+    border-color: rgba(52, 211, 153, 0.42);
+    transform: translateY(-2px);
+}
+
+.ss-meta-val {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.ss-meta-key {
+    font-size: 0.69rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.ss-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.34rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    backdrop-filter: blur(8px);
+}
+
+.ss-status-signing {
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(52, 211, 153, 0.52);
+    color: #6ee7b7;
+    animation: ssPulseGlow 1.8s infinite;
+}
+
+.ss-status-busy {
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.50);
+    color: #fcd34d;
+    animation: ssPulseGlow 1.6s infinite;
+}
+
+.ss-status-idle {
+    background: rgba(148, 163, 184, 0.14);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: #cbd5e1;
+}
+
+.ss-history-item {
+    background: rgba(15, 23, 42, 0.66);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-left: 3px solid #34d399;
+    border-radius: 12px;
+    padding: 0.62rem 0.9rem;
+    margin-bottom: 0.5rem;
+    color: #e2e8f0;
+    backdrop-filter: blur(10px);
+    animation: ssFadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Native Streamlit Widget Glass Polishing */
+.stButton > button,
+.stFormSubmitButton > button,
+.stDownloadButton > button {
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.01em !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.stButton > button[kind="primary"],
+.stFormSubmitButton > button[kind="primary"],
+button[data-testid="stBaseButton-primary"],
+button[data-testid="stBaseButton-primaryFormSubmit"] {
+    background: linear-gradient(135deg, #059669 0%, #0369a1 100%) !important;
+    border: 1px solid rgba(110, 231, 183, 0.40) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stFormSubmitButton > button[kind="primary"]:hover,
+button[data-testid="stBaseButton-primary"]:hover,
+button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #10b981 0%, #0284c7 100%) !important;
+    box-shadow: 0 12px 28px rgba(14, 165, 233, 0.36) !important;
+}
+
+.stButton > button[kind="secondary"],
+.stFormSubmitButton > button[kind="secondary"],
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-secondaryFormSubmit"],
+.stDownloadButton > button {
+    background: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    color: #e2e8f0 !important;
+    backdrop-filter: blur(10px);
+}
+
+.stButton > button[kind="secondary"]:hover,
+.stFormSubmitButton > button[kind="secondary"]:hover,
+button[data-testid="stBaseButton-secondary"]:hover,
+button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
+.stDownloadButton > button:hover {
+    transform: translateY(-1px);
+    border-color: rgba(56, 189, 248, 0.5) !important;
+    color: #ffffff !important;
+}
+
+[data-testid="stMetric"] {
+    background:
+        radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 20%), rgba(56, 189, 248, 0.12), transparent 60%),
+        rgba(13, 20, 38, 0.74) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-top: 2px solid rgba(52, 211, 153, 0.55) !important;
+    border-radius: 14px !important;
+    padding: 0.85rem 1rem !important;
+    backdrop-filter: blur(14px);
+    animation: ssFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-testid="stMetricValue"] {
+    color: #f8fafc !important;
+    font-weight: 800 !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94a3b8 !important;
+}
+
+[data-testid="stForm"],
+[data-testid="stExpander"],
+[data-testid="stFileUploader"] > section {
+    background: rgba(13, 20, 38, 0.68) !important;
+    border: 1px solid rgba(148, 163, 184, 0.18) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(14px);
+}
+
+.stTextInput input,
+.stNumberInput input,
+[data-baseweb="select"] > div {
+    background-color: rgba(15, 23, 42, 0.82) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f8fafc !important;
+    border-radius: 10px !important;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* React Bits <StaggeredMenu /> Docked Floating Navigation Drawer */
+.ss-staggered-nav.staggered-menu-wrapper {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000050;
+    pointer-events: none;
+}
+
+.ss-staggered-nav .staggered-menu-header {
+    position: fixed;
+    top: 10px;
+    right: 138px;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.ss-staggered-nav .staggered-menu-header > * {
+    pointer-events: auto;
+}
+
+.ss-staggered-nav .sm-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.44rem 0.92rem;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    cursor: pointer;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
+    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.ss-staggered-nav .sm-toggle:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    background: rgba(15, 23, 42, 0.92);
+    transform: translateY(-1px);
+}
+
+.ss-staggered-nav .sm-toggle-textWrap {
+    position: relative;
+    display: inline-block;
+    height: 1em;
+    min-width: 3.1em;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.ss-staggered-nav .sm-toggle-textInner {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.ss-staggered-nav .sm-toggle-line {
+    display: block;
+    height: 1em;
+    line-height: 1;
+}
+
+.ss-staggered-nav .sm-icon {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+}
+
+.ss-staggered-nav .sm-icon-line {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+.ss-staggered-nav .sm-prelayers {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: clamp(290px, 34vw, 420px);
+    pointer-events: none;
+    z-index: 12;
+}
+
+.ss-staggered-nav .sm-prelayer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.ss-staggered-nav .staggered-menu-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: clamp(290px, 34vw, 420px);
+    height: 100vh;
+    background: rgba(8, 13, 28, 0.95);
+    border-left: 1px solid rgba(148, 163, 184, 0.22);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    display: flex;
+    flex-direction: column;
+    padding: 4.5rem 2rem 2rem 2rem;
+    overflow-y: auto;
+    z-index: 20;
+    pointer-events: auto;
+    box-shadow: -18px 0 48px rgba(2, 6, 23, 0.65);
+}
+
+.ss-staggered-nav:not([data-open]) .staggered-menu-panel,
+.ss-staggered-nav:not([data-open]) .sm-prelayers {
+    pointer-events: none;
+}
+
+.ss-staggered-nav .sm-panel-brand {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 1.15rem;
+}
+
+.ss-staggered-nav .sm-panel-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.ss-staggered-nav .sm-panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    counter-reset: smItem;
+}
+
+.ss-staggered-nav .sm-panel-itemWrap {
+    position: relative;
+    overflow: hidden;
+    line-height: 1.05;
+}
+
+.ss-staggered-nav .sm-panel-item {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0.28rem 2.2rem 0.28rem 0;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+    cursor: pointer;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    transition: color 0.22s ease, transform 0.22s ease;
+    display: inline-block;
+}
+
+.ss-staggered-nav .sm-panel-itemLabel {
+    display: inline-block;
+    will-change: transform;
+    transform-origin: 50% 100%;
+}
+
+.ss-staggered-nav .sm-panel-item:hover {
+    color: var(--sm-accent, #34d399);
+    transform: translateX(4px);
+}
+
+.ss-staggered-nav .sm-panel-item[data-active="true"] {
+    color: var(--sm-accent, #34d399);
+}
+
+.ss-staggered-nav .sm-panel-item::after {
+    counter-increment: smItem;
+    content: counter(smItem, decimal-leading-zero);
+    position: absolute;
+    top: 0.35em;
+    right: 0.15rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sm-accent, #34d399);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    user-select: none;
+    opacity: var(--sm-num-opacity, 1);
+}
+
+.ss-staggered-nav .sm-panel-sub {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: #94a3b8;
+    margin-top: 0.18rem;
+}
+
+.ss-staggered-nav .sm-socials {
+    margin-top: auto;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.ss-staggered-nav .sm-socials-title {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sm-accent, #34d399);
+}
+
+.ss-staggered-nav .sm-socials-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.ss-staggered-nav .sm-socials-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.ss-staggered-nav .sm-socials-link:hover {
+    color: var(--sm-accent, #34d399);
+}
+
+@media (max-width: 768px) {
+    .ss-staggered-nav .staggered-menu-header {
+        right: 68px;
+    }
+    .ss-staggered-nav .staggered-menu-panel,
+    .ss-staggered-nav .sm-prelayers {
+        width: 100%;
+    }
+}
+</style>
+"""
+
+
+def _inject_parent_script(script_id: str, script_body: str) -> None:
+    """
+    Execute script_body once directly inside window.parent.document.head's realm
+    (not inside the ephemeral Streamlit iframe), so listeners/RAF loops never die
+    when Streamlit replaces or unmounts components.html iframes on reruns.
+    """
+    body_json = json.dumps(script_body)
+    id_json = json.dumps(script_id)
+    components.html(
+        f"""
+        <script>
+          (function () {{
+            const win = window.parent || window;
+            const doc = win.document;
+            if (!doc || !doc.head) return;
+            const sid = {id_json};
+            if (!doc.getElementById(sid)) {{
+              const s = doc.createElement("script");
+              s.id = sid;
+              s.textContent = {body_json};
+              doc.head.appendChild(s);
+            }}
+          }})();
+        </script>
+        """,
+        height=0,
+    )
+
+
+def render_dark_veil(
+    color: str = "#10b981",
+    speed: float = 0.55,
+    scale: float = 1.05,
+    rotation: float = 0.0,
+    flow: float = 1.05,
+    warp: float = 0.10,
+    variation: int = 2,
+    brightness: float = 1.05,
+    sheen: float = 0.45,
+    glow: float = 0.45,
+    grain: float = 0.03,
+    quality: float = 0.5,
+    mouse_interaction: bool = True,
+    mouse_strength: float = 1.0,
+    intro: bool = True,
+    fade: float = 0.0,
+    opacity: float = 0.90,
+    light_mode: bool = False,
+    paused: bool = False,
+) -> None:
+    """Mount or update the full-viewport WebGL2 React Bits <DarkVeil /> background in parent DOM."""
+    engine_js = r"""
+    (function () {
+      if (window.__ssDarkVeilEngine) return;
+
+      const doc = document;
+      let root = doc.getElementById("ss-darkveil-root");
+      if (!root) {
+        root = doc.createElement("div");
+        root.id = "ss-darkveil-root";
+        root.className = "dark-veil-container";
+        root.setAttribute("aria-hidden", "true");
+        root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#050814;";
+        doc.body.insertBefore(root, doc.body.firstChild);
+      }
+
+      let canvas = root.querySelector("canvas.dark-veil-canvas");
+      if (!canvas) {
+        canvas = doc.createElement("canvas");
+        canvas.className = "dark-veil-canvas";
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.style.cssText = "position:absolute;inset:0;display:block;width:100%;height:100%;";
+        root.appendChild(canvas);
+      }
+
+      const gl = canvas.getContext("webgl2", {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance"
+      });
+      if (!gl) {
+        window.__ssDarkVeilEngine = { update: function () {} };
+        return;
+      }
+
+      const QUAD_VERTEX = `#version 300 es
+in vec2 aPosition;
+void main() {
+  gl_Position = vec4(aPosition, 0.0, 1.0);
+}`;
+
+      const FIELD = `#version 300 es
+precision highp float;
+uniform vec2 uView;
+uniform vec2 uScale;
+uniform float uZoom;
+uniform vec2 uTurn;
+uniform float uTime;
+uniform float uFlow;
+uniform float uWarp;
+uniform vec3 uSeed;
+uniform vec4 uPointer;
+uniform vec2 uDrag;
+uniform float uUnfold;
+uniform float uDither;
+out vec4 outColor;
+
+vec4 sigmoid(vec4 x) {
+  return 1.0 / (1.0 + exp(-x));
+}
+
+vec4 cppn(vec2 coordinate, vec3 latent) {
+  vec4 buf[8];
+  buf[6]=vec4(coordinate.x,coordinate.y,latent.x,latent.y);
+  buf[7]=vec4(latent.z,sqrt(coordinate.x*coordinate.x+coordinate.y*coordinate.y),0.,0.);
+  buf[0]=mat4(vec4(6.5404263,-3.6126034,0.7590882,-1.13613),vec4(2.4582713,3.1660357,1.2219609,0.06276096),vec4(-5.478085,-6.159632,1.8701609,-4.7742867),vec4(6.039214,-5.542865,-0.90925294,3.251348))*buf[6]+mat4(vec4(0.8473259,-5.722911,3.975766,1.6522468),vec4(-0.24321538,0.5839259,-1.7661959,-5.350116),vec4(0.,0.,0.,0.),vec4(0.,0.,0.,0.))*buf[7]+vec4(0.21808943,1.1243913,-1.7969975,5.0294676);
+  buf[1]=mat4(vec4(-3.3522482,-6.0612736,0.55641043,-4.4719114),vec4(0.8631464,1.7432913,5.643898,1.6106541),vec4(2.4941394,-3.5012043,1.7184316,6.357333),vec4(3.310376,8.209261,1.1355612,-1.165539))*buf[6]+mat4(vec4(5.24046,-13.034365,0.009859298,15.870829),vec4(2.987511,3.129433,-0.89023495,-1.6822904),vec4(0.,0.,0.,0.),vec4(0.,0.,0.,0.))*buf[7]+vec4(-5.9457836,-6.573602,-0.8812491,1.5436668);
+  buf[0]=sigmoid(buf[0]);buf[1]=sigmoid(buf[1]);
+  buf[2]=mat4(vec4(-15.219568,8.095543,-2.429353,-1.9381982),vec4(-5.951362,4.3115187,2.6393783,1.274315),vec4(-7.3145227,6.7297835,5.2473326,5.9411426),vec4(5.0796127,8.979051,-1.7278991,-1.158976))*buf[6]+mat4(vec4(-11.967154,-11.608155,6.1486754,11.237008),vec4(2.124141,-6.263192,-1.7050359,-0.7021966),vec4(0.,0.,0.,0.),vec4(0.,0.,0.,0.))*buf[7]+vec4(-4.17164,-3.2281182,-4.576417,-3.6401186);
+  buf[3]=mat4(vec4(3.1832156,-13.738922,1.879223,3.233465),vec4(0.64300746,12.768129,1.9141049,0.50990224),vec4(-0.049295485,4.4807224,1.4733979,1.801449),vec4(5.0039253,13.000481,3.3991797,-4.5561905))*buf[6]+mat4(vec4(-0.1285731,7.720628,-3.1425676,4.742367),vec4(0.6393625,3.714393,-0.8108378,-0.39174938),vec4(0.,0.,0.,0.),vec4(0.,0.,0.,0.))*buf[7]+vec4(-1.1811101,-21.621881,0.7851888,1.2329718);
+  buf[2]=sigmoid(buf[2]);buf[3]=sigmoid(buf[3]);
+  buf[4]=mat4(vec4(5.214916,-7.183024,2.7228765,2.6592617),vec4(-5.601878,-25.3591,4.067988,0.4602802),vec4(-10.57759,24.286327,21.102104,37.546658),vec4(4.3024497,-1.9625226,2.3458803,-1.372816))*buf[0]+mat4(vec4(-17.6526,-10.507558,2.2587414,12.462782),vec4(6.265566,-502.75443,-12.642513,0.9112289),vec4(-10.983244,20.741234,-9.701768,-0.7635988),vec4(5.383626,1.4819539,-4.1911616,-4.8444734))*buf[1]+mat4(vec4(12.785233,-16.345072,-0.39901125,1.7955981),vec4(-30.48365,-1.8345358,1.4542528,-1.1118771),vec4(19.872723,-7.337935,-42.941723,-98.52709),vec4(8.337645,-2.7312303,-2.2927687,-36.142323))*buf[2]+mat4(vec4(-16.298317,3.5471997,-0.44300047,-9.444417),vec4(57.5077,-35.609753,16.163465,-4.1534753),vec4(-0.07470326,-3.8656476,-7.0901804,3.1523974),vec4(-12.559385,-7.077619,1.490437,-0.8211543))*buf[3]+vec4(-7.67914,15.927437,1.3207729,-1.6686112);
+  buf[5]=mat4(vec4(-1.4109162,-0.372762,-3.770383,-21.367174),vec4(-6.2103205,-9.35908,0.92529047,8.82561),vec4(11.460242,-22.348068,13.625772,-18.693201),vec4(-0.3429052,-3.9905605,-2.4626114,-0.45033523))*buf[0]+mat4(vec4(7.3481627,-4.3661838,-6.3037653,-3.868115),vec4(1.5462853,6.5488915,1.9701879,-0.58291394),vec4(6.5858274,-2.2180402,3.7127688,-1.3730392),vec4(-5.7973905,10.134961,-2.3395722,-5.965605))*buf[1]+mat4(vec4(-2.5132585,-6.6685553,-1.4029363,-0.16285264),vec4(-0.37908727,0.53738135,4.389061,-1.3024765),vec4(-0.70647055,2.0111287,-5.1659346,-3.728635),vec4(-13.562562,10.487719,-0.9173751,-2.6487076))*buf[2]+mat4(vec4(-8.645013,6.5546675,-6.3944063,-5.5933375),vec4(-0.57783127,-1.077275,36.91025,5.736769),vec4(14.283112,3.7146652,7.1452246,-4.5958776),vec4(2.7192075,3.6021907,-4.366337,-2.3653464))*buf[3]+vec4(-5.9000807,-4.329569,1.2427121,8.59503);
+  buf[4]=sigmoid(buf[4]);buf[5]=sigmoid(buf[5]);
+  buf[6]=mat4(vec4(-1.61102,0.7970257,1.4675229,0.20917463),vec4(-28.793737,-7.1390953,1.5025433,4.656581),vec4(-10.94861,39.66238,0.74318546,-10.095605),vec4(-0.7229728,-1.5483948,0.7301322,2.1687684))*buf[0]+mat4(vec4(3.2547753,21.489103,-1.0194173,-3.3100595),vec4(-3.7316632,-3.3792162,-7.223193,-0.23685838),vec4(13.1804495,0.7916005,5.338587,5.687114),vec4(-4.167605,-17.798311,-6.815736,-1.6451967))*buf[1]+mat4(vec4(0.604885,-7.800309,-7.213122,-2.741014),vec4(-3.522382,-0.12359311,-0.5258442,0.43852118),vec4(9.6752825,-22.853785,2.062431,0.099892326),vec4(-4.3196306,-17.730087,2.5184598,5.30267))*buf[2]+mat4(vec4(-6.545563,-15.790176,-6.0438633,-5.415399),vec4(-43.591583,28.551912,-16.00161,18.84728),vec4(4.212382,8.394307,3.0958717,8.657522),vec4(-5.0237565,-4.450633,-4.4768,-5.5010443))*buf[3]+mat4(vec4(1.6985557,-67.05806,6.897715,1.9004834),vec4(1.8680354,2.3915145,2.5231109,4.081538),vec4(11.158006,1.7294737,2.0738268,7.386411),vec4(-4.256034,-306.24686,8.258898,-17.132736))*buf[4]+mat4(vec4(1.6889864,-4.5852966,3.8534803,-6.3482175),vec4(1.3543309,-1.2640043,9.932754,2.9079645),vec4(-5.2770967,0.07150358,-0.13962056,3.3269649),vec4(28.34703,-4.918278,6.1044083,4.085355))*buf[5]+vec4(6.6818056,12.522166,-3.7075126,-4.104386);
+  buf[7]=mat4(vec4(-8.265602,-4.7027016,5.098234,0.7509808),vec4(8.6507845,-17.15949,16.51939,-8.884479),vec4(-4.036479,-2.3946867,-2.6055532,-1.9866527),vec4(-2.2167742,-1.8135649,-5.9759874,4.8846445))*buf[0]+mat4(vec4(6.7790847,3.5076547,-2.8191125,-2.7028968),vec4(-5.743024,-0.27844876,1.4958696,-5.0517144),vec4(13.122226,15.735168,-2.9397483,-4.101023),vec4(-14.375265,-5.030483,-6.2599335,2.9848232))*buf[1]+mat4(vec4(4.0950394,-0.94011575,-5.674733,4.755022),vec4(4.3809423,4.8310084,1.7425908,-3.437416),vec4(2.117492,0.16342592,-104.56341,16.949184),vec4(-5.22543,-2.994248,3.8350096,-1.9364246))*buf[2]+mat4(vec4(-5.900337,1.7946124,-13.604192,-3.8060522),vec4(6.6583457,31.911177,25.164474,91.81147),vec4(11.840538,4.1503043,-0.7314397,6.768467),vec4(-6.3967767,4.034772,6.1714606,-0.32874924))*buf[3]+mat4(vec4(3.4992442,-196.91893,-8.923708,2.8142626),vec4(3.4806502,-3.1846354,5.1725626,5.1804223),vec4(-2.4009497,15.585794,1.2863957,2.0252278),vec4(-71.25271,-62.441242,-8.138444,0.50670296))*buf[4]+mat4(vec4(-12.291733,-11.176166,-7.3474145,4.390294),vec4(10.805477,5.6337385,-0.9385842,-4.7348723),vec4(-12.869276,-7.039391,5.3029537,7.5436664),vec4(1.4593618,8.91898,3.5101583,5.840625))*buf[5]+vec4(2.2415268,-6.705987,-0.98861027,-2.117676);
+  buf[6]=sigmoid(buf[6]);buf[7]=sigmoid(buf[7]);
+  buf[0]=mat4(vec4(1.6794263,1.3817469,2.9625452,0.),vec4(-1.8834411,-1.4806935,-3.5924516,0.),vec4(-1.3279216,-1.0918057,-2.3124623,0.),vec4(0.2662234,0.23235129,0.44178495,0.))*buf[0]+mat4(vec4(-0.6299101,-0.5945583,-0.9125601,0.),vec4(0.17828953,0.18300213,0.18182953,0.),vec4(-2.96544,-2.5819945,-4.9001055,0.),vec4(1.4195864,1.1868085,2.5176322,0.))*buf[1]+mat4(vec4(-1.2584374,-1.0552157,-2.1688404,0.),vec4(-0.7200217,-0.52666044,-1.438251,0.),vec4(0.15345335,0.15196142,0.272854,0.),vec4(0.945728,0.8861938,1.2766753,0.))*buf[2]+mat4(vec4(-2.4218085,-1.968602,-4.35166,0.),vec4(-22.683098,-18.0544,-41.954372,0.),vec4(0.63792,0.5470648,1.1078634,0.),vec4(-1.5489894,-1.3075932,-2.6444845,0.))*buf[3]+mat4(vec4(-0.49252132,-0.39877754,-0.91366625,0.),vec4(0.95609266,0.7923952,1.640221,0.),vec4(0.30616966,0.15693925,0.8639857,0.),vec4(1.1825981,0.94504964,2.176963,0.))*buf[4]+mat4(vec4(0.35446745,0.3293795,0.59547555,0.),vec4(-0.58784515,-0.48177817,-1.0614829,0.),vec4(2.5271258,1.9991658,4.6846647,0.),vec4(0.13042648,0.08864098,0.30187556,0.))*buf[5]+mat4(vec4(-1.7718065,-1.4033192,-3.3355875,0.),vec4(3.1664357,2.638297,5.378702,0.),vec4(-3.1724713,-2.6107926,-5.549295,0.),vec4(-2.851368,-2.249092,-5.3013067,0.))*buf[6]+mat4(vec4(1.5203838,1.2212278,2.8404984,0.),vec4(1.5210563,1.2651345,2.683903,0.),vec4(2.9789467,2.4364579,5.2347264,0.),vec4(2.2270417,1.8825914,3.8028636,0.))*buf[7]+vec4(-1.5468478,-3.6171484,0.24762098,0.);
+  buf[0]=sigmoid(buf[0]);
+  return vec4(buf[0].x,buf[0].y,buf[0].z,1.);
+}
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+mat2 rotate(float a) {
+  float c = cos(a);
+  float s = sin(a);
+  return mat2(c, s, -s, c);
+}
+
+void main() {
+  vec2 css = gl_FragCoord.xy * uScale;
+  vec2 uv = (css * 2.0 - uView) / uView.y;
+  uv.y = -uv.y;
+  vec2 anchor = vec2(uView.x / uView.y, -1.0);
+
+  vec2 pointer = vec2(uPointer.x * 2.0 - uView.x, uPointer.y * 2.0 - uView.y) / uView.y;
+  vec2 offset = uv - pointer;
+  float touch = uPointer.z * exp(-dot(offset, offset) / (uPointer.w * uPointer.w));
+  uv = pointer + rotate(touch * 0.6) * offset;
+  uv -= uDrag * touch;
+
+  float t = uTime;
+  uv = rotate(0.06 * uFlow * sin(t * 0.17)) * uv;
+  uv += 0.05 * uFlow * vec2(sin(t * 0.21), cos(t * 0.13));
+  uv = anchor + mat2(uTurn.x, uTurn.y, -uTurn.y, uTurn.x) * uv * 2.0 / uZoom;
+  uv += uWarp * vec2(sin(uv.y * 6.283 + t * 0.5), cos(uv.x * 6.283 + t * 0.5)) * 0.05;
+
+  vec3 latent = uSeed + 0.1 * uFlow * vec3(sin(0.3 * t), sin(0.69 * t), sin(0.44 * t));
+  latent += touch * vec3(0.12, -0.1, 0.16);
+  latent.z += uUnfold;
+
+  vec3 veil = cppn(uv, latent).rgb;
+  veil += (hash(gl_FragCoord.xy) - 0.5) * uDither;
+  outColor = vec4(veil, 1.0);
+}`;
+
+      const COMPOSITE = `#version 300 es
+precision highp float;
+uniform sampler2D uField;
+uniform vec2 uResolution;
+uniform vec2 uTexel;
+uniform vec3 uColor;
+uniform vec3 uInk;
+uniform float uGain;
+uniform float uSheen;
+uniform float uGlow;
+uniform float uPresence;
+uniform float uGrain;
+uniform float uFade;
+uniform float uOpacity;
+uniform float uTime;
+uniform float uLightMode;
+uniform vec4 uLight;
+out vec4 outColor;
+
+float hash(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float smootherstep(float edge, float x) {
+  float t = clamp(x / max(edge, 0.0001), 0.0, 1.0);
+  return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+}
+
+float level(vec2 uv, float lod) {
+  return textureLod(uField, uv, lod).b;
+}
+
+void main() {
+  vec2 uv = gl_FragCoord.xy / uResolution;
+  float base = clamp(level(uv, 0.0), 0.0, 1.0);
+  float glow = 0.0;
+  glow += level(uv, 2.0) * 0.4;
+  glow += level(uv, 3.0) * 0.3;
+  glow += level(uv, 4.0) * 0.2;
+  glow += level(uv, 5.0) * 0.1;
+
+  float dx = level(uv + vec2(uTexel.x, 0.0), 0.0) - level(uv - vec2(uTexel.x, 0.0), 0.0);
+  float dy = level(uv + vec2(0.0, uTexel.y), 0.0) - level(uv - vec2(0.0, uTexel.y), 0.0);
+  vec2 slope = vec2(dx / (2.0 * uTexel.x) * (uResolution.y / uResolution.x), dy / (2.0 * uTexel.y));
+  vec3 normal = normalize(vec3(-slope * 0.12, 1.0));
+  vec2 pixel = gl_FragCoord.xy / uResolution.y;
+  vec3 toLight = normalize(vec3(uLight.xy - pixel, 0.7));
+  vec3 halfway = normalize(toLight + vec3(0.0, 0.0, 1.0));
+  float facing = max(dot(normal, halfway), 0.0);
+  float sheen = pow(facing, 40.0) * smoothstep(0.08, 0.7, base);
+  float near = uLight.z * exp(-dot(uLight.xy - pixel, uLight.xy - pixel) / 0.2);
+
+  float energy = pow(base, 2.2) * uGain * (1.0 + near * 0.4);
+  energy += pow(glow, 2.2) * uGlow * uGain;
+  energy *= uPresence;
+  vec3 light = uColor * energy;
+  light += uColor * energy * energy * 0.35;
+  vec3 gleam = mix(uColor * 2.0, vec3(1.0), 0.55);
+  light += gleam * sheen * uSheen * (0.8 + near * 0.4) * uPresence;
+
+  float edge = uFade * 0.5;
+  float mask = smootherstep(edge, uv.x) * smootherstep(edge, 1.0 - uv.x) * smootherstep(edge, uv.y) * smootherstep(edge, 1.0 - uv.y);
+  mask *= uOpacity;
+  float grain = (hash(gl_FragCoord.xy + fract(uTime * 7.31) * 113.0) - 0.5) * uGrain;
+  float dither = (hash(gl_FragCoord.yx + 31.7) - 0.5) / 255.0;
+
+  float peak = max(light.r, max(light.g, light.b));
+  if (uLightMode > 0.5) {
+    float cover = 1.0 - exp(-peak * 1.6);
+    vec3 ink = mix(uInk, uInk * 0.82, smoothstep(0.5, 1.0, cover));
+    ink = mix(ink, vec3(1.0), clamp(sheen * uSheen * 1.5, 0.0, 1.0) * 0.8);
+    float alpha = clamp(cover * 0.85 * (1.0 + grain) + dither, 0.0, 1.0) * mask;
+    outColor = vec4(ink * alpha, alpha);
+  } else {
+    vec3 color = 1.0 - exp(-light);
+    color = pow(color, vec3(1.0 / 2.2));
+    color = clamp(color + grain * peak + dither, 0.0, 1.0) * mask;
+    outColor = vec4(color, max(color.r, max(color.g, color.b)));
+  }
+}`;
+
+      const INTRO_SECONDS = 1.8;
+      const MAX_FIELD_PIXELS = 900000;
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+      const variationOffsets = variation => {
+        const n = Number(variation) || 0;
+        if (!n) return [0, 0, 0];
+        const wave = k => {
+          const v = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453;
+          return v - Math.floor(v) - 0.5;
+        };
+        return [wave(1), wave(2), wave(3)];
+      };
+
+      const compile = (type, source) => {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+        gl.deleteShader(shader);
+        return null;
+      };
+
+      const link = fragmentSource => {
+        const vertex = compile(gl.VERTEX_SHADER, QUAD_VERTEX);
+        const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+        const program = gl.createProgram();
+        if (!vertex || !fragment || !program) return null;
+        gl.attachShader(program, vertex);
+        gl.attachShader(program, fragment);
+        gl.bindAttribLocation(program, 0, "aPosition");
+        gl.linkProgram(program);
+        gl.deleteShader(vertex);
+        gl.deleteShader(fragment);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          gl.deleteProgram(program);
+          return null;
+        }
+        const uniforms = {};
+        const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+        for (let i = 0; i < count; i++) {
+          const info = gl.getActiveUniform(program, i);
+          if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+        }
+        return { program, uniforms };
+      };
+
+      const floatTargets = !!gl.getExtension("EXT_color_buffer_float");
+      const fieldProgram = link(FIELD);
+      const compositeProgram = link(COMPOSITE);
+      if (!fieldProgram || !compositeProgram) {
+        window.__ssDarkVeilEngine = { update: function () {} };
+        return;
+      }
+
+      const buffer = gl.createBuffer();
+      const vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+      const texture = gl.createTexture();
+      const framebuffer = gl.createFramebuffer();
+      const target = { width: 0, height: 0 };
+      const sizeTarget = (width, height) => {
+        if (target.width === width && target.height === height) return;
+        target.width = width;
+        target.height = height;
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        const levels = Math.floor(Math.log2(Math.max(width, height))) + 1;
+        gl.texStorage2D(gl.TEXTURE_2D, levels, floatTargets ? gl.RGBA16F : gl.RGBA8, width, height);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+      };
+
+      const probe = doc.createElement("canvas").getContext("2d", { willReadFrequently: true });
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const colorCache = new Map();
+      const toLinear = value => {
+        if (colorCache.has(value)) return colorCache.get(value);
+        let rgb = [1, 1, 1];
+        if (probe) {
+          probe.clearRect(0, 0, 1, 1);
+          probe.fillStyle = "#ffffff";
+          probe.fillStyle = value;
+          probe.fillRect(0, 0, 1, 1);
+          const data = probe.getImageData(0, 0, 1, 1).data;
+          rgb = [data[0], data[1], data[2]].map(v => Math.pow(v / 255, 2.2));
+        }
+        colorCache.set(value, rgb);
+        return rgb;
+      };
+
+      let s = {
+        color: "#10b981", speed: 0.5, scale: 1.05, rotation: 0, flow: 1.05, warp: 0.1,
+        variation: 2, brightness: 0.82, sheen: 0.35, glow: 0.45, grain: 0.03,
+        quality: 0.5, mouseInteraction: true, mouseStrength: 1.0, intro: true,
+        fade: 0, opacity: 0.88, lightMode: false, paused: false
+      };
+      const view = { width: 1, height: 1, fieldWidth: 1, fieldHeight: 1 };
+      const pointer = { x: 0, y: 0, inside: false };
+      const state = {
+        clock: 0,
+        intro: 0,
+        touch: 0,
+        x: 0,
+        y: 0,
+        dragX: 0,
+        dragY: 0,
+        lightX: 0.5,
+        lightY: 0.15
+      };
+      let raf = 0;
+      let last = 0;
+
+      const render = () => {
+        const presence = state.intro * state.intro * state.intro * (state.intro * (state.intro * 6 - 15) + 10);
+        gl.bindVertexArray(vao);
+        sizeTarget(view.fieldWidth, view.fieldHeight);
+
+        const f = fieldProgram.uniforms;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+        gl.viewport(0, 0, target.width, target.height);
+        gl.useProgram(fieldProgram.program);
+        const angle = (s.rotation * Math.PI) / 180;
+        const [sx, sy, sz] = variationOffsets(s.variation);
+        gl.uniform2f(f.uView, view.width, view.height);
+        gl.uniform2f(f.uScale, view.width / target.width, view.height / target.height);
+        gl.uniform1f(f.uZoom, s.scale);
+        gl.uniform2f(f.uTurn, Math.cos(angle), Math.sin(angle));
+        gl.uniform1f(f.uTime, state.clock);
+        gl.uniform1f(f.uFlow, s.flow);
+        gl.uniform1f(f.uWarp, s.warp);
+        gl.uniform3f(f.uSeed, 0.3948333106474662 + sx, 0.36 + sy, 0.14 + sz);
+        gl.uniform4f(f.uPointer, state.x, state.y, state.touch * s.mouseStrength * 0.9, 0.42);
+        gl.uniform2f(f.uDrag, (state.dragX * 2) / view.height, (state.dragY * 2) / view.height);
+        gl.uniform1f(f.uUnfold, (1 - presence) * 0.45);
+        gl.uniform1f(f.uDither, floatTargets ? 0 : 1 / 255);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.generateMipmap(gl.TEXTURE_2D);
+
+        const c = compositeProgram.uniforms;
+        const tint = toLinear(s.color);
+        const tone = 0.2126 * tint[0] + 0.7152 * tint[1] + 0.0722 * tint[2];
+        const depth = Math.min(1, 0.2 / Math.max(tone, 0.001));
+        const ink = tint.map(v => Math.pow(Math.min(1, v * depth), 1 / 2.2));
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.useProgram(compositeProgram.program);
+        gl.uniform2f(c.uResolution, canvas.width, canvas.height);
+        gl.uniform2f(c.uTexel, 1 / target.width, 1 / target.height);
+        gl.uniform3fv(c.uColor, tint);
+        gl.uniform3fv(c.uInk, ink);
+        gl.uniform1f(c.uGain, 1.15 * s.brightness);
+        gl.uniform1f(c.uSheen, 0.5 * s.sheen);
+        gl.uniform1f(c.uGlow, s.glow);
+        gl.uniform1f(c.uPresence, presence);
+        gl.uniform1f(c.uGrain, s.grain);
+        gl.uniform1f(c.uFade, s.fade);
+        gl.uniform1f(c.uOpacity, s.opacity);
+        gl.uniform1f(c.uTime, state.clock % 1000);
+        gl.uniform1f(c.uLightMode, s.lightMode ? 1 : 0);
+        gl.uniform4f(
+          c.uLight,
+          (state.lightX * view.width) / view.height,
+          1 - state.lightY,
+          state.touch * s.mouseStrength,
+          0
+        );
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        gl.uniform1i(c.uField, 0);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+
+      const frame = now => {
+        raf = 0;
+        if (doc.hidden) return;
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
+        const moving = !s.paused && !reduce;
+        if (moving) state.clock += dt * s.speed;
+        if (!s.intro || reduce) state.intro = 1;
+        else if (state.intro < 1) state.intro = Math.min(1, state.intro + dt / INTRO_SECONDS);
+
+        const engaged = s.mouseInteraction && pointer.inside && !reduce;
+        if (engaged && state.touch < 0.01) {
+          state.x = pointer.x;
+          state.y = pointer.y;
+        }
+        const follow = 1 - Math.exp(-dt * 9);
+        const prevX = state.x;
+        const prevY = state.y;
+        state.x += (pointer.x - state.x) * follow;
+        state.y += (pointer.y - state.y) * follow;
+        const velX = (state.x - prevX) / Math.max(dt, 0.001);
+        const velY = (state.y - prevY) / Math.max(dt, 0.001);
+        const dragBlend = 1 - Math.exp(-dt * 5);
+        state.dragX += (clamp(velX * 0.12, -120, 120) - state.dragX) * dragBlend;
+        state.dragY += (clamp(-velY * 0.12, -120, 120) - state.dragY) * dragBlend;
+        state.touch += ((engaged ? 1 : 0) - state.touch) * (1 - Math.exp(-dt * (engaged ? 3 : 1.6)));
+        const lightGoalX = engaged ? pointer.x / view.width : 0.5;
+        const lightGoalY = engaged ? pointer.y / view.height : 0.15;
+        const lightFollow = 1 - Math.exp(-dt * 4);
+        state.lightX += (lightGoalX - state.lightX) * lightFollow;
+        state.lightY += (lightGoalY - state.lightY) * lightFollow;
+        render();
+
+        const settling =
+          state.intro < 1 ||
+          Math.abs((engaged ? 1 : 0) - state.touch) > 0.002 ||
+          Math.abs(state.dragX) + Math.abs(state.dragY) > 0.05 ||
+          Math.abs(pointer.x - state.x) + Math.abs(pointer.y - state.y) > 0.3 ||
+          Math.abs(lightGoalX - state.lightX) + Math.abs(lightGoalY - state.lightY) > 0.0005;
+        if (moving || settling) raf = requestAnimationFrame(frame);
+        else last = 0;
+      };
+
+      const wake = () => {
+        if (!raf && !doc.hidden) raf = requestAnimationFrame(frame);
+      };
+
+      const resize = () => {
+        const rect = root.getBoundingClientRect();
+        const width = Math.max(1, Math.round(rect.width || window.innerWidth || doc.documentElement.clientWidth || 1280));
+        const height = Math.max(1, Math.round(rect.height || window.innerHeight || doc.documentElement.clientHeight || 800));
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        view.width = width;
+        view.height = height;
+        canvas.width = Math.max(1, Math.round(width * ratio));
+        canvas.height = Math.max(1, Math.round(height * ratio));
+        let fieldScale = s.quality;
+        if (width * height * fieldScale * fieldScale > MAX_FIELD_PIXELS) {
+          fieldScale = Math.sqrt(MAX_FIELD_PIXELS / (width * height));
+        }
+        view.fieldWidth = Math.max(1, Math.round(width * fieldScale));
+        view.fieldHeight = Math.max(1, Math.round(height * fieldScale));
+        render();
+        wake();
+      };
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(resize);
+        ro.observe(root);
+        ro.observe(doc.documentElement);
+      }
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", event => {
+        const rect = root.getBoundingClientRect();
+        pointer.x = event.clientX - rect.left;
+        pointer.y = event.clientY - rect.top;
+        pointer.inside = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= rect.width && pointer.y <= rect.height;
+        wake();
+      }, { passive: true });
+      doc.documentElement.addEventListener("pointerleave", () => {
+        pointer.inside = false;
+        wake();
+      });
+      doc.addEventListener("visibilitychange", () => {
+        last = 0;
+        wake();
+      });
+
+      window.__ssDarkVeilEngine = {
+        update: function (cfg) {
+          const prevQ = s.quality;
+          s = Object.assign({}, cfg);
+          if (!s.intro || reduce) state.intro = 1;
+          root.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;background:#050814;";
+          canvas.style.cssText = "position:absolute;inset:0;display:block;width:100%;height:100%;";
+          if (s.quality !== prevQ || view.width !== (window.innerWidth || view.width) || view.height !== (window.innerHeight || view.height)) {
+            resize();
+          } else {
+            render();
+            wake();
+          }
+        }
+      };
+
+      if (window.__ssDarkVeilPending) {
+        window.__ssDarkVeilEngine.update(window.__ssDarkVeilPending);
+      } else {
+        resize();
+      }
+    })();
+    """
+    _inject_parent_script("ss-darkveil-engine-js", engine_js)
+
+    cfg = {
+        "color": str(color),
+        "speed": float(speed),
+        "scale": max(0.1, float(scale)),
+        "rotation": float(rotation),
+        "flow": max(0.0, float(flow)),
+        "warp": max(0.0, float(warp)),
+        "variation": float(variation),
+        "brightness": max(0.0, float(brightness)),
+        "sheen": max(0.0, float(sheen)),
+        "glow": max(0.0, float(glow)),
+        "grain": max(0.0, float(grain)),
+        "quality": max(0.25, min(1.0, float(quality))),
+        "mouseInteraction": bool(mouse_interaction),
+        "mouseStrength": max(0.0, float(mouse_strength)),
+        "intro": bool(intro),
+        "fade": max(0.0, min(1.0, float(fade))),
+        "opacity": max(0.0, min(1.0, float(opacity))),
+        "lightMode": bool(light_mode),
+        "paused": bool(paused),
+    }
+    cfg_json = json.dumps(cfg)
+    components.html(
+        f"""
+        <script>
+          (function () {{
+            const win = window.parent || window;
+            const cfg = {cfg_json};
+            win.__ssDarkVeilPending = cfg;
+            if (win.__ssDarkVeilEngine) win.__ssDarkVeilEngine.update(cfg);
+          }})();
+        </script>
+        """,
+        height=0,
+    )
+
+
+def render_spotlight_tracker() -> None:
+    """Attach cursor-tracking radial spotlight variables (--spot-x, --spot-y) to cards & metrics."""
+    spotlight_js = r"""
+    (function () {
+      if (window.__ssSpotlightAttached) return;
+      window.__ssSpotlightAttached = true;
+      document.addEventListener("mousemove", function (e) {
+        const cards = document.querySelectorAll(".ss-card, .ss-hero, [data-testid='stMetric']");
+        for (let i = 0; i < cards.length; i++) {
+          const rect = cards[i].getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100;
+          const y = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100;
+          cards[i].style.setProperty("--spot-x", x.toFixed(1) + "%");
+          cards[i].style.setProperty("--spot-y", y.toFixed(1) + "%");
+        }
+      }, { passive: true });
+    })();
+    """
+    _inject_parent_script("ss-spotlight-js", spotlight_js)
+
+
+def render_staggered_menu(
+    active_portal: str,
+    active_workspace: str,
+    admin_enabled: bool = True,
+    accent_color: str = "#34d399",
+) -> None:
+    """
+    Mount/sync the React Bits <StaggeredMenu /> (GSAP animated staggered drawer & toggle)
+    in window.parent's persistent realm, wired to SignSetu's sidebar portals and workspaces.
+    """
+    menu_engine_js = r"""
+    (function () {
+      if (window.__ssStaggeredMenuEngine) return;
+
+      const doc = document;
+      const win = window;
+
+      const clickRadioMatch = matchText => {
+        if (!matchText) return false;
+        const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+        if (!sidebar) return false;
+        const labels = Array.from(sidebar.querySelectorAll("label"));
+        for (let i = 0; i < labels.length; i++) {
+          const txt = (labels[i].innerText || "").trim();
+          if (txt.includes(matchText)) {
+            labels[i].click();
+            return true;
+          }
+        }
+        return false;
+      };
+
+      const flushPendingNav = () => {
+        const pending = win.__ssPendingNav;
+        if (!pending) return;
+        if (pending.workspace && clickRadioMatch(pending.workspace)) {
+          win.__ssPendingNav = null;
+        }
+      };
+
+      const ensureGsap = cb => {
+        if (win.gsap) {
+          cb(win.gsap);
+          return;
+        }
+        let script = doc.getElementById("ss-gsap-cdn");
+        if (!script) {
+          script = doc.createElement("script");
+          script.id = "ss-gsap-cdn";
+          script.src = "https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js";
+          script.async = true;
+          script.onload = () => cb(win.gsap || null);
+          script.onerror = () => cb(null);
+          doc.head.appendChild(script);
+        } else {
+          script.addEventListener("load", () => cb(win.gsap || null), { once: true });
+          script.addEventListener("error", () => cb(null), { once: true });
+        }
+      };
+
+      const buildShell = payload => {
+        let wrapper = doc.getElementById("ss-staggered-nav");
+        if (wrapper) return wrapper;
+
+        wrapper = doc.createElement("div");
+        wrapper.id = "ss-staggered-nav";
+        wrapper.className = "ss-staggered-nav staggered-menu-wrapper";
+        wrapper.setAttribute("data-position", "right");
+        wrapper.style.setProperty("--sm-accent", payload.accentColor || "#34d399");
+
+        const prelayers = doc.createElement("div");
+        prelayers.className = "sm-prelayers";
+        prelayers.setAttribute("aria-hidden", "true");
+        payload.colors.forEach(c => {
+          const layer = doc.createElement("div");
+          layer.className = "sm-prelayer";
+          layer.style.background = c;
+          prelayers.appendChild(layer);
+        });
+
+        const header = doc.createElement("header");
+        header.className = "staggered-menu-header";
+        header.setAttribute("aria-label", "SignSetu menu toggle");
+
+        const toggleBtn = doc.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "sm-toggle";
+        toggleBtn.setAttribute("aria-label", "Open menu");
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.setAttribute("aria-controls", "ss-staggered-panel");
+
+        const textWrap = doc.createElement("span");
+        textWrap.className = "sm-toggle-textWrap";
+        textWrap.setAttribute("aria-hidden", "true");
+        const textInner = doc.createElement("span");
+        textInner.className = "sm-toggle-textInner";
+        textInner.innerHTML = '<span class="sm-toggle-line">Menu</span><span class="sm-toggle-line">Close</span>';
+        textWrap.appendChild(textInner);
+
+        const icon = doc.createElement("span");
+        icon.className = "sm-icon";
+        icon.setAttribute("aria-hidden", "true");
+        const lineH = doc.createElement("span");
+        lineH.className = "sm-icon-line";
+        const lineV = doc.createElement("span");
+        lineV.className = "sm-icon-line sm-icon-line-v";
+        icon.appendChild(lineH);
+        icon.appendChild(lineV);
+
+        toggleBtn.appendChild(textWrap);
+        toggleBtn.appendChild(icon);
+        header.appendChild(toggleBtn);
+
+        const panel = doc.createElement("aside");
+        panel.id = "ss-staggered-panel";
+        panel.className = "staggered-menu-panel";
+        panel.setAttribute("aria-hidden", "true");
+
+        const inner = doc.createElement("div");
+        inner.className = "sm-panel-inner";
+
+        const brand = doc.createElement("div");
+        brand.className = "sm-panel-brand";
+        brand.textContent = "SignSetu Navigation";
+
+        const list = doc.createElement("ul");
+        list.className = "sm-panel-list";
+        list.setAttribute("role", "list");
+        list.setAttribute("data-numbering", "true");
+
+        payload.items.forEach((it, idx) => {
+          const li = doc.createElement("li");
+          li.className = "sm-panel-itemWrap";
+          const btn = doc.createElement("button");
+          btn.type = "button";
+          btn.className = "sm-panel-item";
+          btn.setAttribute("data-index", String(idx + 1));
+          btn.setAttribute("data-portal", it.portal);
+          if (it.workspace) btn.setAttribute("data-workspace", it.workspace);
+
+          const lbl = doc.createElement("span");
+          lbl.className = "sm-panel-itemLabel";
+          lbl.textContent = it.label;
+
+          const sub = doc.createElement("span");
+          sub.className = "sm-panel-sub";
+          sub.textContent = it.sub;
+
+          btn.appendChild(lbl);
+          btn.appendChild(sub);
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+
+        const socials = doc.createElement("div");
+        socials.className = "sm-socials";
+        socials.innerHTML = `
+          <h3 class="sm-socials-title">Project</h3>
+          <ul class="sm-socials-list" role="list">
+            <li class="sm-socials-item">
+              <a class="sm-socials-link" href="https://github.com/TejassJoshii/EDI-SignSetu" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            </li>
+            <li class="sm-socials-item">
+              <span class="sm-socials-link" style="opacity:0.7;cursor:default;">ISLVT + CSLRT + 61-Class</span>
+            </li>
+          </ul>
+        `;
+
+        inner.appendChild(brand);
+        inner.appendChild(list);
+        inner.appendChild(socials);
+        panel.appendChild(inner);
+
+        wrapper.appendChild(prelayers);
+        wrapper.appendChild(header);
+        wrapper.appendChild(panel);
+        doc.body.appendChild(wrapper);
+
+        const preLayerEls = Array.from(prelayers.querySelectorAll(".sm-prelayer"));
+        panel.style.transform = "translateX(100%)";
+        preLayerEls.forEach(el => (el.style.transform = "translateX(100%)"));
+        lineV.style.transform = "translate(-50%, -50%) rotate(90deg)";
+
+        let isOpen = false;
+        let gsapRef = null;
+
+        const setOpen = nextOpen => {
+          isOpen = nextOpen;
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+          toggleBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+          panel.setAttribute("aria-hidden", String(!isOpen));
+          if (isOpen) wrapper.setAttribute("data-open", "true");
+          else wrapper.removeAttribute("data-open");
+
+          const g = gsapRef;
+          if (!g) {
+            panel.style.transition = "transform 0.42s cubic-bezier(0.22, 1, 0.36, 1)";
+            panel.style.transform = isOpen ? "translateX(0%)" : "translateX(100%)";
+            preLayerEls.forEach((el, i) => {
+              el.style.transition = `transform ${0.34 + i * 0.06}s cubic-bezier(0.22, 1, 0.36, 1)`;
+              el.style.transform = isOpen ? "translateX(0%)" : "translateX(100%)";
+            });
+            icon.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+            icon.style.transform = isOpen ? "rotate(225deg)" : "rotate(0deg)";
+            textInner.style.transition = "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
+            textInner.style.transform = isOpen ? "translateY(-50%)" : "translateY(0%)";
+            return;
+          }
+
+          const itemEls = Array.from(panel.querySelectorAll(".sm-panel-itemLabel"));
+          const itemBtns = Array.from(panel.querySelectorAll(".sm-panel-item"));
+          const socialTitle = panel.querySelector(".sm-socials-title");
+          const socialLinks = Array.from(panel.querySelectorAll(".sm-socials-link"));
+
+          if (isOpen) {
+            const seq = ["Menu", "Close", "Menu", "Close"];
+            textInner.innerHTML = seq.map(t => `<span class="sm-toggle-line">${t}</span>`).join("");
+            g.set(textInner, { yPercent: 0 });
+            g.to(textInner, { yPercent: -75, duration: 0.65, ease: "power4.out" });
+            g.to(icon, { rotate: 225, duration: 0.75, ease: "power4.out", overwrite: "auto" });
+
+            g.set(itemEls, { yPercent: 130, rotate: 8 });
+            g.set(itemBtns, { "--sm-num-opacity": 0 });
+            if (socialTitle) g.set(socialTitle, { opacity: 0 });
+            if (socialLinks.length) g.set(socialLinks, { y: 20, opacity: 0 });
+
+            const tl = g.timeline();
+            preLayerEls.forEach((el, i) => {
+              tl.fromTo(el, { xPercent: 100, x: 0 }, { xPercent: 0, x: 0, duration: 0.48, ease: "power4.out" }, i * 0.065);
+            });
+            const panelAt = preLayerEls.length * 0.065 + 0.06;
+            tl.fromTo(panel, { xPercent: 100, x: 0 }, { xPercent: 0, x: 0, duration: 0.62, ease: "power4.out" }, panelAt);
+            tl.to(itemEls, {
+              yPercent: 0,
+              rotate: 0,
+              duration: 0.85,
+              ease: "power4.out",
+              stagger: { each: 0.09, from: "start" }
+            }, panelAt + 0.12);
+            tl.to(itemBtns, {
+              "--sm-num-opacity": 1,
+              duration: 0.55,
+              ease: "power2.out",
+              stagger: { each: 0.08, from: "start" }
+            }, panelAt + 0.22);
+            if (socialTitle) tl.to(socialTitle, { opacity: 1, duration: 0.4, ease: "power2.out" }, panelAt + 0.28);
+            if (socialLinks.length) {
+              tl.to(socialLinks, {
+                y: 0,
+                opacity: 1,
+                duration: 0.48,
+                ease: "power3.out",
+                stagger: { each: 0.07, from: "start" }
+              }, panelAt + 0.32);
+            }
+          } else {
+            const seq = ["Close", "Menu", "Close", "Menu"];
+            textInner.innerHTML = seq.map(t => `<span class="sm-toggle-line">${t}</span>`).join("");
+            g.set(textInner, { yPercent: 0 });
+            g.to(textInner, { yPercent: -75, duration: 0.52, ease: "power4.out" });
+            g.to(icon, { rotate: 0, duration: 0.35, ease: "power3.inOut", overwrite: "auto" });
+            g.to([...preLayerEls, panel], {
+              xPercent: 100,
+              x: 0,
+              duration: 0.34,
+              ease: "power3.in",
+              overwrite: "auto"
+            });
+          }
+        };
+
+        toggleBtn.addEventListener("click", ev => {
+          ev.stopPropagation();
+          setOpen(!isOpen);
+        });
+
+        doc.addEventListener("mousedown", ev => {
+          if (!isOpen) return;
+          if (!panel.contains(ev.target) && !toggleBtn.contains(ev.target)) {
+            setOpen(false);
+          }
+        });
+
+        list.addEventListener("click", ev => {
+          const btn = ev.target.closest(".sm-panel-item");
+          if (!btn) return;
+          const targetPortal = btn.getAttribute("data-portal");
+          const targetWorkspace = btn.getAttribute("data-workspace") || "";
+          setOpen(false);
+
+          win.__ssPendingNav = targetWorkspace ? { workspace: targetWorkspace } : null;
+          clickRadioMatch(targetPortal);
+          setTimeout(flushPendingNav, 180);
+          setTimeout(flushPendingNav, 450);
+        });
+
+        ensureGsap(g => {
+          gsapRef = g;
+          if (g) {
+            g.set([panel, ...preLayerEls], { clearProps: "transform" });
+            g.set([panel, ...preLayerEls], { xPercent: 100, x: 0, opacity: 1 });
+            g.set(lineH, { transformOrigin: "50% 50%", rotate: 0 });
+            g.set(lineV, { transformOrigin: "50% 50%", rotate: 90 });
+            g.set(icon, { transformOrigin: "50% 50%", rotate: 0 });
+          }
+        });
+
+        const obs = new MutationObserver(() => flushPendingNav());
+        obs.observe(doc.body, { childList: true, subtree: true });
+        return wrapper;
+      };
+
+      window.__ssStaggeredMenuEngine = {
+        update: function (payload) {
+          const wrapper = buildShell(payload);
+          wrapper.style.setProperty("--sm-accent", payload.accentColor || "#34d399");
+          const btns = wrapper.querySelectorAll(".sm-panel-item[data-portal]");
+          btns.forEach(btn => {
+            const p = btn.getAttribute("data-portal");
+            const w = btn.getAttribute("data-workspace") || "";
+            const active =
+              (payload.activePortal.includes(p)) &&
+              (!w || payload.activeWorkspace.includes(w.slice(0, 10)));
+            if (active) btn.setAttribute("data-active", "true");
+            else btn.removeAttribute("data-active");
+          });
+          flushPendingNav();
+        }
+      };
+
+      if (window.__ssMenuPending) {
+        window.__ssStaggeredMenuEngine.update(window.__ssMenuPending);
+      }
+    })();
+    """
+    _inject_parent_script("ss-staggered-menu-engine-js", menu_engine_js)
+
+    items = [
+        {
+            "label": "ISL Translator",
+            "sub": "Live camera & uploaded sentence sign translation",
+            "portal": "User Translator",
+            "workspace": "ISL Sentence Translator",
+        },
+        {
+            "label": "Quick Signs",
+            "sub": "Fast digit recognition 0-10 via webcam or video",
+            "portal": "User Translator",
+            "workspace": "Quick Signs (0–10)",
+        },
+    ]
+    if admin_enabled:
+        items.append(
+            {
+                "label": "Admin Studio",
+                "sub": "Locked dataset manager, training monitor & evaluation",
+                "portal": "Admin Studio",
+                "workspace": "",
+            }
+        )
+
+    state_payload = json.dumps(
+        {
+            "items": items,
+            "activePortal": active_portal,
+            "activeWorkspace": active_workspace,
+            "accentColor": accent_color,
+            "colors": ["#10b981", "#0ea5e9", "#6366f1"],
+        }
+    )
+    components.html(
+        f"""
+        <script>
+          (function () {{
+            const win = window.parent || window;
+            const p = {state_payload};
+            win.__ssMenuPending = p;
+            if (win.__ssStaggeredMenuEngine) win.__ssStaggeredMenuEngine.update(p);
+          }})();
+        </script>
+        """,
+        height=0,
+    )
