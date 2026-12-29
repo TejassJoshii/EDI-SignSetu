@@ -39,13 +39,5 @@ edi model/signsetu_isl_checkpoints_v3/admin_train.log
 edi model/signsetu_isl_checkpoints_v3/admin_train.pid
 edi model/.admin_config.json
 
-# Next.js build & dependencies (web/)
-web/node_modules/
-web/.next/
-web/out/
-web/.vercel/
-.vercel/
-
-
 
 

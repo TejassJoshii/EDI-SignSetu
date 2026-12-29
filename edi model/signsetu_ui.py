@@ -14,7 +14,7 @@ def get_signsetu_css() -> str:
     """Return global luxury dark-purple + royal-gold CSS above WebGL2 DarkVeil canvas."""
     return """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Outfit:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
     --ss-bg: #070514;
@@ -106,17 +106,15 @@ def get_signsetu_css() -> str:
 html, body {
     background-color: var(--ss-bg) !important;
     color: var(--ss-text) !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
-    letter-spacing: 0.005em;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
 [data-testid="stAppViewContainer"],
 [data-testid="stApp"] {
     background: transparent !important;
     color: var(--ss-text) !important;
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
 [data-testid="stMain"] {
@@ -228,9 +226,9 @@ div:has(> iframe[height="0"]) {
 }
 
 [data-testid="stSidebar"] h3, [data-testid="stSidebar"] h4 {
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'Space Grotesk', sans-serif !important;
     color: var(--ss-gold-soft) !important;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
 }
 
 [data-testid="stAppViewContainer"] p,
@@ -242,9 +240,9 @@ div:has(> iframe[height="0"]) {
 [data-testid="stAppViewContainer"] h2,
 [data-testid="stAppViewContainer"] h3,
 [data-testid="stAppViewContainer"] h4 {
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'Space Grotesk', sans-serif !important;
     color: var(--ss-gold-soft) !important;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
 }
 
 [data-testid="stCaptionContainer"] p {
@@ -316,12 +314,12 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-hero-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 2.65rem;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
-    margin: 0 0 0.42rem 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    margin: 0 0 0.38rem 0;
     display: flex;
     align-items: center;
     gap: 0.65rem;
@@ -341,12 +339,10 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-hero-sub {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    color: #e9d5ff !important;
-    font-size: 1.24rem;
-    font-style: italic;
-    font-weight: 600;
-    letter-spacing: 0.015em;
+    color: #e2e8f0 !important;
+    font-size: 1.01rem;
+    font-weight: 500;
+    letter-spacing: 0.005em;
     margin: 0 0 1.05rem 0;
     animation: ssBlurSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
@@ -363,10 +359,10 @@ div:has(> iframe[height="0"]) {
     color: #f1f5f9;
     padding: 0.34rem 0.88rem;
     border-radius: 999px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.82rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.81rem;
     font-weight: 600;
-    letter-spacing: 0.015em;
+    letter-spacing: 0.01em;
     backdrop-filter: blur(8px);
     transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     animation: ssPopSpring 0.52s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -437,11 +433,11 @@ div:has(> iframe[height="0"]) {
 }
 
 .stTabs [data-baseweb="tab"] {
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'Space Grotesk', sans-serif !important;
     border-radius: 10px !important;
     padding: 0.50rem 1.15rem !important;
     color: #cbd5e1 !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     letter-spacing: 0.01em !important;
     border: 1px solid transparent !important;
     outline: none !important;
@@ -496,22 +492,22 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-card-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     color: var(--ss-gold);
     font-weight: 700;
     margin-bottom: 0.42rem;
 }
 
 .ss-english {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.84rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.72rem;
     font-weight: 700;
     color: #fffbeb;
     letter-spacing: -0.025em;
-    line-height: 1.22;
+    line-height: 1.25;
     margin-bottom: 0.5rem;
 }
 
@@ -584,8 +580,8 @@ div:has(> iframe[height="0"]) {
 }
 
 .ss-meta-val {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.12rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.08rem;
     font-weight: 700;
     color: #fde68a;
 }
@@ -604,10 +600,10 @@ div:has(> iframe[height="0"]) {
     gap: 0.52rem;
     padding: 0.38rem 0.92rem;
     border-radius: 999px;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 0.84rem;
     font-weight: 700;
-    letter-spacing: 0.015em;
+    letter-spacing: 0.01em;
     margin-bottom: 0.78rem;
     backdrop-filter: blur(10px);
     animation: ssPopSpring 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -665,10 +661,10 @@ div:has(> iframe[height="0"]) {
 .stButton > button,
 .stFormSubmitButton > button,
 .stDownloadButton > button {
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'Space Grotesk', sans-serif !important;
     border-radius: 12px !important;
     font-weight: 700 !important;
-    letter-spacing: 0.02em !important;
+    letter-spacing: 0.015em !important;
     transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
 }
 
@@ -733,7 +729,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 [data-testid="stMetricValue"] {
-    font-family: 'Syne', sans-serif !important;
+    font-family: 'Space Grotesk', sans-serif !important;
     color: #fde68a !important;
     font-weight: 700 !important;
 }
@@ -815,7 +811,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     -webkit-backdrop-filter: blur(14px);
     cursor: pointer;
     color: #fde68a;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -975,7 +971,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     padding: 0.32rem 2.2rem 0.32rem 0.80rem;
     border-radius: 12px;
     color: #f8fafc;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
     font-size: clamp(1.22rem, 1.8vw, 1.62rem);
     cursor: pointer;
@@ -1039,7 +1035,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 
 .ss-staggered-nav .sm-panel-sub {
     display: block;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.78rem;
     font-weight: 500;
     text-transform: none;
@@ -1117,7 +1113,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
 }
 
 .ss-staggered-nav .sm-setting-label {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 0.78rem;
     font-weight: 700;
     color: #e2e8f0;
@@ -1136,7 +1132,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     border-radius: 9px;
     padding: 0.32rem 0.62rem;
     color: #cbd5e1;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.74rem;
     font-weight: 600;
     cursor: pointer;
@@ -1169,7 +1165,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     width: 100%;
     text-align: left;
     color: #e2e8f0;
-    font-family: 'Outfit', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.76rem;
     font-weight: 600;
     transition: border-color 0.2s ease;
@@ -1270,7 +1266,7 @@ button[data-testid="stBaseButton-secondaryFormSubmit"]:hover,
     border-radius: 9px;
     padding: 0.40rem 0.65rem;
     color: #fef3c7;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Space Grotesk', sans-serif;
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
