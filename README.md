@@ -1,9 +1,13 @@
 # EDI - SignSetu
 
-SignSetu is an end-to-end Sign Language Recognition and Translation project supporting **Indian Sign Language (ISL)** sentence translation (CTC + multi-task sentence model), **American Sign Language (How2Sign)** sequence-to-sequence experiments, and **real-time quick-sign / digit recognition** via a unified Streamlit web app.
+**Live Web Portal (Vercel):** [https://signsetu-indol.vercel.app](https://signsetu-indol.vercel.app)
+
+SignSetu is an end-to-end Sign Language Recognition and Translation project supporting **Indian Sign Language (ISL)** sentence translation (CTC + multi-task sentence model), **American Sign Language (How2Sign)** sequence-to-sequence experiments, and **real-time quick-sign / digit recognition** via a Next.js Vercel portal + Streamlit ML backend.
 
 ## Project Structure
 
+- `web/` — Next.js 16 frontend deployed on Vercel ([`signsetu-indol.vercel.app`](https://signsetu-indol.vercel.app)) featuring React Bits `<DarkVeil />`, left-docked `<StaggeredMenu />`, live Hugging Face Space embedding, webcam framing preview, and a searchable 238-class bilingual ISL dictionary.
+- `Dockerfile`, `streamlit_app.py`, `requirements.txt`, `packages.txt` — Root deployment configuration for hosting the TensorFlow + MediaPipe + Streamlit backend on Hugging Face Spaces or Streamlit Cloud.
 - `edi model/app.py` — Unified Streamlit web app supporting:
   1. **ISL Sentence Translator (v3/v4)**: Test held-out dataset clips or upload `.mp4`/`.mov`/`.avi`/`.mkv`/`.webm` videos to get predicted ISL gloss, English translation, Marathi translation (for ISLVT sentences), and browser speech output.
   2. **Quick Signs & Live Camera (0–10)**: Video upload and live WebRTC camera recognition (`signsetu.py` + `signsetu_model.keras`).
